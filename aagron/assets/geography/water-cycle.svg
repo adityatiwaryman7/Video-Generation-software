@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" width="1000" height="800">
+  <defs>
+    <linearGradient id="oceanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#082f49"/>
+    </linearGradient>
+    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Mountain Landscape (Right) -->
+  <polygon points="450,650 680,240 850,650" fill="#334155" stroke="#475569" stroke-width="4"/>
+  <polygon points="620,350 680,240 740,350" fill="#f8fafc"/> <!-- Snow cap -->
+
+  <!-- Ocean / Water Body (Left) -->
+  <rect x="50" y="550" width="450" height="180" fill="url(#oceanGrad)" rx="10"/>
+  <text x="250" y="650" font-size="28" font-weight="700" fill="#bae6fd" text-anchor="middle">Ocean</text>
+
+  <!-- Sun Energy Source (Top Left) -->
+  <circle cx="160" cy="140" r="50" fill="#f59e0b"/>
+  <!-- Sun Rays -->
+  <path d="M 160 70 L 160 50 M 160 210 L 160 230 M 90 140 L 70 140 M 230 140 L 250 140 M 110 90 L 95 75 M 210 190 L 225 205 M 110 190 L 95 205 M 210 90 L 225 75" 
+        stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Evaporation Vapor Streams rising from Ocean -->
+  <g id="evaporationStreams" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none" stroke-dasharray="8 6">
+    <path d="M 160 530 C 140 450, 180 390, 160 300"/>
+    <path d="M 240 530 C 220 440, 260 380, 240 280"/>
+    <path d="M 320 530 C 300 450, 340 390, 320 300"/>
+  </g>
+  <text x="240" y="420" font-size="22" font-weight="700" fill="#38bdf8" text-anchor="middle">1. Evaporation</text>
+
+  <!-- Condensation Cloud (Center/Right) -->
+  <g id="cloudCluster" transform="translate(480, 150)">
+    <path d="M 50 100 A 45 45 0 0 1 110 50 A 60 60 0 0 1 210 60 A 50 50 0 0 1 260 110 A 35 35 0 0 1 240 160 L 50 160 A 30 30 0 0 1 50 100 Z" 
+          fill="url(#cloudGrad)" opacity="0.95"/>
+    <text x="155" y="115" font-size="20" font-weight="700" fill="#1e293b" text-anchor="middle">2. Condensation</text>
+  </g>
+
+  <!-- Precipitation (Rain from Cloud onto Mountain) -->
+  <g id="precipitationRain" stroke="#60a5fa" stroke-width="3" stroke-linecap="round">
+    <line x1="560" y1="330" x2="540" y2="390"/>
+    <line x1="600" y1="330" x2="580" y2="390"/>
+    <line x1="640" y1="330" x2="620" y2="390"/>
+    <line x1="680" y1="330" x2="660" y2="390"/>
+  </g>
+  <text x="640" y="370" font-size="22" font-weight="700" fill="#60a5fa">3. Precipitation</text>
+
+  <!-- Surface Runoff River into Ocean -->
+  <path d="M 680 500 Q 560 550 480 620 L 450 640" fill="none" stroke="#0284c7" stroke-width="14" stroke-linecap="round"/>
+  <text x="560" y="590" font-size="18" font-weight="700" fill="#38bdf8">4. Runoff & Collection</text>
+</svg>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>CBSE 7 Mathematics: The Pythagorean Theorem</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    background: #060914;
+    color: #f8fafc;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+    position: relative;
+    user-select: none;
+  }
+  #viewport {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 40%, #0d1527 0%, #060914 90%);
+  }
+  svg#cinemaStage {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: hidden;
+  }
+  .hud-header {
+    position: absolute;
+    top: 36px;
+    left: 48px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    padding: 8px 20px;
+    border-radius: 30px;
+    z-index: 100;
+  }
+  .hud-badge {
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .hud-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #f1f5f9;
+    letter-spacing: -0.2px;
+  }
+  #subtitlesBox {
+    position: absolute;
+    bottom: 50px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 100;
+  }
+  #subtitleText {
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(14px);
+    padding: 14px 34px;
+    border-radius: 40px;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.3px;
+    color: #f8fafc;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+    max-width: 1350px;
+    text-align: center;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .vignette {
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 160px rgba(0,0,0,0.85);
+    pointer-events: none;
+    z-index: 50;
+  }
+</style>
+</head>
+<body>
+
+  <div id="viewport">
+    <div class="hud-header">
+      <span class="hud-badge">CBSE CLASS 7</span>
+      <span class="hud-title" id="hudChapterTitle">Mathematics: The Pythagorean Theorem</span>
+    </div>
+
+    <svg id="cinemaStage" viewBox="0 0 1920 1080">
+      <defs>
+        <g id="asset_pythagoras_svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" width="1000" height="800">
+  <defs>
+    <linearGradient id="sqAGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="sqBGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="sqCGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Central Right Triangle: Legs a=180, b=240, Hypotenuse c=300 -->
+  <g id="rightTriangle">
+    <polygon points="450,450 450,270 690,450" fill="#1e293b" stroke="#f8fafc" stroke-width="4"/>
+    <!-- Right angle indicator -->
+    <rect x="450" y="426" width="24" height="24" fill="none" stroke="#f8fafc" stroke-width="3"/>
+    <circle cx="462" cy="438" r="2.5" fill="#f8fafc"/>
+  </g>
+
+  <!-- Square on Leg 'a' (Height=180, width=180 to the left) -->
+  <g id="squareA">
+    <rect x="270" y="270" width="180" height="180" fill="url(#sqAGrad)" stroke="#38bdf8" stroke-width="3"/>
+    <text x="360" y="365" font-size="28" font-weight="700" fill="#f8fafc" text-anchor="middle">a² = 9</text>
+  </g>
+
+  <!-- Square on Leg 'b' (Base=240, height=240 below) -->
+  <g id="squareB">
+    <rect x="450" y="450" width="240" height="240" fill="url(#sqBGrad)" stroke="#34d399" stroke-width="3"/>
+    <text x="570" y="575" font-size="28" font-weight="700" fill="#f8fafc" text-anchor="middle">b² = 16</text>
+  </g>
+
+  <!-- Square on Hypotenuse 'c' (c=300, rotated at 36.87 degrees) -->
+  <g id="squareC" transform="translate(450,270) rotate(-36.87)">
+    <rect x="0" y="-300" width="300" height="300" fill="url(#sqCGrad)" stroke="#fbbf24" stroke-width="4"/>
+    <text x="150" y="-140" font-size="34" font-weight="700" fill="#f8fafc" text-anchor="middle">c² = 25</text>
+  </g>
+
+  <!-- Labels -->
+  <text x="430" y="365" font-size="22" font-weight="700" fill="#38bdf8" text-anchor="end">Leg a (3)</text>
+  <text x="570" y="440" font-size="22" font-weight="700" fill="#34d399" text-anchor="middle">Leg b (4)</text>
+  <text x="600" y="335" font-size="24" font-weight="700" fill="#fbbf24">Hypotenuse c (5)</text>
+</svg>
+</g>
+
+        <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="5" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <g id="world">
+        
+            <g id="pythagoras_rig" class="anim-object" transform="translate(460, 140) scale(1.1) rotate(0)" opacity="1">
+              <use href="#asset_pythagoras_svg" />
+            </g>
+
+            <text id="theorem_formula" class="anim-object text-label" x="960" y="950" font-size="44" 
+                  fill="#fbbf24" font-weight="600" opacity="0" text-anchor="middle">a² + b² = c²  (3² + 4² = 5²)</text>
+
+      </g>
+    </svg>
+
+    <div class="vignette"></div>
+
+    <div id="subtitlesBox">
+      <div id="subtitleText">Initializing educational lesson...</div>
+    </div>
+  </div>
+
+<script>
+  window.__TOTAL_DURATION = 35.927438;
+  window.__SEGMENT_DURATIONS = [12.712472,10.087574,13.127392];
+
+  const spec = {"topicId":"cbse-7-math-pythagoras","board":"CBSE","class":7,"subject":"Mathematics","topic":"The Pythagorean Theorem","aliases":["pythagoras theorem","pythagorean property","right angled triangle theorem","hypotenuse theorem"],"learningObjectives":["Understand the geometric definition of a right-angled triangle","Identify the legs and hypotenuse","Discover the relationship: the square of the hypotenuse equals the sum of the squares of the legs","Apply a² + b² = c² geometrically"],"script":"Welcome to this mathematics lesson on the Pythagorean Theorem. In any right-angled triangle, the side opposite the ninety-degree right angle is the longest side, called the hypotenuse. The other two perpendicular sides are called legs, a and b. Over two thousand years ago, the Greek mathematician Pythagoras proved a remarkable geometric property: the area of a square constructed on the hypotenuse is exactly equal to the sum of the areas of the squares constructed on the other two legs. For example, if leg a has length three units, its square has an area of nine. If leg b has length four units, its square has an area of sixteen. When we add nine and sixteen, we get twenty-five, which is precisely the area of the square on hypotenuse c, giving a length of five units. Thus, for every right-angled triangle, a squared plus b squared equals c squared.","chapters":[{"id":"ch1_intro","title":"The Right-Angled Triangle & Hypotenuse","order":1,"learningOutcome":"Identify legs and hypotenuse"},{"id":"ch2_squares","title":"Constructing Squares on the Sides","order":2,"learningOutcome":"Visualize squares on each side"},{"id":"ch3_proof","title":"The Fundamental Equation a² + b² = c²","order":3,"learningOutcome":"Verify 3² + 4² = 5² equivalence"}],"narrationSegments":[{"id":"seg_1","chapterId":"ch1_intro","text":"In any right-angled triangle, the side opposite the ninety-degree right angle is the longest side, called the hypotenuse. The other two perpendicular sides are called legs, a and b.","voiceInstructions":{"engine":"sapi","voice":"Microsoft David Desktop","rate":0},"synchronizationCues":[{"cueId":"cue_hypo_focus","relativeTimePercent":0.45,"triggerActionId":"act_highlight_triangle"}]},{"id":"seg_2","chapterId":"ch2_squares","text":"Over two thousand years ago, Pythagoras discovered that the area of a square built on the hypotenuse equals the combined areas of the squares built on the other two legs.","voiceInstructions":{"engine":"sapi","voice":"Microsoft David Desktop","rate":0},"synchronizationCues":[{"cueId":"cue_reveal_sqA","relativeTimePercent":0.3,"triggerActionId":"act_fade_in_squares"}]},{"id":"seg_3","chapterId":"ch3_proof","text":"If leg a is three units and leg b is four units, nine plus sixteen equals twenty-five, giving a hypotenuse of five units. Thus, a squared plus b squared equals c squared.","voiceInstructions":{"engine":"sapi","voice":"Microsoft David Desktop","rate":0},"synchronizationCues":[{"cueId":"cue_equation_pulse","relativeTimePercent":0.5,"triggerActionId":"act_pulse_equation"}]}],"assetReferences":[{"id":"pythagoras_svg","file":"aagron/assets/math/pythagoras.svg","type":"svg"}],"visualObjectParameters":[{"id":"pythagoras_rig","type":"vector-rig","assetRef":"pythagoras_svg","initialProps":{"x":460,"y":140,"scale":1.1,"opacity":1}},{"id":"theorem_formula","type":"text-label","initialProps":{"x":960,"y":950,"fontSize":44,"fill":"#fbbf24","text":"a² + b² = c²  (3² + 4² = 5²)","anchor":"middle","opacity":0}}],"animationActions":[{"id":"act_highlight_triangle","chapterId":"ch1_intro","targetId":"pythagoras_rig","actionType":"transform","startOffsetRatio":0.3,"durationRatio":0.5,"params":{"scale":1.15}},{"id":"act_fade_in_squares","chapterId":"ch2_squares","targetId":"pythagoras_rig","actionType":"pulse","startOffsetRatio":0.2,"durationRatio":0.6,"params":{"scale":1.18,"repeat":2}},{"id":"act_pulse_equation","chapterId":"ch3_proof","targetId":"theorem_formula","actionType":"fadeIn","startOffsetRatio":0.2,"durationRatio":0.5,"params":{"opacity":1}}],"cameraInstructions":[{"id":"cam_ch1","chapterId":"ch1_intro","targetBox":{"x":100,"y":60,"w":1720,"h":960},"durationRatio":0.3,"easing":"power2.out"},{"id":"cam_ch2","chapterId":"ch2_squares","targetBox":{"x":300,"y":120,"w":1320,"h":840},"durationRatio":0.4,"easing":"power2.inOut"},{"id":"cam_ch3","chapterId":"ch3_proof","targetBox":{"x":0,"y":0,"w":1920,"h":1080},"durationRatio":0.3,"easing":"power2.inOut"}],"expectedEducationalOutcomes":["Student can identify the hypotenuse in any right triangle","Student understands the geometric area proof of squares on legs vs hypotenuse","Student can apply a² + b² = c² to calculate missing side lengths"]};
+  const audioSegments = [{"id":"seg_1","chapterId":"ch1_intro","text":"In any right-angled triangle, the side opposite the ninety-degree right angle is the longest side, called the hypotenuse. The other two perpendicular sides are called legs, a and b.","audioPath":"C:\\Users\\ADITYA TIWARI\\Downloads\\explainer-video-main\\aagron\\output\\audio_cache\\f561eea602cb24208d94.mp3","duration":12.712472,"synchronizationCues":[{"cueId":"cue_hypo_focus","relativeTimePercent":0.45,"triggerActionId":"act_highlight_triangle"}]},{"id":"seg_2","chapterId":"ch2_squares","text":"Over two thousand years ago, Pythagoras discovered that the area of a square built on the hypotenuse equals the combined areas of the squares built on the other two legs.","audioPath":"C:\\Users\\ADITYA TIWARI\\Downloads\\explainer-video-main\\aagron\\output\\audio_cache\\f5685450eb1c55fc0142.mp3","duration":10.087574,"synchronizationCues":[{"cueId":"cue_reveal_sqA","relativeTimePercent":0.3,"triggerActionId":"act_fade_in_squares"}]},{"id":"seg_3","chapterId":"ch3_proof","text":"If leg a is three units and leg b is four units, nine plus sixteen equals twenty-five, giving a hypotenuse of five units. Thus, a squared plus b squared equals c squared.","audioPath":"C:\\Users\\ADITYA TIWARI\\Downloads\\explainer-video-main\\aagron\\output\\audio_cache\\3348888449e108fc221c.mp3","duration":13.127392,"synchronizationCues":[{"cueId":"cue_equation_pulse","relativeTimePercent":0.5,"triggerActionId":"act_pulse_equation"}]}];
+  const chapterDurations = {"ch1_intro":12.712472,"ch2_squares":10.087574,"ch3_proof":13.127392};
+
+  const stage = document.getElementById('cinemaStage');
+  const hudTitle = document.getElementById('hudChapterTitle');
+  const subEl = document.getElementById('subtitleText');
+
+  // Virtual Camera Controller
+  const camera = { x: 0, y: 0, w: 1920, h: 1080 };
+  function updateCamera() {
+    stage.setAttribute('viewBox', `${camera.x} ${camera.y} ${camera.w} ${camera.h}`);
+  }
+
+  function setSubtitle(text) {
+    gsap.to(subEl, {
+      opacity: 0,
+      y: 6,
+      duration: 0.18,
+      onComplete: () => {
+        subEl.textContent = text;
+        gsap.to(subEl, { opacity: 1, y: 0, duration: 0.22 });
+      }
+    });
+  }
+
+  // Setup dynamic particle emitters if present
+  document.querySelectorAll('.particle-emitter').forEach(emitter => {
+    const count = parseInt(emitter.getAttribute('data-count')) || 15;
+    const color = emitter.getAttribute('data-color') || '#38bdf8';
+    const pathSelector = emitter.getAttribute('data-path');
+    const pathElem = pathSelector ? document.querySelector(pathSelector) : null;
+    
+    for (let i = 0; i < count; i++) {
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      p.setAttribute('r', '5');
+      p.setAttribute('fill', color);
+      p.setAttribute('opacity', '0.85');
+      p.setAttribute('filter', 'url(#softGlow)');
+      emitter.appendChild(p);
+
+      if (pathElem && pathElem.getTotalLength) {
+        const len = pathElem.getTotalLength();
+        const ptObj = { progress: i / count };
+        gsap.to(ptObj, {
+          progress: 1,
+          duration: 3 + (i % 3),
+          repeat: -1,
+          ease: "none",
+          onUpdate: () => {
+            const pt = pathElem.getPointAtLength((ptObj.progress % 1) * len);
+            p.setAttribute('cx', pt.x);
+            p.setAttribute('cy', pt.y);
+          }
+        });
+      }
+    }
+  });
+
+  // Orchestrate master animation timeline driven strictly by narration
+  async function runLesson() {
+    const masterTl = gsap.timeline({
+      onComplete: () => {
+        window.__done = true;
+      }
+    });
+
+    let currentTimelineTime = 0;
+
+    for (let cIdx = 0; cIdx < spec.chapters.length; cIdx++) {
+      const chapter = spec.chapters[cIdx];
+      const chDuration = chapterDurations[chapter.id] || 5;
+
+      // Update HUD Chapter Title
+      masterTl.call(() => {
+        hudTitle.textContent = `${cIdx + 1}. ${chapter.title}`;
+      }, null, currentTimelineTime);
+
+      // Camera instruction for this chapter
+      const cam = spec.cameraInstructions.find(ci => ci.chapterId === chapter.id) || 
+                  { targetBox: { x: 0, y: 0, w: 1920, h: 1080 } };
+      
+      masterTl.to(camera, {
+        x: cam.targetBox.x,
+        y: cam.targetBox.y,
+        w: cam.targetBox.w,
+        h: cam.targetBox.h,
+        duration: Math.min(2.0, chDuration * 0.4),
+        ease: cam.easing || "power2.inOut",
+        onUpdate: updateCamera
+      }, currentTimelineTime);
+
+      // Animation actions for this chapter
+      const actions = spec.animationActions.filter(a => a.chapterId === chapter.id);
+      for (const act of actions) {
+        const el = document.getElementById(act.targetId);
+        if (!el) continue;
+
+        const startRatio = act.startOffsetRatio !== undefined ? act.startOffsetRatio : 0.1;
+        const durRatio = act.durationRatio !== undefined ? act.durationRatio : 0.5;
+        const actStartTime = currentTimelineTime + (chDuration * startRatio);
+        const actDuration = Math.max(0.4, chDuration * durRatio);
+
+        if (act.actionType === 'transform') {
+          masterTl.to(el, {
+            ...act.params,
+            duration: actDuration,
+            ease: act.easing || "power2.out"
+          }, actStartTime);
+        } else if (act.actionType === 'fadeIn') {
+          masterTl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: actDuration }, actStartTime);
+        } else if (act.actionType === 'fadeOut') {
+          masterTl.to(el, { opacity: 0, duration: actDuration }, actStartTime);
+        } else if (act.actionType === 'pulse') {
+          masterTl.to(el, {
+            scale: act.params && act.params.scale || 1.15,
+            transformOrigin: "center center",
+            duration: actDuration * 0.5,
+            repeat: act.params && act.params.repeat || 3,
+            yoyo: true,
+            ease: "sine.inOut"
+          }, actStartTime);
+        } else if (act.actionType === 'rotate') {
+          masterTl.to(el, {
+            rotation: act.params && act.params.rotation || 360,
+            transformOrigin: "center center",
+            duration: actDuration,
+            ease: act.easing || "none"
+          }, actStartTime);
+        }
+      }
+
+      // Narration segments & subtitles for this chapter
+      const segs = audioSegments.filter(s => s.chapterId === chapter.id);
+      let segStartTime = currentTimelineTime;
+      for (const seg of segs) {
+        masterTl.call(() => {
+          setSubtitle(seg.text);
+        }, null, segStartTime);
+
+        // Process synchronization cues
+        if (Array.isArray(seg.synchronizationCues)) {
+          for (const cue of seg.synchronizationCues) {
+            const cueTime = segStartTime + (seg.duration * cue.relativeTimePercent);
+            const cueAction = spec.animationActions.find(a => a.id === cue.triggerActionId);
+            if (cueAction) {
+              const cueEl = document.getElementById(cueAction.targetId);
+              if (cueEl) {
+                masterTl.to(cueEl, {
+                  ...cueAction.params,
+                  duration: Math.max(0.4, seg.duration * (cueAction.durationRatio || 0.4)),
+                  ease: cueAction.easing || "power2.out"
+                }, cueTime);
+              }
+            }
+          }
+        }
+        segStartTime += seg.duration;
+      }
+
+      currentTimelineTime += chDuration;
+    }
+  }
+
+  window.addEventListener('load', () => setTimeout(runLesson, 200));
+</script>
+</body>
+</html>

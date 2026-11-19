@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" width="1000" height="800">
+  <defs>
+    <linearGradient id="mapLand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Landmass Continent Outlines (Eurasia stylized) -->
+  <path d="M 80 200 Q 220 160 380 220 Q 560 180 720 220 Q 880 200 920 320 Q 860 480 720 540 Q 520 580 340 520 Q 180 500 80 380 Z" 
+        fill="url(#mapLand)" stroke="#475569" stroke-width="3"/>
+
+  <!-- Trade Route Path (Red overland trail with dashed progression) -->
+  <!-- Europe/Rome (x=160, y=280) -> Constantinople (x=280, y=300) -> Samarkand (x=500, y=340) -> Dunhuang (x=680, y=360) -> Chang'an (x=820, y=400) -->
+  <path id="overlandSilkRoad" d="M 160 280 L 280 300 L 410 320 L 520 340 L 680 360 L 820 400" 
+        fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <path d="M 160 280 L 280 300 L 410 320 L 520 340 L 680 360 L 820 400" 
+        fill="none" stroke="#fef08a" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>
+
+  <!-- Key Trading Hubs -->
+  <!-- Rome / Mediterranean -->
+  <g transform="translate(160, 280)">
+    <circle cx="0" cy="0" r="14" fill="#ef4444" stroke="#fff" stroke-width="3"/>
+    <text x="0" y="-22" font-size="18" font-weight="700" fill="#fca5a5" text-anchor="middle">Rome</text>
+  </g>
+
+  <!-- Constantinople -->
+  <g transform="translate(280, 300)">
+    <circle cx="0" cy="0" r="14" fill="#3b82f6" stroke="#fff" stroke-width="3"/>
+    <text x="0" y="-22" font-size="18" font-weight="700" fill="#93c5fd" text-anchor="middle">Constantinople</text>
+  </g>
+
+  <!-- Samarkand (Central Asia Oasis) -->
+  <g transform="translate(520, 340)">
+    <circle cx="0" cy="0" r="14" fill="#10b981" stroke="#fff" stroke-width="3"/>
+    <text x="0" y="-22" font-size="18" font-weight="700" fill="#6ee7b7" text-anchor="middle">Samarkand</text>
+  </g>
+
+  <!-- Chang'an (China Origin) -->
+  <g transform="translate(820, 400)">
+    <circle cx="0" cy="0" r="16" fill="#f59e0b" stroke="#fff" stroke-width="3"/>
+    <text x="0" y="-24" font-size="20" font-weight="700" fill="#fde68a" text-anchor="middle">Chang'an (Xi'an)</text>
+  </g>
+
+  <!-- Commodity Badges -->
+  <g transform="translate(740, 480)">
+    <rect x="0" y="0" width="180" height="45" rx="8" fill="rgba(245, 158, 11, 0.2)" stroke="#f59e0b"/>
+    <text x="90" y="28" font-size="16" font-weight="700" fill="#fbbf24" text-anchor="middle">Silk & Porcelain (East)</text>
+  </g>
+
+  <g transform="translate(120, 340)">
+    <rect x="0" y="0" width="180" height="45" rx="8" fill="rgba(59, 130, 246, 0.2)" stroke="#3b82f6"/>
+    <text x="90" y="28" font-size="16" font-weight="700" fill="#93c5fd" text-anchor="middle">Glass & Gold (West)</text>
+  </g>
+</svg>

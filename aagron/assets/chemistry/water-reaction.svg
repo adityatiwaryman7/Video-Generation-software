@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" width="1000" height="800">
+  <!-- Reactants Side: 2 H2 + 1 O2 -->
+  <g id="reactantsGroup">
+    <text x="250" y="160" font-size="28" font-weight="700" fill="#38bdf8" text-anchor="middle">Reactants</text>
+    
+    <!-- 2 Hydrogen molecules (H2) -->
+    <!-- First H2 -->
+    <g transform="translate(180, 240)">
+      <circle cx="0" cy="0" r="26" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+      <circle cx="36" cy="0" r="26" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+      <text x="0" y="8" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">H</text>
+      <text x="36" y="8" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">H</text>
+    </g>
+    <!-- Second H2 -->
+    <g transform="translate(180, 340)">
+      <circle cx="0" cy="0" r="26" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+      <circle cx="36" cy="0" r="26" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+      <text x="0" y="8" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">H</text>
+      <text x="36" y="8" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">H</text>
+    </g>
+    <text x="140" y="300" font-size="32" font-weight="700" fill="#38bdf8">2 H₂</text>
+
+    <text x="280" y="300" font-size="36" font-weight="700" fill="#94a3b8">+</text>
+
+    <!-- 1 Oxygen molecule (O2) -->
+    <g transform="translate(360, 290)">
+      <circle cx="0" cy="0" r="40" fill="#ef4444" stroke="#b91c1c" stroke-width="4"/>
+      <circle cx="56" cy="0" r="40" fill="#ef4444" stroke="#b91c1c" stroke-width="4"/>
+      <text x="0" y="10" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">O</text>
+      <text x="56" y="10" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">O</text>
+      <text x="28" y="75" font-size="24" font-weight="700" fill="#f87171" text-anchor="middle">O₂</text>
+    </g>
+  </g>
+
+  <!-- Activation Energy / Reaction Arrow -->
+  <g id="reactionArrow">
+    <line x1="490" y1="290" x2="570" y2="290" stroke="#fbbf24" stroke-width="6"/>
+    <polygon points="570,280 590,290 570,300" fill="#fbbf24"/>
+    <text x="535" y="270" font-size="16" font-weight="700" fill="#fbbf24" text-anchor="middle">Spark (Activation)</text>
+  </g>
+
+  <!-- Products Side: 2 H2O (Water) -->
+  <g id="productsGroup">
+    <text x="760" y="160" font-size="28" font-weight="700" fill="#10b981" text-anchor="middle">Products (Water)</text>
+
+    <!-- First H2O bent molecule -->
+    <g transform="translate(740, 250)">
+      <!-- Central Oxygen -->
+      <circle cx="0" cy="0" r="42" fill="#ef4444" stroke="#b91c1c" stroke-width="4"/>
+      <text x="0" y="10" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">O</text>
+      <!-- Two Hydrogens at 104.5 degrees -->
+      <circle cx="-38" cy="38" r="22" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+      <circle cx="38" cy="38" r="22" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+      <text x="-38" y="44" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">H</text>
+      <text x="38" y="44" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">H</text>
+    </g>
+
+    <!-- Second H2O bent molecule -->
+    <g transform="translate(740, 410)">
+      <circle cx="0" cy="0" r="42" fill="#ef4444" stroke="#b91c1c" stroke-width="4"/>
+      <text x="0" y="10" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">O</text>
+      <circle cx="-38" cy="38" r="22" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+      <circle cx="38" cy="38" r="22" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+      <text x="-38" y="44" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">H</text>
+      <text x="38" y="44" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">H</text>
+    </g>
+
+    <text x="860" y="340" font-size="32" font-weight="700" fill="#10b981">2 H₂O</text>
+  </g>
+
+  <!-- Balanced Equation Banner at Bottom -->
+  <rect x="220" y="550" width="560" height="70" rx="14" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+  <text x="500" y="595" font-size="30" font-weight="700" fill="#38bdf8" text-anchor="middle" letter-spacing="2">
+    2 H₂  +  O₂  ➔  2 H₂O
+  </text>
+</svg>

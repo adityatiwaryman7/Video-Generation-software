@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Scene 4: Microscopic Villi & Cellular Absorption</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html { width: 1920px; height: 1080px; overflow: hidden; background: #030814; font-family: 'Segoe UI', system-ui, sans-serif; }
+    #canvas { width: 1920px; height: 1080px; display: block; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" width="1920" height="1080"></canvas>
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const bgImg = new Image();
+    bgImg.src = '../assets/scene_4_villi.jpg';
+
+    const TOTAL_DURATION = 18.72; // exact audio duration in seconds
+    let startTime = null;
+    window.__done = false;
+
+    // 1. Red Blood Cell Flow Path along Capillary Loop
+    // The central villus capillary loop in scene_4_villi.jpg:
+    // Starts bottom-left (~740, 980), goes up through (860, 520) -> (960, 240) -> (1040, 520) -> bottom-right (1060, 980)
+    const CAPILLARY_PATH = [
+      { x: 740, y: 1000 },
+      { x: 780, y: 800 },
+      { x: 840, y: 600 },
+      { x: 910, y: 400 },
+      { x: 960, y: 220 }, // apex
+      { x: 1010, y: 400 },
+      { x: 1050, y: 620 },
+      { x: 1070, y: 820 },
+      { x: 1080, y: 1000 }
+    ];
+
+    function getPathPoint(points, t) {
+      const p = Math.max(0, Math.min(1, t)) * (points.length - 1);
+      const i0 = Math.floor(p);
+      const i1 = Math.min(points.length - 1, i0 + 1);
+      const f = p - i0;
+      return {
+        x: points[i0].x * (1 - f) + points[i1].x * f,
+        y: points[i0].y * (1 - f) + points[i1].y * f
+      };
+    }
+
+    // 25 circulating Red Blood Cells
+    const RBC_COUNT = 24;
+    const rbcs = [];
+    for (let i = 0; i < RBC_COUNT; i++) {
+      rbcs.push({
+        offset: i / RBC_COUNT,
+        speed: 0.045 + Math.random() * 0.005,
+        r: 10 + Math.random() * 3
+      });
+    }
+
+    // 2. Diffusing Nutrient Particles (Glucose & Amino Acids)
+    const NUTRIENT_COUNT = 90;
+    const nutrients = [];
+    for (let i = 0; i < NUTRIENT_COUNT; i++) {
+      const isLeft = Math.random() > 0.5;
+      nutrients.push({
+        isLeft: isLeft,
+        x: isLeft ? (250 + Math.random() * 350) : (1300 + Math.random() * 350),
+        y: 200 + Math.random() * 700,
+        targetX: isLeft ? 900 : 1020,
+        targetY: 250 + Math.random() * 650,
+        progress: Math.random(),
+        speed: 0.003 + Math.random() * 0.004,
+        type: Math.random() > 0.5 ? 'glucose' : 'amino',
+        absorbed: false
+      });
+    }
+
+    bgImg.onload = () => {
+      requestAnimationFrame(render);
+    };
+
+    function render(now) {
+      if (!startTime) startTime = now;
+      const elapsed = (now - startTime) / 1000;
+      const progress = Math.min(elapsed / TOTAL_DURATION, 1);
+
+      ctx.clearRect(0, 0, 1920, 1080);
+
+      // 1. Draw Base Artwork with subtle microscopic camera drift
+      const sway = Math.sin(elapsed * 1.2) * 8;
+      const zoom = 1.0 + (elapsed / TOTAL_DURATION) * 0.04;
+      const w = 1920 * zoom;
+      const h = 1080 * zoom;
+      const dx = (1920 - w) / 2 + sway;
+      const dy = (1080 - h) / 2;
+      ctx.drawImage(bgImg, dx, dy, w, h);
+
+      // Dark cinematic grading
+      const grad = ctx.createRadialGradient(960, 540, 500, 960, 540, 1050);
+      grad.addColorStop(0, 'rgba(0, 5, 20, 0)');
+      grad.addColorStop(1, 'rgba(0, 5, 20, 0.4)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1920, 1080);
+
+      // 2. Circulating Red Blood Cells Flow Simulation
+      for (let i = 0; i < rbcs.length; i++) {
+        const rbc = rbcs[i];
+        rbc.offset = (rbc.offset + rbc.speed * 0.016) % 1.0;
+        const pt = getPathPoint(CAPILLARY_PATH, rbc.offset);
+
+        ctx.save();
+        ctx.translate(pt.x + sway, pt.y);
+
+        // RBC glow
+        const rbcGlow = ctx.createRadialGradient(0, 0, 2, 0, 0, rbc.r * 1.5);
+        rbcGlow.addColorStop(0, 'rgba(255, 60, 60, 0.9)');
+        rbcGlow.addColorStop(0.6, 'rgba(200, 20, 30, 0.6)');
+        rbcGlow.addColorStop(1, 'rgba(150, 0, 20, 0)');
+        ctx.fillStyle = rbcGlow;
+        ctx.beginPath();
+        ctx.arc(0, 0, rbc.r * 1.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Biconcave Erythrocyte Disc
+        ctx.fillStyle = '#ff1744';
+        ctx.shadowColor = '#d50000';
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rbc.r, rbc.r * 0.65, now * 0.003 + i, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Central pallor (indentation)
+        ctx.fillStyle = '#ff8a80';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rbc.r * 0.4, rbc.r * 0.25, now * 0.003 + i, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 3. Active Nutrient Diffusion Particle Flow
+      // As narration explains diffusion (starting at t=4.0s), particles actively cross the membrane
+      const diffusionActive = elapsed >= 3.5;
+
+      for (let i = 0; i < nutrients.length; i++) {
+        const n = nutrients[i];
+        if (diffusionActive) {
+          n.progress += n.speed;
+          if (n.progress >= 1.0) {
+            n.progress = 0;
+            n.x = n.isLeft ? (250 + Math.random() * 350) : (1300 + Math.random() * 350);
+            n.y = 200 + Math.random() * 700;
+          }
+        }
+
+        const curX = n.x + (n.targetX - n.x) * n.progress + sway;
+        const curY = n.y + (n.targetY - n.y) * n.progress;
+
+        ctx.save();
+        if (n.type === 'glucose') {
+          // Golden Glucose Hexagon
+          ctx.fillStyle = '#ffd700';
+          ctx.strokeStyle = '#fff59d';
+          ctx.lineWidth = 1.5;
+          ctx.shadowColor = '#ffea00';
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          for (let a = 0; a < 6; a++) {
+            const ang = a * Math.PI / 3;
+            const px = curX + Math.cos(ang) * 6;
+            const py = curY + Math.sin(ang) * 6;
+            if (a === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          // Emerald Amino Acid Sphere
+          ctx.fillStyle = '#00e676';
+          ctx.shadowColor = '#69f0ae';
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(curX, curY, 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 4. Synchronized Educational HUD Badges
+      // Badge 1: Microscopic Villi Surface (0.5s -> 8.5s)
+      if (elapsed >= 0.5 && elapsed <= 8.8) {
+        const a = Math.min(1, Math.min((elapsed - 0.5) * 2, (8.8 - elapsed) * 2));
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.fillStyle = 'rgba(10, 20, 40, 0.9)';
+        ctx.strokeStyle = '#00e5ff';
+        ctx.lineWidth = 2;
+        ctx.shadowColor = '#00e5ff';
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        ctx.roundRect(120, 120, 480, 115, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#80d8ff';
+        ctx.font = 'bold 22px Segoe UI';
+        ctx.fillText('🔬 INTESTINAL VILLI (500x)', 145, 158);
+        ctx.fillStyle = '#e1f5fe';
+        ctx.font = '16px Segoe UI';
+        ctx.fillText('• Millions of finger-like projections', 145, 186);
+        ctx.fillText('• Increases internal absorption area by 30-fold', 145, 210);
+        ctx.restore();
+      }
+
+      // Badge 2: Cellular Diffusion into Bloodstream (8.5s -> 18.5s)
+      if (elapsed >= 8.5 && elapsed <= 18.5) {
+        const a = Math.min(1, Math.min((elapsed - 8.5) * 2, (18.5 - elapsed) * 2));
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.fillStyle = 'rgba(15, 30, 20, 0.9)';
+        ctx.strokeStyle = '#ffd700';
+        ctx.lineWidth = 2;
+        ctx.shadowColor = '#ffd700';
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        ctx.roundRect(1300, 120, 500, 135, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffee58';
+        ctx.font = 'bold 22px Segoe UI';
+        ctx.fillText('🩸 CELLULAR ABSORPTION', 1325, 158);
+        ctx.fillStyle = '#fffde7';
+        ctx.font = '16px Segoe UI';
+        ctx.fillText('• ⬡ Glucose & ● Amino Acids diffuse across cells', 1325, 186);
+        ctx.fillText('• Enters capillary blood network directly', 1325, 210);
+        ctx.fillText('• Circulates to nourish all body cells', 1325, 234);
+        ctx.restore();
+      }
+
+      // 5. Loop or Done
+      if (elapsed < TOTAL_DURATION) {
+        requestAnimationFrame(render);
+      } else {
+        window.__done = true;
+      }
+    }
+  </script>
+</body>
+</html>

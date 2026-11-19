@@ -1,0 +1,231 @@
+{
+  "$schema": "../engine/schema/lesson-spec.json",
+  "topicId": "cbse-7-science-digestive-master",
+  "board": "CBSE",
+  "class": 7,
+  "subject": "Biology",
+  "topic": "Human Digestive System: From Ingestion to Cellular Absorption",
+  "language": "en",
+  "depth": "standard",
+  "aliases": [
+    "Digestive System",
+    "Human Digestion",
+    "Nutrition in Animals",
+    "Digestion Process",
+    "Peristalsis and Villi",
+    "How Food Digested"
+  ],
+  "learningObjectives": [
+    "Observe mechanical mastication and bolus formation by an illustrated character",
+    "Understand anatomical coronal cross-section of the alimentary canal via cutaway reveal",
+    "Witness continuous physical peristaltic wave contractions through the oesophagus",
+    "Analyze gastric churning and mechanical digestion inside the muscular stomach",
+    "Examine microscopic absorption of nutrients through intestinal villi into blood capillaries"
+  ],
+  "script": "Digestion begins the moment we ingest food. Our teeth and saliva break the food into a soft, manageable bolus. As swallowing occurs, a cutaway view reveals the internal alimentary canal. The food enters the oesophagus, propelled downward by peristalsis—involuntary muscular wave contractions that push the bolus smoothly into the stomach. Inside the stomach, powerful muscular walls churn and mix the food with hydrochloric acid and gastric enzymes, liquefying it into chyme. Finally, zooming into the small intestine at five hundred times magnification, microscopic finger-like projections called villi absorb vital nutrient molecules, directly diffusing them across the cellular membrane into circulating blood capillaries.",
+  "chapters": [
+    {
+      "id": "ch_ingestion",
+      "title": "Ingestion & Mastication (Character Action)",
+      "order": 1,
+      "learningOutcome": "Observe food intake, biting, and mechanical chewing forming a bolus."
+    },
+    {
+      "id": "ch_cutaway",
+      "title": "Alimentary Canal (Illustrated Cutaway)",
+      "order": 2,
+      "learningOutcome": "Examine the coronal cross-section of the human digestive tract."
+    },
+    {
+      "id": "ch_peristalsis",
+      "title": "Peristalsis & Gastric Churning (Process Motion)",
+      "order": 3,
+      "learningOutcome": "Understand muscular wave propulsion and mechanical stomach mixing."
+    },
+    {
+      "id": "ch_micro_absorption",
+      "title": "Villi & Capillary Diffusion (Microscopic View)",
+      "order": 4,
+      "learningOutcome": "Observe nutrient molecules passing into the bloodstream."
+    }
+  ],
+  "narrationSegments": [
+    {
+      "id": "seg_01_ingestion",
+      "chapterId": "ch_ingestion",
+      "text": "Digestion begins the moment we ingest food. Our teeth mechanically chew and saliva lubricates the food, forming a soft, swallowable bolus.",
+      "voiceInstructions": {
+        "engine": "sapi",
+        "voice": "Microsoft David Desktop",
+        "rate": 0
+      },
+      "synchronizationCues": [
+        {
+          "cueId": "cue_eat",
+          "relativeTimePercent": 0.1,
+          "triggerActionId": "act_char_eat"
+        }
+      ]
+    },
+    {
+      "id": "seg_02_cutaway",
+      "chapterId": "ch_cutaway",
+      "text": "As swallowing occurs, an illustrated cutaway reveals the alimentary canal, extending from the pharynx down to the stomach and intestines.",
+      "voiceInstructions": {
+        "engine": "sapi",
+        "voice": "Microsoft David Desktop",
+        "rate": 0
+      },
+      "synchronizationCues": [
+        {
+          "cueId": "cue_cutaway",
+          "relativeTimePercent": 0.05,
+          "triggerActionId": "act_reveal_cutaway"
+        }
+      ]
+    },
+    {
+      "id": "seg_03_peristalsis",
+      "chapterId": "ch_peristalsis",
+      "text": "The food moves down the oesophagus through peristalsis: rhythmic, wave-like muscular contractions. In the stomach, powerful muscular walls churn and mix the food with digestive juices, breaking it down into chyme.",
+      "voiceInstructions": {
+        "engine": "sapi",
+        "voice": "Microsoft David Desktop",
+        "rate": 0
+      },
+      "synchronizationCues": [
+        {
+          "cueId": "cue_peristalsis",
+          "relativeTimePercent": 0.05,
+          "triggerActionId": "act_run_peristalsis"
+        },
+        {
+          "cueId": "cue_churning",
+          "relativeTimePercent": 0.5,
+          "triggerActionId": "act_run_churning"
+        }
+      ]
+    },
+    {
+      "id": "seg_04_micro",
+      "chapterId": "ch_micro_absorption",
+      "text": "Inside the small intestine, millions of microscopic villi project into the lumen. Digested nutrient molecules diffuse across the epithelial barrier directly into blood capillaries to nourish the entire body.",
+      "voiceInstructions": {
+        "engine": "sapi",
+        "voice": "Microsoft David Desktop",
+        "rate": 0
+      },
+      "synchronizationCues": [
+        {
+          "cueId": "cue_micro_absorb",
+          "relativeTimePercent": 0.1,
+          "triggerActionId": "act_run_micro"
+        }
+      ]
+    }
+  ],
+  "assetReferences": [],
+  "visualObjectParameters": [
+    {
+      "id": "student_char",
+      "type": "character-rig",
+      "initialProps": {
+        "x": 380,
+        "y": 420,
+        "scale": 1.15,
+        "shirtColor": "#0284c7"
+      }
+    },
+    {
+      "id": "anatomy_cutaway",
+      "type": "cutaway-rig",
+      "initialProps": {
+        "x": 920,
+        "y": 140,
+        "scale": 1.05
+      }
+    },
+    {
+      "id": "villi_micro",
+      "type": "micro-mechanism",
+      "initialProps": {
+        "x": 1460,
+        "y": 380,
+        "scale": 1.1
+      }
+    }
+  ],
+  "animationActions": [
+    {
+      "id": "act_char_eat",
+      "chapterId": "ch_ingestion",
+      "targetId": "student_char",
+      "actionType": "characterEat",
+      "startOffsetRatio": 0.05,
+      "durationRatio": 0.8
+    },
+    {
+      "id": "act_reveal_cutaway",
+      "chapterId": "ch_cutaway",
+      "targetId": "anatomy_cutaway",
+      "actionType": "cutawayReveal",
+      "startOffsetRatio": 0.05,
+      "durationRatio": 0.6
+    },
+    {
+      "id": "act_run_peristalsis",
+      "chapterId": "ch_peristalsis",
+      "targetId": "anatomy_cutaway",
+      "actionType": "peristalsis",
+      "startOffsetRatio": 0.05,
+      "durationRatio": 0.4
+    },
+    {
+      "id": "act_run_churning",
+      "chapterId": "ch_peristalsis",
+      "targetId": "anatomy_cutaway",
+      "actionType": "gastricChurning",
+      "startOffsetRatio": 0.45,
+      "durationRatio": 0.5
+    },
+    {
+      "id": "act_run_micro",
+      "chapterId": "ch_micro_absorption",
+      "targetId": "villi_micro",
+      "actionType": "microAbsorption",
+      "startOffsetRatio": 0.05,
+      "durationRatio": 0.9
+    }
+  ],
+  "cameraInstructions": [
+    {
+      "id": "cam_ch1",
+      "chapterId": "ch_ingestion",
+      "targetBox": { "x": 100, "y": 200, "w": 1200, "h": 750 },
+      "easing": "power2.inOut"
+    },
+    {
+      "id": "cam_ch2",
+      "chapterId": "ch_cutaway",
+      "targetBox": { "x": 500, "y": 80, "w": 1300, "h": 850 },
+      "easing": "power2.inOut"
+    },
+    {
+      "id": "cam_ch3",
+      "chapterId": "ch_peristalsis",
+      "targetBox": { "x": 800, "y": 200, "w": 900, "h": 700 },
+      "easing": "power2.inOut"
+    },
+    {
+      "id": "cam_ch4",
+      "chapterId": "ch_micro_absorption",
+      "targetBox": { "x": 1050, "y": 140, "w": 850, "h": 580 },
+      "easing": "power2.inOut"
+    }
+  ],
+  "expectedEducationalOutcomes": [
+    "Student understands that digestion is both mechanical and chemical.",
+    "Student visualizes peristalsis as a muscular traveling wave rather than gravity drop.",
+    "Student comprehends villi function in increasing surface area for active cellular diffusion."
+  ]
+}

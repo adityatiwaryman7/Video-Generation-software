@@ -1,0 +1,9 @@
+{
+  "title": "Human Digestive System - 1080p Studio Quality Test",
+  "voice": "brian",
+  "width": 1920,
+  "height": 1080,
+  "audio": "output/quality-test/voice.mp3",
+  "html": "output/quality-test/page.html",
+  "script": "When we eat, our teeth crush food while saliva begins breaking down starch, forming a soft bolus. As we swallow, rhythmic muscular contractions called peristalsis actively squeeze the bolus down the oesophagus. Entering the stomach, powerful muscular walls churn and mix the food with acidic gastric juices, melting it into liquid chyme. Finally, in the small intestine, millions of finger-like villi absorb rich nutrients directly into the bloodstream."
+}

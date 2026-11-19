@@ -1,0 +1,218 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AagronUniversalLessonSpecification",
+  "description": "Universal Schema for Offline 2D Educational Video Packages",
+  "type": "object",
+  "required": [
+    "topicId",
+    "board",
+    "class",
+    "subject",
+    "topic",
+    "learningObjectives",
+    "script",
+    "chapters",
+    "narrationSegments",
+    "visualObjectParameters",
+    "animationActions",
+    "cameraInstructions",
+    "expectedEducationalOutcomes"
+  ],
+  "properties": {
+    "topicId": {
+      "type": "string",
+      "description": "Unique slug identifier for the lesson"
+    },
+    "board": {
+      "type": "string",
+      "enum": ["CBSE", "ICSE", "State", "Universal"]
+    },
+    "class": {
+      "type": ["string", "integer"],
+      "description": "Grade/class level (e.g. 7, 8, 9, 10)"
+    },
+    "subject": {
+      "type": "string",
+      "enum": ["Science", "Mathematics", "Physics", "Chemistry", "Biology", "History", "Geography", "Economics"]
+    },
+    "topic": {
+      "type": "string",
+      "description": "Official curriculum topic title"
+    },
+    "language": {
+      "type": "string",
+      "enum": ["en", "hi"],
+      "default": "en"
+    },
+    "depth": {
+      "type": "string",
+      "enum": ["summary", "standard", "in_depth"],
+      "default": "standard"
+    },
+    "aliases": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Search aliases and alternate search phrases"
+    },
+    "learningObjectives": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "script": {
+      "type": "string",
+      "description": "Full unabbreviated instructional narration script"
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "order"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "order": { "type": "integer" },
+          "learningOutcome": { "type": "string" }
+        }
+      }
+    },
+    "narrationSegments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "chapterId", "text"],
+        "properties": {
+          "id": { "type": "string" },
+          "chapterId": { "type": "string" },
+          "text": { "type": "string" },
+          "audioFile": { "type": "string", "description": "Optional pre-recorded audio relative path" },
+          "voiceInstructions": {
+            "type": "object",
+            "properties": {
+              "engine": { "type": "string", "enum": ["sapi", "recorded", "piper", "espeak"] },
+              "voice": { "type": "string" },
+              "rate": { "type": "number" },
+              "pitch": { "type": "number" }
+            }
+          },
+          "synchronizationCues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["cueId", "relativeTimePercent", "triggerActionId"],
+              "properties": {
+                "cueId": { "type": "string" },
+                "relativeTimePercent": { "type": "number", "minimum": 0, "maximum": 1 },
+                "triggerActionId": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "assetReferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "file"],
+        "properties": {
+          "id": { "type": "string" },
+          "file": { "type": "string" },
+          "type": { "type": "string", "enum": ["svg", "png", "vector-rig"] },
+          "layers": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "visualObjectParameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string", "enum": ["vector-rig", "character-rig", "cutaway-rig", "micro-mechanism", "shape", "path", "text-label", "formula", "particle-emitter"] },
+          "assetRef": { "type": "string" },
+          "initialProps": {
+            "type": "object",
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "scale": { "type": "number" },
+              "opacity": { "type": "number" },
+              "rotation": { "type": "number" },
+              "fill": { "type": "string" },
+              "stroke": { "type": "string" },
+              "strokeWidth": { "type": "number" },
+              "text": { "type": "string" },
+              "fontSize": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "animationActions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "targetId", "actionType"],
+        "properties": {
+          "id": { "type": "string" },
+          "chapterId": { "type": "string" },
+          "targetId": { "type": "string" },
+          "actionType": {
+            "type": "string",
+            "enum": [
+              "transform",
+              "pathMove",
+              "deform",
+              "particleFlow",
+              "pulse",
+              "rotate",
+              "fadeIn",
+              "fadeOut",
+              "chemicalBond",
+              "geometricProof",
+              "topographicContour",
+              "characterEat",
+              "characterSpeak",
+              "cutawayReveal",
+              "peristalsis",
+              "gastricChurning",
+              "microAbsorption"
+            ]
+          },
+          "startOffsetRatio": { "type": "number", "minimum": 0, "maximum": 1 },
+          "durationRatio": { "type": "number", "minimum": 0, "maximum": 1 },
+          "easing": { "type": "string" },
+          "params": { "type": "object" }
+        }
+      }
+    },
+    "cameraInstructions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "chapterId", "targetBox"],
+        "properties": {
+          "id": { "type": "string" },
+          "chapterId": { "type": "string" },
+          "targetBox": {
+            "type": "object",
+            "required": ["x", "y", "w", "h"],
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "w": { "type": "number" },
+              "h": { "type": "number" }
+            }
+          },
+          "durationRatio": { "type": "number" },
+          "easing": { "type": "string" }
+        }
+      }
+    },
+    "expectedEducationalOutcomes": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

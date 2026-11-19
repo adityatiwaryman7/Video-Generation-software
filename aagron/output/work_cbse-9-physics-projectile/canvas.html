@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>CBSE 9 Physics: Projectile Motion and Parabolic Trajectory</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    background: #060914;
+    color: #f8fafc;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+    position: relative;
+    user-select: none;
+  }
+  #viewport {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 40%, #0d1527 0%, #060914 90%);
+  }
+  svg#cinemaStage {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: hidden;
+  }
+  .hud-header {
+    position: absolute;
+    top: 36px;
+    left: 48px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    padding: 8px 20px;
+    border-radius: 30px;
+    z-index: 100;
+  }
+  .hud-badge {
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .hud-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #f1f5f9;
+    letter-spacing: -0.2px;
+  }
+  #subtitlesBox {
+    position: absolute;
+    bottom: 50px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 100;
+  }
+  #subtitleText {
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(14px);
+    padding: 14px 34px;
+    border-radius: 40px;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.3px;
+    color: #f8fafc;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+    max-width: 1350px;
+    text-align: center;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .vignette {
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 160px rgba(0,0,0,0.85);
+    pointer-events: none;
+    z-index: 50;
+  }
+</style>
+</head>
+<body>
+
+  <div id="viewport">
+    <div class="hud-header">
+      <span class="hud-badge">CBSE CLASS 9</span>
+      <span class="hud-title" id="hudChapterTitle">Physics: Projectile Motion and Parabolic Trajectory</span>
+    </div>
+
+    <svg id="cinemaStage" viewBox="0 0 1920 1080">
+      <defs>
+        <g id="asset_projectile_svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" width="1000" height="800">
+  <defs>
+    <linearGradient id="gridGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Plane -->
+  <rect x="50" y="650" width="900" height="100" rx="10" fill="#334155"/>
+  <line x1="50" y1="650" x2="950" y2="650" stroke="#64748b" stroke-width="4"/>
+
+  <!-- Cannon / Launcher at x=100, y=650 -->
+  <g id="cannonLauncher">
+    <circle cx="100" cy="650" r="30" fill="#475569" stroke="#94a3b8" stroke-width="3"/>
+    <!-- Barrel tilted at 45 degrees -->
+    <rect x="85" y="580" width="30" height="70" rx="6" fill="#64748b" stroke="#cbd5e1" stroke-width="2" transform="rotate(45, 100, 650)"/>
+  </g>
+
+  <!-- Parabolic Trajectory Path -->
+  <path id="trajectoryCurve" d="M 120 630 Q 450 150 820 650" fill="none" stroke="#38bdf8" stroke-width="5" stroke-dasharray="12 8"/>
+
+  <!-- Peak Height Callout -->
+  <line x1="450" y1="280" x2="450" y2="650" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="450" cy="280" r="6" fill="#f59e0b"/>
+  <text x="470" y="275" font-size="20" font-weight="700" fill="#fbbf24">Maximum Height (H_max)</text>
+  <text x="470" y="300" font-size="16" fill="#94a3b8">v_y = 0 m/s</text>
+
+  <!-- Velocity Vector Arrows at Launch -->
+  <g id="velocityVectors" transform="translate(140, 610)">
+    <!-- Main Velocity vector v_0 -->
+    <line x1="0" y1="0" x2="80" y2="-80" stroke="#10b981" stroke-width="4"/>
+    <text x="85" y="-85" font-size="18" font-weight="700" fill="#34d399">v₀ (Initial Velocity)</text>
+    <!-- Horizontal Component v_x -->
+    <line x1="0" y1="0" x2="80" y2="0" stroke="#06b6d4" stroke-width="3"/>
+    <text x="40" y="20" font-size="15" fill="#38bdf8">v_x = v₀ cos θ</text>
+    <!-- Vertical Component v_y -->
+    <line x1="0" y1="0" x2="0" y2="-80" stroke="#f43f5e" stroke-width="3"/>
+    <text x="-70" y="-40" font-size="15" fill="#f87171">v_y = v₀ sin θ</text>
+  </g>
+
+  <!-- Range Dimension Line -->
+  <line x1="120" y1="690" x2="820" y2="690" stroke="#a855f7" stroke-width="3"/>
+  <text x="470" y="730" font-size="22" font-weight="700" fill="#c084fc" text-anchor="middle">Horizontal Range (R)</text>
+</svg>
+</g>
+
+        <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="5" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <g id="world">
+        
+            <g id="projectile_rig" class="anim-object" transform="translate(460, 140) scale(1.1) rotate(0)" opacity="1">
+              <use href="#asset_projectile_svg" />
+            </g>
+
+              <circle id="projectile_ball" class="anim-object" cx="580" cy="770" r="14" 
+                      fill="#fbbf24" stroke="#f59e0b" stroke-width="3" opacity="1"/>
+
+      </g>
+    </svg>
+
+    <div class="vignette"></div>
+
+    <div id="subtitlesBox">
+      <div id="subtitleText">Initializing educational lesson...</div>
+    </div>
+  </div>
+
+<script>
+  window.__TOTAL_DURATION = 31.997777999999997;
+  window.__SEGMENT_DURATIONS = [12.062313,9.812789,10.122676];
+
+  const spec = {"topicId":"cbse-9-physics-projectile","board":"CBSE","class":9,"subject":"Physics","topic":"Projectile Motion and Parabolic Trajectory","aliases":["projectile motion","trajectory physics","two dimensional motion","parabolic flight"],"learningObjectives":["Understand two-dimensional motion under constant gravitational acceleration","Resolve initial velocity into horizontal and vertical components","Identify maximum height where vertical velocity is zero","Calculate the total horizontal range"],"script":"When an object is thrown into the air at an angle, it experiences projectile motion. Because gravity only pulls straight downward, the object's horizontal velocity remains constant throughout its flight, while its vertical velocity continuously decreases on the way up and increases on the way down. This combination of constant horizontal motion and accelerated vertical motion traces a characteristic curve known as a parabola. At the very peak of the trajectory, the vertical velocity becomes zero for an instant, determining the maximum height. As the projectile falls back to ground level, the total distance traveled is its horizontal range, which reaches its theoretical maximum when launched at a forty-five degree angle.","chapters":[{"id":"ch1_launch","title":"Velocity Components at Launch","order":1,"learningOutcome":"Resolve v_x and v_y components"},{"id":"ch2_peak","title":"Parabolic Trajectory & Maximum Height","order":2,"learningOutcome":"Understand v_y = 0 at peak height"},{"id":"ch3_range","title":"Horizontal Range and Gravity","order":3,"learningOutcome":"Calculate maximum range at 45 degrees"}],"narrationSegments":[{"id":"seg_phy_1","chapterId":"ch1_launch","text":"When a projectile is launched at an angle, its initial velocity splits into two independent components: a constant horizontal velocity, and a vertical velocity governed by gravity.","voiceInstructions":{"engine":"sapi","voice":"Microsoft David Desktop","rate":0},"synchronizationCues":[{"cueId":"cue_launch_vectors","relativeTimePercent":0.35,"triggerActionId":"act_launch_focus"}]},{"id":"seg_phy_2","chapterId":"ch2_peak","text":"As the object rises, gravity slows its vertical speed until it reaches zero at maximum height, carving out a symmetrical parabolic trajectory.","voiceInstructions":{"engine":"sapi","voice":"Microsoft David Desktop","rate":0},"synchronizationCues":[{"cueId":"cue_trajectory_glow","relativeTimePercent":0.4,"triggerActionId":"act_peak_highlight"}]},{"id":"seg_phy_3","chapterId":"ch3_range","text":"The projectile completes its flight when it returns to earth, covering a total horizontal distance called the range, which peaks at a forty-five degree launch angle.","voiceInstructions":{"engine":"sapi","voice":"Microsoft David Desktop","rate":0},"synchronizationCues":[{"cueId":"cue_range_display","relativeTimePercent":0.5,"triggerActionId":"act_range_reveal"}]}],"assetReferences":[{"id":"projectile_svg","file":"aagron/assets/physics/projectile.svg","type":"svg"}],"visualObjectParameters":[{"id":"projectile_rig","type":"vector-rig","assetRef":"projectile_svg","initialProps":{"x":460,"y":140,"scale":1.1,"opacity":1}},{"id":"projectile_ball","type":"shape","initialProps":{"shapeType":"circle","x":580,"y":770,"radius":14,"fill":"#fbbf24","stroke":"#f59e0b","strokeWidth":3,"opacity":1}}],"animationActions":[{"id":"act_launch_focus","chapterId":"ch1_launch","targetId":"projectile_ball","actionType":"pulse","startOffsetRatio":0.2,"durationRatio":0.6,"params":{"scale":1.3,"repeat":2}},{"id":"act_peak_highlight","chapterId":"ch2_peak","targetId":"projectile_ball","actionType":"transform","startOffsetRatio":0.1,"durationRatio":0.7,"params":{"x":950,"y":450}},{"id":"act_range_reveal","chapterId":"ch3_range","targetId":"projectile_ball","actionType":"transform","startOffsetRatio":0.1,"durationRatio":0.7,"params":{"x":1360,"y":790}}],"cameraInstructions":[{"id":"cam_p1","chapterId":"ch1_launch","targetBox":{"x":300,"y":400,"w":1000,"h":600},"durationRatio":0.3,"easing":"power2.out"},{"id":"cam_p2","chapterId":"ch2_peak","targetBox":{"x":100,"y":100,"w":1720,"h":960},"durationRatio":0.35,"easing":"power2.inOut"},{"id":"cam_p3","chapterId":"ch3_range","targetBox":{"x":0,"y":0,"w":1920,"h":1080},"durationRatio":0.3,"easing":"power2.inOut"}],"expectedEducationalOutcomes":["Student understands independence of horizontal and vertical velocity components","Student visualizes parabolic trajectory path","Student grasps zero vertical velocity condition at maximum height"]};
+  const audioSegments = [{"id":"seg_phy_1","chapterId":"ch1_launch","text":"When a projectile is launched at an angle, its initial velocity splits into two independent components: a constant horizontal velocity, and a vertical velocity governed by gravity.","audioPath":"C:\\Users\\ADITYA TIWARI\\Downloads\\explainer-video-main\\aagron\\output\\audio_cache\\7892984501ffbcc3ecda.mp3","duration":12.062313,"synchronizationCues":[{"cueId":"cue_launch_vectors","relativeTimePercent":0.35,"triggerActionId":"act_launch_focus"}]},{"id":"seg_phy_2","chapterId":"ch2_peak","text":"As the object rises, gravity slows its vertical speed until it reaches zero at maximum height, carving out a symmetrical parabolic trajectory.","audioPath":"C:\\Users\\ADITYA TIWARI\\Downloads\\explainer-video-main\\aagron\\output\\audio_cache\\77464e247231dc7983c1.mp3","duration":9.812789,"synchronizationCues":[{"cueId":"cue_trajectory_glow","relativeTimePercent":0.4,"triggerActionId":"act_peak_highlight"}]},{"id":"seg_phy_3","chapterId":"ch3_range","text":"The projectile completes its flight when it returns to earth, covering a total horizontal distance called the range, which peaks at a forty-five degree launch angle.","audioPath":"C:\\Users\\ADITYA TIWARI\\Downloads\\explainer-video-main\\aagron\\output\\audio_cache\\882ab0e497aa76415a15.mp3","duration":10.122676,"synchronizationCues":[{"cueId":"cue_range_display","relativeTimePercent":0.5,"triggerActionId":"act_range_reveal"}]}];
+  const chapterDurations = {"ch1_launch":12.062313,"ch2_peak":9.812789,"ch3_range":10.122676};
+
+  const stage = document.getElementById('cinemaStage');
+  const hudTitle = document.getElementById('hudChapterTitle');
+  const subEl = document.getElementById('subtitleText');
+
+  // Virtual Camera Controller
+  const camera = { x: 0, y: 0, w: 1920, h: 1080 };
+  function updateCamera() {
+    stage.setAttribute('viewBox', `${camera.x} ${camera.y} ${camera.w} ${camera.h}`);
+  }
+
+  function setSubtitle(text) {
+    gsap.to(subEl, {
+      opacity: 0,
+      y: 6,
+      duration: 0.18,
+      onComplete: () => {
+        subEl.textContent = text;
+        gsap.to(subEl, { opacity: 1, y: 0, duration: 0.22 });
+      }
+    });
+  }
+
+  // Setup dynamic particle emitters if present
+  document.querySelectorAll('.particle-emitter').forEach(emitter => {
+    const count = parseInt(emitter.getAttribute('data-count')) || 15;
+    const color = emitter.getAttribute('data-color') || '#38bdf8';
+    const pathSelector = emitter.getAttribute('data-path');
+    const pathElem = pathSelector ? document.querySelector(pathSelector) : null;
+    
+    for (let i = 0; i < count; i++) {
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      p.setAttribute('r', '5');
+      p.setAttribute('fill', color);
+      p.setAttribute('opacity', '0.85');
+      p.setAttribute('filter', 'url(#softGlow)');
+      emitter.appendChild(p);
+
+      if (pathElem && pathElem.getTotalLength) {
+        const len = pathElem.getTotalLength();
+        const ptObj = { progress: i / count };
+        gsap.to(ptObj, {
+          progress: 1,
+          duration: 3 + (i % 3),
+          repeat: -1,
+          ease: "none",
+          onUpdate: () => {
+            const pt = pathElem.getPointAtLength((ptObj.progress % 1) * len);
+            p.setAttribute('cx', pt.x);
+            p.setAttribute('cy', pt.y);
+          }
+        });
+      }
+    }
+  });
+
+  // Orchestrate master animation timeline driven strictly by narration
+  async function runLesson() {
+    const masterTl = gsap.timeline({
+      onComplete: () => {
+        window.__done = true;
+      }
+    });
+
+    let currentTimelineTime = 0;
+
+    for (let cIdx = 0; cIdx < spec.chapters.length; cIdx++) {
+      const chapter = spec.chapters[cIdx];
+      const chDuration = chapterDurations[chapter.id] || 5;
+
+      // Update HUD Chapter Title
+      masterTl.call(() => {
+        hudTitle.textContent = `${cIdx + 1}. ${chapter.title}`;
+      }, null, currentTimelineTime);
+
+      // Camera instruction for this chapter
+      const cam = spec.cameraInstructions.find(ci => ci.chapterId === chapter.id) || 
+                  { targetBox: { x: 0, y: 0, w: 1920, h: 1080 } };
+      
+      masterTl.to(camera, {
+        x: cam.targetBox.x,
+        y: cam.targetBox.y,
+        w: cam.targetBox.w,
+        h: cam.targetBox.h,
+        duration: Math.min(2.0, chDuration * 0.4),
+        ease: cam.easing || "power2.inOut",
+        onUpdate: updateCamera
+      }, currentTimelineTime);
+
+      // Animation actions for this chapter
+      const actions = spec.animationActions.filter(a => a.chapterId === chapter.id);
+      for (const act of actions) {
+        const el = document.getElementById(act.targetId);
+        if (!el) continue;
+
+        const startRatio = act.startOffsetRatio !== undefined ? act.startOffsetRatio : 0.1;
+        const durRatio = act.durationRatio !== undefined ? act.durationRatio : 0.5;
+        const actStartTime = currentTimelineTime + (chDuration * startRatio);
+        const actDuration = Math.max(0.4, chDuration * durRatio);
+
+        if (act.actionType === 'transform') {
+          masterTl.to(el, {
+            ...act.params,
+            duration: actDuration,
+            ease: act.easing || "power2.out"
+          }, actStartTime);
+        } else if (act.actionType === 'fadeIn') {
+          masterTl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: actDuration }, actStartTime);
+        } else if (act.actionType === 'fadeOut') {
+          masterTl.to(el, { opacity: 0, duration: actDuration }, actStartTime);
+        } else if (act.actionType === 'pulse') {
+          masterTl.to(el, {
+            scale: act.params && act.params.scale || 1.15,
+            transformOrigin: "center center",
+            duration: actDuration * 0.5,
+            repeat: act.params && act.params.repeat || 3,
+            yoyo: true,
+            ease: "sine.inOut"
+          }, actStartTime);
+        } else if (act.actionType === 'rotate') {
+          masterTl.to(el, {
+            rotation: act.params && act.params.rotation || 360,
+            transformOrigin: "center center",
+            duration: actDuration,
+            ease: act.easing || "none"
+          }, actStartTime);
+        }
+      }
+
+      // Narration segments & subtitles for this chapter
+      const segs = audioSegments.filter(s => s.chapterId === chapter.id);
+      let segStartTime = currentTimelineTime;
+      for (const seg of segs) {
+        masterTl.call(() => {
+          setSubtitle(seg.text);
+        }, null, segStartTime);
+
+        // Process synchronization cues
+        if (Array.isArray(seg.synchronizationCues)) {
+          for (const cue of seg.synchronizationCues) {
+            const cueTime = segStartTime + (seg.duration * cue.relativeTimePercent);
+            const cueAction = spec.animationActions.find(a => a.id === cue.triggerActionId);
+            if (cueAction) {
+              const cueEl = document.getElementById(cueAction.targetId);
+              if (cueEl) {
+                masterTl.to(cueEl, {
+                  ...cueAction.params,
+                  duration: Math.max(0.4, seg.duration * (cueAction.durationRatio || 0.4)),
+                  ease: cueAction.easing || "power2.out"
+                }, cueTime);
+              }
+            }
+          }
+        }
+        segStartTime += seg.duration;
+      }
+
+      currentTimelineTime += chDuration;
+    }
+  }
+
+  window.addEventListener('load', () => setTimeout(runLesson, 200));
+</script>
+</body>
+</html>

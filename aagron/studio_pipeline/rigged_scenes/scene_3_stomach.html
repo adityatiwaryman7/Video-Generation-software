@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Scene 3: Stomach Churning & Acid Bath</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html { width: 1920px; height: 1080px; overflow: hidden; background: #0a0404; font-family: 'Segoe UI', system-ui, sans-serif; }
+    #canvas { width: 1920px; height: 1080px; display: block; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" width="1920" height="1080"></canvas>
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const bgImg = new Image();
+    bgImg.src = '../assets/scene_3_stomach.jpg';
+
+    const TOTAL_DURATION = 13.99; // exact audio duration in seconds
+    let startTime = null;
+    window.__done = false;
+
+    // 1. Rising Bubble Particle Physics Simulation
+    const BUBBLE_COUNT = 90;
+    const bubbles = [];
+    for (let i = 0; i < BUBBLE_COUNT; i++) {
+      bubbles.push({
+        x: 400 + Math.random() * 1100,
+        y: 650 + Math.random() * 350,
+        r: Math.random() * 8 + 3,
+        vy: -(Math.random() * 2.5 + 1.2),
+        vx: (Math.random() - 0.5) * 0.8,
+        wobbleSpeed: Math.random() * 0.05 + 0.02,
+        wobbleAmp: Math.random() * 15 + 5,
+        alpha: Math.random() * 0.7 + 0.3,
+        popping: false,
+        popRadius: 0
+      });
+    }
+
+    // 2. Rising Acid Steam / Chemical Vapor Particles
+    const STEAM_COUNT = 45;
+    const steam = [];
+    for (let i = 0; i < STEAM_COUNT; i++) {
+      steam.push({
+        x: 700 + Math.random() * 600,
+        y: 650 + Math.random() * 200,
+        vx: (Math.random() - 0.5) * 1.5,
+        vy: -(Math.random() * 1.8 + 0.8),
+        size: Math.random() * 30 + 15,
+        alpha: 0,
+        maxAlpha: Math.random() * 0.25 + 0.1
+      });
+    }
+
+    // 3. Food Chunks Disintegrating into Microscopic Chyme
+    const FOOD_CHUNKS = [
+      { startX: 1250, startY: 350, targetX: 1050, targetY: 720, color: '#ff7043', label: 'Carbohydrate', r: 24 },
+      { startX: 1320, startY: 280, targetX: 850, targetY: 760, color: '#66bb6a', label: 'Vegetable', r: 20 },
+      { startX: 1180, startY: 420, targetX: 950, targetY: 810, color: '#d32f2f', label: 'Protein', r: 22 }
+    ];
+
+    const CHYME_DROPLETS = [];
+    for (let i = 0; i < 160; i++) {
+      CHYME_DROPLETS.push({
+        x: 950 + (Math.random() - 0.5) * 200,
+        y: 750 + (Math.random() - 0.5) * 120,
+        vx: (Math.random() - 0.5) * 2.2,
+        vy: (Math.random() - 0.5) * 1.8,
+        r: Math.random() * 4 + 1.5,
+        color: Math.random() > 0.4 ? '#ffee58' : '#aed581',
+        alpha: 0
+      });
+    }
+
+    bgImg.onload = () => {
+      requestAnimationFrame(render);
+    };
+
+    function render(now) {
+      if (!startTime) startTime = now;
+      const elapsed = (now - startTime) / 1000;
+      const progress = Math.min(elapsed / TOTAL_DURATION, 1);
+
+      ctx.clearRect(0, 0, 1920, 1080);
+
+      // 1. Draw Base Artwork with cinematic breathing / churning deformation
+      const pulse = Math.sin(elapsed * 2.5) * 0.015;
+      const zoom = 1.02 + pulse;
+      const w = 1920 * zoom;
+      const h = 1080 * zoom;
+      const dx = (1920 - w) / 2;
+      const dy = (1080 - h) / 2;
+      ctx.drawImage(bgImg, dx, dy, w, h);
+
+      // 2. Churning Peristaltic Wall Shockwaves (Muscular Grinding Contractions)
+      const shockwaveCycle = (elapsed % 2.5) / 2.5;
+      ctx.save();
+      ctx.strokeStyle = `rgba(255, 120, 100, ${Math.max(0, 1 - shockwaveCycle) * 0.7})`;
+      ctx.lineWidth = 12 * (1 - shockwaveCycle);
+      ctx.shadowColor = '#ff3d00';
+      ctx.shadowBlur = 25;
+
+      // Left Wall Rugae Wave
+      ctx.beginPath();
+      ctx.arc(350 + shockwaveCycle * 120, 520, 180 + shockwaveCycle * 80, -Math.PI * 0.3, Math.PI * 0.3);
+      ctx.stroke();
+
+      // Right Wall Rugae Wave
+      ctx.beginPath();
+      ctx.arc(1550 - shockwaveCycle * 120, 480, 200 + shockwaveCycle * 90, Math.PI * 0.7, Math.PI * 1.3);
+      ctx.stroke();
+      ctx.restore();
+
+      // 3. Fluid Acid Surface Dynamic Ripples
+      ctx.save();
+      const waveGrad = ctx.createLinearGradient(300, 680, 1500, 780);
+      waveGrad.addColorStop(0, 'rgba(0, 230, 118, 0.45)');
+      waveGrad.addColorStop(0.5, 'rgba(255, 238, 88, 0.55)');
+      waveGrad.addColorStop(1, 'rgba(0, 200, 83, 0.4)');
+      ctx.fillStyle = waveGrad;
+      ctx.shadowColor = '#00e676';
+      ctx.shadowBlur = 20;
+
+      ctx.beginPath();
+      ctx.moveTo(250, 700);
+      for (let x = 250; x <= 1650; x += 30) {
+        const y = 680 + Math.sin(x * 0.015 + now * 0.005) * 16 + Math.cos(x * 0.02 - now * 0.003) * 10;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(1650, 1080);
+      ctx.lineTo(250, 1080);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // 4. Rising Fizzing Bubbles (Physics with Buoyancy & Popping)
+      for (let i = 0; i < bubbles.length; i++) {
+        const b = bubbles[i];
+        if (!b.popping) {
+          b.y += b.vy;
+          b.x += b.vx + Math.sin(now * b.wobbleSpeed) * 0.6;
+
+          // Pop condition near surface
+          if (b.y < 670 + Math.sin(b.x * 0.01) * 20) {
+            b.popping = true;
+            b.popRadius = b.r;
+          }
+
+          ctx.save();
+          ctx.strokeStyle = `rgba(180, 255, 200, ${b.alpha})`;
+          ctx.lineWidth = 2;
+          ctx.fillStyle = `rgba(100, 255, 150, ${b.alpha * 0.4})`;
+          ctx.shadowColor = '#00e676';
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Bubble specular highlight
+          ctx.fillStyle = `rgba(255, 255, 255, ${b.alpha * 0.8})`;
+          ctx.beginPath();
+          ctx.arc(b.x - b.r * 0.35, b.y - b.r * 0.35, b.r * 0.25, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else {
+          // Popping burst animation
+          b.popRadius += 1.8;
+          b.alpha -= 0.08;
+          ctx.save();
+          ctx.strokeStyle = `rgba(200, 255, 220, ${Math.max(0, b.alpha)})`;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.popRadius, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+
+          if (b.alpha <= 0) {
+            b.popping = false;
+            b.y = 850 + Math.random() * 200;
+            b.x = 400 + Math.random() * 1100;
+            b.r = Math.random() * 8 + 3;
+            b.alpha = Math.random() * 0.7 + 0.3;
+          }
+        }
+      }
+
+      // 5. Rising Chemical Vapor (Steam Fumes)
+      for (let i = 0; i < steam.length; i++) {
+        const s = steam[i];
+        s.y += s.vy;
+        s.x += s.vx + Math.sin(now * 0.003 + i) * 0.5;
+        s.size += 0.4;
+        if (s.y < 350) {
+          s.alpha -= 0.008;
+        } else {
+          s.alpha = Math.min(s.maxAlpha, s.alpha + 0.01);
+        }
+
+        if (s.alpha <= 0 && s.y < 400) {
+          s.x = 700 + Math.random() * 600;
+          s.y = 660 + Math.random() * 100;
+          s.size = Math.random() * 25 + 10;
+          s.alpha = 0;
+        }
+
+        ctx.save();
+        const steamGrad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.size);
+        steamGrad.addColorStop(0, `rgba(220, 255, 235, ${Math.max(0, s.alpha)})`);
+        steamGrad.addColorStop(1, 'rgba(180, 240, 210, 0)');
+        ctx.fillStyle = steamGrad;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 6. Food Dissolution into Liquid Chyme
+      // Food chunks drop in at t=1.5s, tumble and dissolve by t=7.0s
+      const dissolveProgress = Math.max(0, Math.min(1, (elapsed - 2.0) / 6.5));
+
+      for (let i = 0; i < FOOD_CHUNKS.length; i++) {
+        const fc = FOOD_CHUNKS[i];
+        const cx = fc.startX + (fc.targetX - fc.startX) * Math.min(1, elapsed / 3.5);
+        const cy = fc.startY + (fc.targetY - fc.startY) * Math.min(1, elapsed / 3.5) + Math.sin(now * 0.004 + i) * 8;
+        const currentR = Math.max(0, fc.r * (1 - dissolveProgress * 0.85));
+
+        if (currentR > 2) {
+          ctx.save();
+          ctx.fillStyle = fc.color;
+          ctx.shadowColor = fc.color;
+          ctx.shadowBlur = 15;
+          ctx.beginPath();
+          ctx.arc(cx, cy, currentR, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Sizzling acid reaction around food
+          ctx.strokeStyle = '#ffee58';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, currentR + Math.sin(now * 0.02 + i) * 4 + 4, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // Microscopic Chyme Droplets swarm into existence as food breaks down
+      const chymeOpacity = Math.min(1, Math.max(0, (elapsed - 4.0) / 4.0));
+      if (chymeOpacity > 0) {
+        for (let i = 0; i < CHYME_DROPLETS.length; i++) {
+          const cd = CHYME_DROPLETS[i];
+          cd.x += cd.vx;
+          cd.y += cd.vy + Math.sin(now * 0.005 + i) * 0.5;
+
+          // Keep in acid pool basin
+          if (cd.x < 500) cd.vx = Math.abs(cd.vx);
+          if (cd.x > 1400) cd.vx = -Math.abs(cd.vx);
+          if (cd.y < 700) cd.vy = Math.abs(cd.vy);
+          if (cd.y > 980) cd.vy = -Math.abs(cd.vy);
+
+          ctx.save();
+          ctx.fillStyle = cd.color;
+          ctx.globalAlpha = chymeOpacity * 0.8;
+          ctx.shadowColor = '#fff59d';
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(cd.x, cd.y, cd.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // 7. Synchronized Educational HUD Badges
+      // Badge 1: Rugae Churning (0.5s -> 6.5s)
+      if (elapsed >= 0.5 && elapsed <= 6.8) {
+        const a = Math.min(1, Math.min((elapsed - 0.5) * 2, (6.8 - elapsed) * 2));
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.fillStyle = 'rgba(30, 10, 15, 0.9)';
+        ctx.strokeStyle = '#ff5252';
+        ctx.lineWidth = 2;
+        ctx.shadowColor = '#ff5252';
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        ctx.roundRect(140, 120, 480, 105, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ff8a80';
+        ctx.font = 'bold 22px Segoe UI';
+        ctx.fillText('⚡ MECHANICAL CHURNING', 165, 158);
+        ctx.fillStyle = '#ffebee';
+        ctx.font = '16px Segoe UI';
+        ctx.fillText('• Powerful muscular rugae walls vigorously churn', 165, 186);
+        ctx.fillText('• Food is physically crushed & mixed with acid', 165, 210);
+        ctx.restore();
+      }
+
+      // Badge 2: Chemical Digestion & Chyme (6.5s -> 13.8s)
+      if (elapsed >= 6.5 && elapsed <= 13.8) {
+        const a = Math.min(1, Math.min((elapsed - 6.5) * 2, (13.8 - elapsed) * 2));
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.fillStyle = 'rgba(10, 30, 20, 0.9)';
+        ctx.strokeStyle = '#00e676';
+        ctx.lineWidth = 2;
+        ctx.shadowColor = '#00e676';
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        ctx.roundRect(1280, 140, 500, 120, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#69f0ae';
+        ctx.font = 'bold 22px Segoe UI';
+        ctx.fillText('🧪 CHEMICAL BATH (HCl & PEPSIN)', 1305, 178);
+        ctx.fillStyle = '#e8f5e9';
+        ctx.font = '16px Segoe UI';
+        ctx.fillText('• pH 1.5–2.0 hydrochloric acid denatures proteins', 1305, 206);
+        ctx.fillText('• Pepsin enzymes cleave peptide chains', 1305, 228);
+        ctx.fillText('• Solids dissolve into nutrient-rich liquid CHYME', 1305, 250);
+        ctx.restore();
+      }
+
+      // 8. Loop or Done
+      if (elapsed < TOTAL_DURATION) {
+        requestAnimationFrame(render);
+      } else {
+        window.__done = true;
+      }
+    }
+  </script>
+</body>
+</html>

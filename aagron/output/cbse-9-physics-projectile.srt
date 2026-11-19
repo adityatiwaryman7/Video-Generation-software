@@ -1,0 +1,12 @@
+1
+00:00:00,000 --> 00:00:12,062
+When a projectile is launched at an angle, its initial velocity splits into two independent components: a constant horizontal velocity, and a vertical velocity governed by gravity.
+
+2
+00:00:12,062 --> 00:00:21,875
+As the object rises, gravity slows its vertical speed until it reaches zero at maximum height, carving out a symmetrical parabolic trajectory.
+
+3
+00:00:21,875 --> 00:00:31,998
+The projectile completes its flight when it returns to earth, covering a total horizontal distance called the range, which peaks at a forty-five degree launch angle.
+

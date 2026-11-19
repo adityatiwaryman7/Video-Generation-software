@@ -1,0 +1,16 @@
+1
+00:00:00,000 --> 00:00:10,158
+Digestion begins the moment we ingest food. Our teeth mechanically chew and saliva lubricates the food, forming a soft, swallowable bolus.
+
+2
+00:00:10,158 --> 00:00:19,351
+As swallowing occurs, an illustrated cutaway reveals the alimentary canal, extending from the pharynx down to the stomach and intestines.
+
+3
+00:00:19,351 --> 00:00:34,258
+The food moves down the oesophagus through peristalsis: rhythmic, wave-like muscular contractions. In the stomach, powerful muscular walls churn and mix the food with digestive juices, breaking it down into chyme.
+
+4
+00:00:34,258 --> 00:00:48,245
+Inside the small intestine, millions of microscopic villi project into the lumen. Digested nutrient molecules diffuse across the epithelial barrier directly into blood capillaries to nourish the entire body.
+

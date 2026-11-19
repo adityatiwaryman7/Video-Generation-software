@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" width="1000" height="800">
+  <defs>
+    <linearGradient id="gridGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Plane -->
+  <rect x="50" y="650" width="900" height="100" rx="10" fill="#334155"/>
+  <line x1="50" y1="650" x2="950" y2="650" stroke="#64748b" stroke-width="4"/>
+
+  <!-- Cannon / Launcher at x=100, y=650 -->
+  <g id="cannonLauncher">
+    <circle cx="100" cy="650" r="30" fill="#475569" stroke="#94a3b8" stroke-width="3"/>
+    <!-- Barrel tilted at 45 degrees -->
+    <rect x="85" y="580" width="30" height="70" rx="6" fill="#64748b" stroke="#cbd5e1" stroke-width="2" transform="rotate(45, 100, 650)"/>
+  </g>
+
+  <!-- Parabolic Trajectory Path -->
+  <path id="trajectoryCurve" d="M 120 630 Q 450 150 820 650" fill="none" stroke="#38bdf8" stroke-width="5" stroke-dasharray="12 8"/>
+
+  <!-- Peak Height Callout -->
+  <line x1="450" y1="280" x2="450" y2="650" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="450" cy="280" r="6" fill="#f59e0b"/>
+  <text x="470" y="275" font-size="20" font-weight="700" fill="#fbbf24">Maximum Height (H_max)</text>
+  <text x="470" y="300" font-size="16" fill="#94a3b8">v_y = 0 m/s</text>
+
+  <!-- Velocity Vector Arrows at Launch -->
+  <g id="velocityVectors" transform="translate(140, 610)">
+    <!-- Main Velocity vector v_0 -->
+    <line x1="0" y1="0" x2="80" y2="-80" stroke="#10b981" stroke-width="4"/>
+    <text x="85" y="-85" font-size="18" font-weight="700" fill="#34d399">v₀ (Initial Velocity)</text>
+    <!-- Horizontal Component v_x -->
+    <line x1="0" y1="0" x2="80" y2="0" stroke="#06b6d4" stroke-width="3"/>
+    <text x="40" y="20" font-size="15" fill="#38bdf8">v_x = v₀ cos θ</text>
+    <!-- Vertical Component v_y -->
+    <line x1="0" y1="0" x2="0" y2="-80" stroke="#f43f5e" stroke-width="3"/>
+    <text x="-70" y="-40" font-size="15" fill="#f87171">v_y = v₀ sin θ</text>
+  </g>
+
+  <!-- Range Dimension Line -->
+  <line x1="120" y1="690" x2="820" y2="690" stroke="#a855f7" stroke-width="3"/>
+  <text x="470" y="730" font-size="22" font-weight="700" fill="#c084fc" text-anchor="middle">Horizontal Range (R)</text>
+</svg>

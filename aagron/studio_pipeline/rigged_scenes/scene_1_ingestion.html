@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Scene 1: Ingestion & Chewing</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html { width: 1920px; height: 1080px; overflow: hidden; background: #1a0f0a; font-family: 'Segoe UI', system-ui, sans-serif; }
+    #canvas { width: 1920px; height: 1080px; display: block; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" width="1920" height="1080"></canvas>
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const bgImg = new Image();
+    bgImg.src = '../assets/scene_1_ingestion.jpg';
+
+    const TOTAL_DURATION = 15.19; // exact audio duration in seconds
+    let startTime = null;
+    window.__done = false;
+
+    // Salivary amylase droplet particle system
+    const SALIVA_COUNT = 60;
+    const saliva = [];
+    for (let i = 0; i < SALIVA_COUNT; i++) {
+      saliva.push({
+        x: 820 + Math.random() * 80,
+        y: 480 + Math.random() * 50,
+        vx: (Math.random() - 0.5) * 1.5,
+        vy: Math.random() * 2 + 1,
+        r: Math.random() * 4 + 2,
+        alpha: Math.random() * 0.8 + 0.2
+      });
+    }
+
+    // Crushed apple fragments
+    const FOOD_FRAGMENTS = [];
+    for (let i = 0; i < 30; i++) {
+      FOOD_FRAGMENTS.push({
+        x: 880 + (Math.random() - 0.5) * 60,
+        y: 520 + (Math.random() - 0.5) * 40,
+        r: Math.random() * 6 + 3,
+        color: Math.random() > 0.4 ? '#e53935' : '#fff9c4',
+        vx: (Math.random() - 0.5) * 1.2,
+        vy: (Math.random() - 0.5) * 1.2
+      });
+    }
+
+    bgImg.onload = () => {
+      requestAnimationFrame(render);
+    };
+
+    function render(now) {
+      if (!startTime) startTime = now;
+      const elapsed = (now - startTime) / 1000;
+
+      ctx.clearRect(0, 0, 1920, 1080);
+
+      // 1. Draw Background with gentle focus zoom
+      const zoom = 1.0 + (elapsed / TOTAL_DURATION) * 0.04;
+      const w = 1920 * zoom;
+      const h = 1080 * zoom;
+      const dx = (1920 - w) / 2;
+      const dy = (1080 - h) / 2;
+      ctx.drawImage(bgImg, dx, dy, w, h);
+
+      // 2. Dynamic Oral Cavity Action Window (Picture-in-picture Anatomical Magnification)
+      // Displays at t = 2.0s onwards in the right-center area
+      if (elapsed >= 1.5) {
+        const pipAlpha = Math.min(1, (elapsed - 1.5) * 2);
+        ctx.save();
+        ctx.globalAlpha = pipAlpha;
+
+        // Circular magnification viewport at (x: 1420, y: 540)
+        const pipX = 1420;
+        const pipY = 520;
+        const pipR = 210;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(pipX, pipY, pipR, 0, Math.PI * 2);
+        ctx.clip();
+
+        // Viewport background
+        ctx.fillStyle = '#2d0c15';
+        ctx.fillRect(pipX - pipR, pipY - pipR, pipR * 2, pipR * 2);
+
+        // Tongue shape
+        ctx.fillStyle = '#e57373';
+        ctx.beginPath();
+        ctx.ellipse(pipX, pipY + 80, 150, 80, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Chewing Jaw Motion (Upper and Lower Teeth Rhythmic Clamping)
+        const chewSpeed = 0.008;
+        const jawOffset = Math.sin(now * chewSpeed) * 22;
+
+        // Upper Teeth (Fixed)
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = '#ffffff';
+        ctx.shadowBlur = 8;
+        for (let t = -3; t <= 3; t++) {
+          ctx.beginPath();
+          ctx.roundRect(pipX + t * 28 - 10, pipY - 110, 20, 32, [2, 2, 8, 8]);
+          ctx.fill();
+        }
+
+        // Lower Teeth (Chewing rhythmic motion)
+        for (let t = -3; t <= 3; t++) {
+          ctx.beginPath();
+          ctx.roundRect(pipX + t * 28 - 10, pipY + 20 + jawOffset, 20, 32, [8, 8, 2, 2]);
+          ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+
+        // Crushed Apple Fragments tumbling & coalescing
+        for (let i = 0; i < FOOD_FRAGMENTS.length; i++) {
+          const ff = FOOD_FRAGMENTS[i];
+          const bolusT = Math.min(1, Math.max(0, (elapsed - 6.0) / 6.0));
+          // Gradually pull into central spherical bolus
+          const curX = pipX + ff.x - 880 + (0 - (ff.x - 880)) * bolusT;
+          const curY = pipY - 20 + jawOffset * 0.5 + (ff.y - 520) + (0 - (ff.y - 520)) * bolusT;
+
+          ctx.fillStyle = ff.color;
+          ctx.beginPath();
+          ctx.arc(curX, curY, ff.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Golden Bolus Core (Forms at t=7.0s)
+        if (elapsed >= 7.0) {
+          const bAlpha = Math.min(1, (elapsed - 7.0) * 1.5);
+          ctx.fillStyle = `rgba(255, 193, 7, ${bAlpha * 0.85})`;
+          ctx.shadowColor = '#ffb300';
+          ctx.shadowBlur = 20;
+          ctx.beginPath();
+          ctx.arc(pipX, pipY - 20 + jawOffset * 0.3, 38, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 15px Segoe UI';
+          ctx.textAlign = 'center';
+          ctx.fillText('FOOD BOLUS', pipX, pipY - 15);
+          ctx.textAlign = 'left';
+        }
+
+        // Salivary Amylase Spritz Droplets
+        for (let i = 0; i < saliva.length; i++) {
+          const s = saliva[i];
+          s.y += s.vy;
+          if (s.y > pipY + 60) {
+            s.y = pipY - 90 + Math.random() * 20;
+            s.x = pipX - 100 + Math.random() * 200;
+          }
+          ctx.fillStyle = `rgba(100, 220, 255, ${s.alpha})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+
+        // Viewport border ring with neon glow
+        ctx.strokeStyle = '#00e5ff';
+        ctx.lineWidth = 4;
+        ctx.shadowColor = '#00e5ff';
+        ctx.shadowBlur = 25;
+        ctx.beginPath();
+        ctx.arc(pipX, pipY, pipR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#00e5ff';
+        ctx.font = 'bold 18px Segoe UI';
+        ctx.fillText('MICROSCOPIC ORAL CROSS-SECTION', pipX - 160, pipY - pipR - 15);
+        ctx.restore();
+      }
+
+      // 3. Synchronized Educational HUD Badges
+      // Badge 1: Mastication (0.5s -> 7.0s)
+      if (elapsed >= 0.5 && elapsed <= 7.2) {
+        const a = Math.min(1, Math.min((elapsed - 0.5) * 2, (7.2 - elapsed) * 2));
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.fillStyle = 'rgba(20, 15, 30, 0.9)';
+        ctx.strokeStyle = '#ff7043';
+        ctx.lineWidth = 2;
+        ctx.shadowColor = '#ff7043';
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        ctx.roundRect(100, 100, 480, 110, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ff8a65';
+        ctx.font = 'bold 22px Segoe UI';
+        ctx.fillText('🦷 MECHANICAL MASTICATION', 125, 138);
+        ctx.fillStyle = '#fbe9e7';
+        ctx.font = '16px Segoe UI';
+        ctx.fillText('• Incisors & molars grind solid food', 125, 166);
+        ctx.fillText('• Drastically expands available enzymatic surface', 125, 190);
+        ctx.restore();
+      }
+
+      // Badge 2: Salivary Amylase & Bolus (7.0s -> 15.0s)
+      if (elapsed >= 7.0 && elapsed <= 15.0) {
+        const a = Math.min(1, Math.min((elapsed - 7.0) * 2, (15.0 - elapsed) * 2));
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.fillStyle = 'rgba(10, 25, 35, 0.9)';
+        ctx.strokeStyle = '#00e5ff';
+        ctx.lineWidth = 2;
+        ctx.shadowColor = '#00e5ff';
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        ctx.roundRect(100, 100, 500, 125, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#4dd0e1';
+        ctx.font = 'bold 22px Segoe UI';
+        ctx.fillText('💧 SALIVARY AMYLASE & BOLUS', 125, 138);
+        ctx.fillStyle = '#e0f7fa';
+        ctx.font = '16px Segoe UI';
+        ctx.fillText('• Salivary glands secrete amylase enzyme (pH 6.8)', 125, 166);
+        ctx.fillText('• Breaks complex starch into simple maltose sugar', 125, 190);
+        ctx.fillText('• Shapes lubricated food into a swallowable BOLUS', 125, 212);
+        ctx.restore();
+      }
+
+      // 4. Loop or Complete
+      if (elapsed < TOTAL_DURATION) {
+        requestAnimationFrame(render);
+      } else {
+        window.__done = true;
+      }
+    }
+  </script>
+</body>
+</html>

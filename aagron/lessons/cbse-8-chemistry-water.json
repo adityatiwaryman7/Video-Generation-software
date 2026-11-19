@@ -1,0 +1,152 @@
+{
+  "topicId": "cbse-8-chemistry-water",
+  "board": "CBSE",
+  "class": 8,
+  "subject": "Chemistry",
+  "topic": "Synthesis of Water and Chemical Reactions",
+  "aliases": ["water synthesis", "chemical reaction of water", "formation of water", "hydrogen oxygen reaction"],
+  "learningObjectives": [
+    "Differentiate reactants and products in a chemical reaction",
+    "Understand the balanced equation 2H₂ + O₂ ➔ 2H₂O",
+    "Identify covalent bonding and conservation of mass"
+  ],
+  "script": "Chemical reactions occur when chemical bonds between reactant atoms break and rearrange to form entirely new products. Consider the synthesis of water, one of the most fundamental reactions in chemistry. Two diatomic molecules of hydrogen gas react with one diatomic molecule of oxygen gas. When sufficient activation energy is supplied, the covalent bonds between hydrogen atoms and oxygen atoms break. Four hydrogen atoms and two oxygen atoms rearrange into two bent water molecules, H two O. In this reaction, no atoms are created or destroyed, demonstrating the law of conservation of mass. What were once flammable gases have transformed into the life-giving liquid water.",
+  "chapters": [
+    {
+      "id": "ch1_reactants",
+      "title": "Reactants: Diatomic Hydrogen and Oxygen",
+      "order": 1,
+      "learningOutcome": "Identify 2 H₂ and 1 O₂ molecules"
+    },
+    {
+      "id": "ch2_activation",
+      "title": "Bond Breaking and Activation Energy",
+      "order": 2,
+      "learningOutcome": "Understand bond breaking"
+    },
+    {
+      "id": "ch3_products",
+      "title": "Products: Bent Water Molecules (2 H₂O)",
+      "order": 3,
+      "learningOutcome": "Verify conservation of mass"
+    }
+  ],
+  "narrationSegments": [
+    {
+      "id": "seg_chem_1",
+      "chapterId": "ch1_reactants",
+      "text": "In the synthesis of water, our starting reactants are two molecules of hydrogen gas and one molecule of oxygen gas.",
+      "voiceInstructions": {
+        "engine": "sapi",
+        "voice": "Microsoft David Desktop",
+        "rate": 0
+      },
+      "synchronizationCues": [
+        { "cueId": "cue_reactants_focus", "relativeTimePercent": 0.35, "triggerActionId": "act_highlight_reactants" }
+      ]
+    },
+    {
+      "id": "seg_chem_2",
+      "chapterId": "ch2_activation",
+      "text": "When activation energy is provided, the covalent bonds break, allowing the individual atoms to rearrange in the presence of heat.",
+      "voiceInstructions": {
+        "engine": "sapi",
+        "voice": "Microsoft David Desktop",
+        "rate": 0
+      },
+      "synchronizationCues": [
+        { "cueId": "cue_spark", "relativeTimePercent": 0.4, "triggerActionId": "act_spark_activation" }
+      ]
+    },
+    {
+      "id": "seg_chem_3",
+      "chapterId": "ch3_products",
+      "text": "The atoms form two bent water molecules, yielding liquid H two O while conserving every single atom according to the law of conservation of mass.",
+      "voiceInstructions": {
+        "engine": "sapi",
+        "voice": "Microsoft David Desktop",
+        "rate": 0
+      },
+      "synchronizationCues": [
+        { "cueId": "cue_products_glow", "relativeTimePercent": 0.45, "triggerActionId": "act_glow_products" }
+      ]
+    }
+  ],
+  "assetReferences": [
+    {
+      "id": "water_svg",
+      "file": "aagron/assets/chemistry/water-reaction.svg",
+      "type": "svg"
+    }
+  ],
+  "visualObjectParameters": [
+    {
+      "id": "chem_reaction_rig",
+      "type": "vector-rig",
+      "assetRef": "water_svg",
+      "initialProps": {
+        "x": 460,
+        "y": 140,
+        "scale": 1.1,
+        "opacity": 1
+      }
+    }
+  ],
+  "animationActions": [
+    {
+      "id": "act_highlight_reactants",
+      "chapterId": "ch1_reactants",
+      "targetId": "chem_reaction_rig",
+      "actionType": "transform",
+      "startOffsetRatio": 0.2,
+      "durationRatio": 0.5,
+      "params": { "scale": 1.15 }
+    },
+    {
+      "id": "act_spark_activation",
+      "chapterId": "ch2_activation",
+      "targetId": "chem_reaction_rig",
+      "actionType": "pulse",
+      "startOffsetRatio": 0.2,
+      "durationRatio": 0.6,
+      "params": { "scale": 1.2, "repeat": 3 }
+    },
+    {
+      "id": "act_glow_products",
+      "chapterId": "ch3_products",
+      "targetId": "chem_reaction_rig",
+      "actionType": "transform",
+      "startOffsetRatio": 0.2,
+      "durationRatio": 0.5,
+      "params": { "scale": 1.1 }
+    }
+  ],
+  "cameraInstructions": [
+    {
+      "id": "cam_c1",
+      "chapterId": "ch1_reactants",
+      "targetBox": { "x": 300, "y": 100, "w": 1000, "h": 700 },
+      "durationRatio": 0.35,
+      "easing": "power2.out"
+    },
+    {
+      "id": "cam_c2",
+      "chapterId": "ch2_activation",
+      "targetBox": { "x": 600, "y": 200, "w": 800, "h": 600 },
+      "durationRatio": 0.35,
+      "easing": "power2.inOut"
+    },
+    {
+      "id": "cam_c3",
+      "chapterId": "ch3_products",
+      "targetBox": { "x": 0, "y": 0, "w": 1920, "h": 1080 },
+      "durationRatio": 0.3,
+      "easing": "power2.inOut"
+    }
+  ],
+  "expectedEducationalOutcomes": [
+    "Student understands chemical change vs physical change",
+    "Student interprets 2H₂ + O₂ ➔ 2H₂O",
+    "Student grasps conservation of mass in balanced equations"
+  ]
+}

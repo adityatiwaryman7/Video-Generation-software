@@ -1,0 +1,152 @@
+{
+  "topicId": "cbse-7-history-silk-road",
+  "board": "CBSE",
+  "class": 7,
+  "subject": "History",
+  "topic": "The Ancient Silk Road and Trans-Eurasian Trade",
+  "aliases": ["silk road", "ancient trade routes", "silk route history", "eurasian trade network"],
+  "learningObjectives": [
+    "Identify the major geographical expanse of the Silk Road from China to the Mediterranean",
+    "List commodities traded along the route (silk, porcelain, spices, glass, gold)",
+    "Explain how the Silk Road facilitated cultural, technological, and religious exchange"
+  ],
+  "script": "The Silk Road was an ancient network of interconnected trade routes spanning over six thousand kilometres across Eurasia, connecting China in the east to the Mediterranean Sea and Rome in the west. Established during the Han Dynasty over two thousand years ago, this overland network began in the imperial capital of Chang'an, traversed the treacherous Taklamakan Desert and high mountain passes, and reached bustling Central Asian oasis hubs like Samarkand. Along this arduous journey, merchant caravans carried precious Chinese silk, porcelain, and tea westward, exchanging them for Roman glassware, gold, woolen textiles, and frankincense. Beyond physical goods, the Silk Road was a channel for profound cultural exchange, transmitting Buddhism, papermaking technology, mathematics, and philosophy across continents.",
+  "chapters": [
+    {
+      "id": "ch1_route",
+      "title": "Geographical Expanse from East to West",
+      "order": 1,
+      "learningOutcome": "Trace route from Chang'an to Rome"
+    },
+    {
+      "id": "ch2_commodities",
+      "title": "Caravan Trade & Exotic Commodities",
+      "order": 2,
+      "learningOutcome": "Distinguish goods traded from East vs West"
+    },
+    {
+      "id": "ch3_cultural",
+      "title": "Exchange of Ideas, Technology & Culture",
+      "order": 3,
+      "learningOutcome": "Recognize transmission of papermaking and culture"
+    }
+  ],
+  "narrationSegments": [
+    {
+      "id": "seg_hist_1",
+      "chapterId": "ch1_route",
+      "text": "Spanning over six thousand kilometres, the Silk Road connected the Chinese capital of Chang'an across Central Asian oases all the way to Rome.",
+      "voiceInstructions": {
+        "engine": "sapi",
+        "voice": "Microsoft David Desktop",
+        "rate": 0
+      },
+      "synchronizationCues": [
+        { "cueId": "cue_trail_focus", "relativeTimePercent": 0.35, "triggerActionId": "act_trail_pulse" }
+      ]
+    },
+    {
+      "id": "seg_hist_2",
+      "chapterId": "ch2_commodities",
+      "text": "Merchant caravans transported precious silk, porcelain, and spices westward, trading for Roman glassware, gold, and fine textiles.",
+      "voiceInstructions": {
+        "engine": "sapi",
+        "voice": "Microsoft David Desktop",
+        "rate": 0
+      },
+      "synchronizationCues": [
+        { "cueId": "cue_goods_highlight", "relativeTimePercent": 0.4, "triggerActionId": "act_goods_expand" }
+      ]
+    },
+    {
+      "id": "seg_hist_3",
+      "chapterId": "ch3_cultural",
+      "text": "More than trade in merchandise, the Silk Road enabled profound cultural exchange, spreading mathematics, papermaking, and philosophical ideas across continents.",
+      "voiceInstructions": {
+        "engine": "sapi",
+        "voice": "Microsoft David Desktop",
+        "rate": 0
+      },
+      "synchronizationCues": [
+        { "cueId": "cue_culture_spread", "relativeTimePercent": 0.45, "triggerActionId": "act_culture_zoom" }
+      ]
+    }
+  ],
+  "assetReferences": [
+    {
+      "id": "silk_road_svg",
+      "file": "aagron/assets/history/silk-road.svg",
+      "type": "svg"
+    }
+  ],
+  "visualObjectParameters": [
+    {
+      "id": "silk_road_rig",
+      "type": "vector-rig",
+      "assetRef": "silk_road_svg",
+      "initialProps": {
+        "x": 460,
+        "y": 140,
+        "scale": 1.1,
+        "opacity": 1
+      }
+    }
+  ],
+  "animationActions": [
+    {
+      "id": "act_trail_pulse",
+      "chapterId": "ch1_route",
+      "targetId": "silk_road_rig",
+      "actionType": "pulse",
+      "startOffsetRatio": 0.2,
+      "durationRatio": 0.6,
+      "params": { "scale": 1.16, "repeat": 2 }
+    },
+    {
+      "id": "act_goods_expand",
+      "chapterId": "ch2_commodities",
+      "targetId": "silk_road_rig",
+      "actionType": "transform",
+      "startOffsetRatio": 0.2,
+      "durationRatio": 0.6,
+      "params": { "scale": 1.2 }
+    },
+    {
+      "id": "act_culture_zoom",
+      "chapterId": "ch3_cultural",
+      "targetId": "silk_road_rig",
+      "actionType": "transform",
+      "startOffsetRatio": 0.2,
+      "durationRatio": 0.6,
+      "params": { "scale": 1.1 }
+    }
+  ],
+  "cameraInstructions": [
+    {
+      "id": "cam_s1",
+      "chapterId": "ch1_route",
+      "targetBox": { "x": 100, "y": 100, "w": 1600, "h": 900 },
+      "durationRatio": 0.35,
+      "easing": "power2.out"
+    },
+    {
+      "id": "cam_s2",
+      "chapterId": "ch2_commodities",
+      "targetBox": { "x": 400, "y": 200, "w": 1200, "h": 750 },
+      "durationRatio": 0.35,
+      "easing": "power2.inOut"
+    },
+    {
+      "id": "cam_s3",
+      "chapterId": "ch3_cultural",
+      "targetBox": { "x": 0, "y": 0, "w": 1920, "h": 1080 },
+      "durationRatio": 0.3,
+      "easing": "power2.inOut"
+    }
+  ],
+  "expectedEducationalOutcomes": [
+    "Student traces the trade corridor connecting Chang'an, Samarkand, and Rome",
+    "Student identifies commodities transported along the Silk Road",
+    "Student explains how cultural and scientific ideas travelled between East and West"
+  ]
+}

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Human Digestive System - 2D Continuous Animation (1080p)</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    background: #060913;
+    color: #f8fafc;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+    position: relative;
+    user-select: none;
+  }
+
+  /* Cinematic Widescreen Canvas */
+  #viewport {
+    width: 1920px;
+    height: 1080px;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 45%, #0f172a 0%, #060913 85%);
+  }
+
+  svg#cinemaSvg {
+    width: 1920px;
+    height: 1080px;
+    display: block;
+  }
+
+  /* Minimal Cinematic Subtitle Overlay (YouTube Explainer Style) */
+  #subtitlesContainer {
+    position: absolute;
+    bottom: 50px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  #subtitlePill {
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+    padding: 14px 32px;
+    border-radius: 36px;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.3px;
+    color: #f8fafc;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.6);
+    max-width: 1300px;
+    text-align: center;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  /* Subtle Camera Vignette */
+  .vignette {
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 140px rgba(0,0,0,0.85);
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  /* Cinematic Top-Left Label */
+  .hud-badge {
+    position: absolute;
+    top: 36px;
+    left: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 8px 18px;
+    border-radius: 24px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #38bdf8;
+    z-index: 60;
+  }
+
+  .hud-badge .pulse-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 10px #10b981;
+  }
+</style>
+</head>
+<body>
+
+  <div id="viewport">
+    <div class="hud-badge">
+      <span class="pulse-dot"></span>
+      <span id="organTracker">Human Body • Overview</span>
+    </div>
+
+    <!-- Master Dynamic Vector Stage -->
+    <svg id="cinemaSvg" viewBox="0 0 1600 900">
+      <defs>
+        <!-- Gradients for Anatomy -->
+        <linearGradient id="bodySkinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1e293b" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95"/>
+        </linearGradient>
+
+        <linearGradient id="stomachGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f43f5e"/>
+          <stop offset="100%" stop-color="#be123c"/>
+        </linearGradient>
+
+        <linearGradient id="chymeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#10b981" stop-opacity="0.8"/>
+          <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.9"/>
+        </linearGradient>
+
+        <linearGradient id="capillaryRed" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ef4444"/>
+          <stop offset="100%" stop-color="#b91c1c"/>
+        </linearGradient>
+
+        <linearGradient id="capillaryBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#1d4ed8"/>
+        </linearGradient>
+
+        <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- ============================================================== -->
+      <!-- WORLD STAGE LAYER (Coordinates: 1600x900)                      -->
+      <!-- ============================================================== -->
+      <g id="worldLayer">
+
+        <!-- 1. Anatomical Human Silhouette (Side/Profile Half-Torso) -->
+        <g id="bodySilhouette">
+          <path d="M 620 60 Q 720 30 780 70 Q 840 110 830 180 Q 860 210 840 230 C 800 250 820 280 840 320 Q 920 370 950 480 C 960 620 920 780 900 890 L 530 890 C 510 760 520 620 550 510 Q 570 380 640 340 Q 640 270 600 220 Q 580 140 620 60 Z" 
+                fill="url(#bodySkinGrad)" stroke="rgba(255,255,255,0.18)" stroke-width="3"/>
+          
+          <!-- Circulatory vessel trees (hidden initially, illuminates at end) -->
+          <g id="circulatoryGlow" opacity="0" filter="url(#softGlow)">
+            <path d="M 740 350 L 740 180 M 740 240 L 680 200 M 740 260 L 800 210 M 740 400 L 700 480 M 740 420 L 780 500" 
+                  stroke="#ef4444" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M 750 350 L 750 180 M 750 240 L 690 190 M 750 260 L 810 200 M 750 400 L 710 470 M 750 420 L 790 490" 
+                  stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none"/>
+          </g>
+        </g>
+
+        <!-- 2. Digestive Tract Path Overview & Structure -->
+        <g id="digestiveOrgans">
+          <!-- Pharynx cavity -->
+          <path d="M 720 160 Q 770 170 760 220 L 740 240 Z" fill="#334155" opacity="0.6"/>
+
+          <!-- Oesophagus Muscular Tube (x=730..770, y=240..460) -->
+          <g id="oesophagusTube">
+            <!-- Outer Muscle Wall Left -->
+            <path id="oesoLeft" d="M 740 240 L 740 460" stroke="#f43f5e" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <!-- Outer Muscle Wall Right -->
+            <path id="oesoRight" d="M 770 240 L 770 460" stroke="#f43f5e" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <!-- Inner Lumen Canal -->
+            <path d="M 755 240 L 755 460" stroke="#0f172a" stroke-width="16" fill="none"/>
+          </g>
+
+          <!-- Stomach (J-shaped bag, x=670..830, y=450..620) -->
+          <g id="stomachContainer">
+            <path id="stomachWall" d="M 745 450 C 690 470, 640 520, 650 580 C 660 635, 750 645, 810 610 C 860 580, 850 510, 780 490 L 760 450 Z" 
+                  fill="url(#stomachGrad)" stroke="#fda4af" stroke-width="5" stroke-linejoin="round"/>
+            
+            <!-- Stomach Rugae folds inside -->
+            <path d="M 680 540 Q 720 560 760 530 M 690 575 Q 730 600 780 565" stroke="rgba(255,255,255,0.25)" stroke-width="3" fill="none"/>
+
+            <!-- Stomach Fluid / Acid Pool -->
+            <path id="stomachChyme" d="M 660 575 C 690 560, 750 585, 795 565 C 805 605, 765 625, 715 625 C 675 625, 660 605, 660 575 Z" 
+                  fill="url(#chymeGrad)" opacity="0.85"/>
+          </g>
+
+          <!-- Liver & Gallbladder (x=630..720, y=440..510) -->
+          <g id="liverGroup">
+            <path d="M 630 460 C 660 430, 740 440, 750 470 C 740 510, 680 520, 640 510 Z" fill="#991b1b" opacity="0.85"/>
+            <circle cx="715" cy="495" r="9" fill="#84cc16"/>
+          </g>
+
+          <!-- Duodenum & Small Intestine Coils (x=670..840, y=600..760) -->
+          <g id="intestineCoils">
+            <path d="M 800 600 C 840 615, 830 655, 790 660 C 740 665, 710 635, 680 670 C 650 705, 730 740, 780 730 C 830 720, 840 760, 780 770" 
+                  fill="none" stroke="#f59e0b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+
+        <!-- 3. DETAILED MOUTH & CHEWING RIG (Inside Head, x=650..820, y=100..230) -->
+        <g id="mouthRig">
+          <!-- Upper Head / Maxilla Jaw -->
+          <g id="upperHead">
+            <path d="M 660 110 Q 750 85 790 120 Q 820 150 780 180 L 740 180 Q 700 170 660 110 Z" fill="#334155"/>
+            <!-- Upper Teeth Row -->
+            <g id="upperTeeth">
+              <rect x="744" y="174" width="8" height="10" rx="2" fill="#fff"/>
+              <rect x="754" y="174" width="8" height="11" rx="2" fill="#fff"/>
+              <rect x="764" y="174" width="9" height="10" rx="2" fill="#fff"/>
+              <rect x="774" y="174" width="10" height="9" rx="2" fill="#fff"/>
+            </g>
+          </g>
+
+          <!-- Lower Mandible Jaw (Chewing pivot) -->
+          <g id="lowerJaw">
+            <path d="M 680 200 Q 740 200 780 195 L 775 220 Q 730 235 680 215 Z" fill="#1e293b"/>
+            <!-- Lower Teeth Row -->
+            <g id="lowerTeeth">
+              <rect x="746" y="187" width="8" height="10" rx="2" fill="#fff"/>
+              <rect x="756" y="186" width="8" height="11" rx="2" fill="#fff"/>
+              <rect x="766" y="188" width="9" height="9" rx="2" fill="#fff"/>
+            </g>
+            <!-- Tongue -->
+            <path id="mouthTongue" d="M 710 195 Q 745 185 768 193 Q 750 210 715 208 Z" fill="#f43f5e"/>
+          </g>
+
+          <!-- Salivary gland and duct -->
+          <ellipse cx="710" cy="165" rx="14" ry="10" fill="#06b6d4" opacity="0.8"/>
+          <!-- Animated Saliva spray droplets -->
+          <g id="salivaDroplets" opacity="0">
+            <circle cx="735" cy="178" r="2.5" fill="#38bdf8"/>
+            <circle cx="745" cy="182" r="2" fill="#38bdf8"/>
+            <circle cx="755" cy="180" r="2.5" fill="#38bdf8"/>
+          </g>
+        </g>
+
+        <!-- 4. FOOD OBJECT & BOLUS (Travels from hand to stomach) -->
+        <g id="foodActor">
+          <!-- Food Morsel before mouth (Apple Slice) -->
+          <g id="foodPiece" transform="translate(870, 160)">
+            <path d="M 0 0 C 12 -12, 28 -8, 30 6 C 26 18, 12 24, 0 16 Z" fill="#ef4444"/>
+            <path d="M 4 4 C 14 -4, 24 0, 24 8 C 20 14, 10 16, 4 12 Z" fill="#fef08a"/>
+          </g>
+
+          <!-- Crushed Food Fragments (during chewing) -->
+          <g id="foodCrushed" opacity="0">
+            <circle cx="754" cy="185" r="4" fill="#fbbf24"/>
+            <circle cx="762" cy="183" r="3.5" fill="#ef4444"/>
+            <circle cx="758" cy="189" r="4" fill="#fef08a"/>
+            <circle cx="766" cy="188" r="3" fill="#fbbf24"/>
+          </g>
+
+          <!-- Formed Rounded Golden Food Bolus (Oesophagus and Stomach transit) -->
+          <g id="theBolus" opacity="0" filter="url(#softGlow)">
+            <ellipse cx="755" cy="245" rx="14" ry="12" fill="#eab308"/>
+            <ellipse cx="753" cy="243" rx="10" ry="8" fill="#fef08a" opacity="0.6"/>
+          </g>
+        </g>
+
+        <!-- 5. MICROSCOPIC VILLI ABSORPTION SCENE (Positioned at x=1050..1550, y=420..820) -->
+        <g id="villiMicroLayer" opacity="0">
+          <!-- Intestinal Wall Base -->
+          <rect x="1100" y="440" width="460" height="380" rx="20" fill="#0b1120" stroke="#f43f5e" stroke-width="4"/>
+          
+          <!-- Background lumen flow -->
+          <rect x="1110" y="450" width="440" height="90" fill="#1e293b" opacity="0.5"/>
+          <text x="1330" y="480" text-anchor="middle" font-size="14" font-weight="700" fill="#38bdf8" letter-spacing="1">INTESTINAL LUMEN (CHYME FLOW)</text>
+
+          <!-- 3 Prominent Finger-like Villi -->
+          <!-- Villus Left -->
+          <path d="M 1150 780 L 1150 560 C 1150 510, 1210 510, 1210 560 L 1210 780" fill="#1e293b" stroke="#fda4af" stroke-width="4"/>
+          <!-- Villus Center (Cross Section Zoom) -->
+          <path d="M 1250 780 L 1250 540 C 1250 490, 1340 490, 1340 540 L 1340 780" fill="#1e293b" stroke="#f43f5e" stroke-width="5"/>
+          <!-- Villus Right -->
+          <path d="M 1380 780 L 1380 560 C 1380 510, 1440 510, 1440 560 L 1440 780" fill="#1e293b" stroke="#fda4af" stroke-width="4"/>
+
+          <!-- Inside Central Villus: Arterial & Venous Capillary Loop -->
+          <path d="M 1280 780 L 1280 550 C 1280 520, 1310 520, 1310 550 L 1310 780" fill="none" stroke="url(#capillaryRed)" stroke-width="9" stroke-linecap="round"/>
+          <path d="M 1305 780 L 1305 550 C 1305 525, 1285 525, 1285 550 L 1285 780" fill="none" stroke="url(#capillaryBlue)" stroke-width="7" stroke-linecap="round"/>
+          <!-- Central Lacteal (Lymph) -->
+          <line x1="1295" y1="780" x2="1295" y2="535" stroke="#fbbf24" stroke-width="5" stroke-dasharray="6 3"/>
+
+          <!-- Capillary Red Blood Cells flowing upward -->
+          <g id="rbcFlow">
+            <circle cx="1280" cy="740" r="5" fill="#fee2e2"/>
+            <circle cx="1280" cy="670" r="5" fill="#fee2e2"/>
+            <circle cx="1280" cy="600" r="5" fill="#fee2e2"/>
+            <circle cx="1310" cy="630" r="5" fill="#fee2e2"/>
+            <circle cx="1310" cy="700" r="5" fill="#fee2e2"/>
+          </g>
+
+          <!-- Absorbing Nutrient Particles (Diffusing from Lumen across Villus wall into blood) -->
+          <g id="diffusingNutrients" filter="url(#softGlow)">
+            <circle id="nutr1" cx="1260" cy="490" r="7" fill="#fbbf24"/>
+            <circle id="nutr2" cx="1300" cy="485" r="7" fill="#10b981"/>
+            <circle id="nutr3" cx="1330" cy="492" r="7" fill="#38bdf8"/>
+            <circle id="nutr4" cx="1245" cy="515" r="6" fill="#fbbf24"/>
+            <circle id="nutr5" cx="1345" cy="515" r="6" fill="#10b981"/>
+          </g>
+
+          <text x="1295" y="805" text-anchor="middle" font-size="13" font-weight="600" fill="#fda4af">Microscopic Blood Capillary Network</text>
+        </g>
+
+      </g>
+    </svg>
+
+    <div class="vignette"></div>
+
+    <!-- Cinematic Subtitle Pill -->
+    <div id="subtitlesContainer">
+      <div id="subtitlePill">Preparing educational animation...</div>
+    </div>
+  </div>
+
+<script>
+  const DURATION = window.__AUDIO_DURATION || 27.4;
+
+  const svg = document.getElementById('cinemaSvg');
+  const subText = document.getElementById('subtitlePill');
+  const organTracker = document.getElementById('organTracker');
+
+  // Master Virtual Camera Object (interpolated viewBox)
+  const camera = { x: 0, y: 0, w: 1600, h: 900 };
+
+  function updateCamera() {
+    svg.setAttribute('viewBox', `${camera.x} ${camera.y} ${camera.w} ${camera.h}`);
+  }
+
+  // Camera Shot Presets
+  const SHOTS = {
+    wideBody:     { x: 0,   y: 0,   w: 1600, h: 900 },
+    mouthClose:   { x: 540, y: 50,  w: 420,  h: 236 },
+    oesophagus:   { x: 570, y: 220, w: 380,  h: 214 },
+    stomachClose: { x: 520, y: 410, w: 460,  h: 259 },
+    villiMicro:   { x: 1090, y: 440, w: 480, h: 270 }
+  };
+
+  function setSubtitle(text) {
+    gsap.to(subText, {
+      opacity: 0,
+      y: 6,
+      duration: 0.2,
+      onComplete: () => {
+        subText.textContent = text;
+        gsap.to(subText, { opacity: 1, y: 0, duration: 0.25 });
+      }
+    });
+  }
+
+  function playAnimation() {
+    const mainTl = gsap.timeline({
+      onComplete: () => {
+        window.__done = true;
+      }
+    });
+
+    // ==============================================================
+    // ACT 1: INGESTION & CHEWING (0.0s – 7.5s)
+    // ==============================================================
+    mainTl.call(() => {
+      organTracker.textContent = "1. Ingestion • Mouth & Buccal Cavity";
+      setSubtitle("When we eat, our teeth crush food while saliva begins breaking down starch...");
+    }, null, 0.1);
+
+    // Food morsel approaches mouth from right
+    mainTl.fromTo('#foodPiece',
+      { x: 880, y: 160, opacity: 0, scale: 1 },
+      { x: 770, y: 175, opacity: 1, scale: 0.9, duration: 2.2, ease: "power2.out" },
+      0.2
+    );
+
+    // Camera smoothly zooms from wide body into mouth close-up
+    mainTl.to(camera, {
+      x: SHOTS.mouthClose.x,
+      y: SHOTS.mouthClose.y,
+      w: SHOTS.mouthClose.w,
+      h: SHOTS.mouthClose.h,
+      duration: 2.8,
+      ease: "power2.inOut",
+      onUpdate: updateCamera
+    }, 0.5);
+
+    // Mouth chewing action: lower jaw moves up and down rhythmically
+    mainTl.to('#lowerJaw', {
+      y: -14,
+      duration: 0.32,
+      repeat: 8,
+      yoyo: true,
+      ease: "power1.inOut"
+    }, 2.4);
+
+    // Saliva sprays onto food
+    mainTl.to('#salivaDroplets', {
+      opacity: 1,
+      duration: 0.4
+    }, 2.8);
+    mainTl.to('#salivaDroplets circle', {
+      y: 10,
+      opacity: 0.2,
+      duration: 0.5,
+      repeat: 5,
+      stagger: 0.15,
+      yoyo: true
+    }, 2.9);
+
+    // Food piece breaks into crushed fragments
+    mainTl.to('#foodPiece', { opacity: 0, scale: 0.4, duration: 0.4 }, 3.5);
+    mainTl.to('#foodCrushed', { opacity: 1, duration: 0.4 }, 3.5);
+
+    // Tongue rolls fragments into smooth round bolus
+    mainTl.call(() => {
+      setSubtitle("...forming a soft, swallowable bolus.");
+    }, null, 5.0);
+
+    mainTl.to('#foodCrushed', { opacity: 0, scale: 0.6, duration: 0.6 }, 5.2);
+    mainTl.to('#theBolus', { opacity: 1, scale: 1, duration: 0.6 }, 5.4);
+    mainTl.to('#mouthTongue', { scaleX: 1.15, y: -4, duration: 0.6, yoyo: true, repeat: 1 }, 5.2);
+
+    // ==============================================================
+    // ACT 2: OESOPHAGUS & PHYSICAL PERISTALSIS (7.5s – 14.0s)
+    // ==============================================================
+    mainTl.call(() => {
+      organTracker.textContent = "2. Transportation • Oesophagus & Peristalsis";
+      setSubtitle("As we swallow, rhythmic muscular contractions called peristalsis actively squeeze the bolus down the oesophagus.");
+    }, null, 7.5);
+
+    // Camera transitions down to follow bolus into oesophagus
+    mainTl.to(camera, {
+      x: SHOTS.oesophagus.x,
+      y: SHOTS.oesophagus.y,
+      w: SHOTS.oesophagus.w,
+      h: SHOTS.oesophagus.h,
+      duration: 2.2,
+      ease: "power2.inOut",
+      onUpdate: updateCamera
+    }, 7.6);
+
+    // Bolus travels down the oesophagus (y=245 down to y=450)
+    mainTl.to('#theBolus ellipse', {
+      attr: { cy: 450 },
+      duration: 5.5,
+      ease: "power1.inOut"
+    }, 8.2);
+
+    // Camera tracks down in sync with the descending bolus
+    mainTl.to(camera, {
+      y: 350,
+      duration: 5.5,
+      ease: "power1.inOut",
+      onUpdate: updateCamera
+    }, 8.2);
+
+    // VISIBLE PERISTALTIC SQUEEZE: Left and right muscle walls pinch inward above the bolus
+    mainTl.to(['#oesoLeft', '#oesoRight'], {
+      strokeWidth: 24,
+      stroke: "#e11d48",
+      duration: 0.6,
+      repeat: 6,
+      yoyo: true,
+      ease: "sine.inOut"
+    }, 8.5);
+
+    // ==============================================================
+    // ACT 3: STOMACH CHURNING & ACID BREAKDOWN (14.0s – 20.5s)
+    // ==============================================================
+    mainTl.call(() => {
+      organTracker.textContent = "3. Chemical Churning • Stomach & Gastric Juices";
+      setSubtitle("Entering the stomach, powerful muscular walls churn and mix the food with acidic gastric juices...");
+    }, null, 14.0);
+
+    // Camera zooms into the J-shaped stomach interior
+    mainTl.to(camera, {
+      x: SHOTS.stomachClose.x,
+      y: SHOTS.stomachClose.y,
+      w: SHOTS.stomachClose.w,
+      h: SHOTS.stomachClose.h,
+      duration: 2.2,
+      ease: "power2.inOut",
+      onUpdate: updateCamera
+    }, 14.0);
+
+    // Bolus plunges into stomach acid pool
+    mainTl.to('#theBolus ellipse', {
+      attr: { cx: 720, cy: 585 },
+      duration: 1.2,
+      ease: "power2.in"
+    }, 14.5);
+
+    // Muscular churning of stomach walls
+    mainTl.to('#stomachWall', {
+      scaleX: 1.06,
+      scaleY: 0.96,
+      transformOrigin: "730px 560px",
+      duration: 0.9,
+      repeat: 5,
+      yoyo: true,
+      ease: "sine.inOut"
+    }, 15.2);
+
+    // Acid pool sloshes and waves
+    mainTl.to('#stomachChyme', {
+      scaleY: 1.12,
+      y: -6,
+      transformOrigin: "center bottom",
+      duration: 0.9,
+      repeat: 5,
+      yoyo: true,
+      ease: "sine.inOut"
+    }, 15.2);
+
+    // Bolus melts and dissolves into chyme
+    mainTl.call(() => {
+      setSubtitle("...melting the food into nutrient-rich liquid chyme.");
+    }, null, 17.5);
+
+    mainTl.to('#theBolus', {
+      scale: 0.2,
+      opacity: 0,
+      duration: 2.2,
+      ease: "power2.out"
+    }, 17.0);
+
+    // ==============================================================
+    // ACT 4: SMALL INTESTINE & VILLI ABSORPTION (20.5s – 25.5s)
+    // ==============================================================
+    mainTl.call(() => {
+      organTracker.textContent = "4. Nutrient Absorption • Small Intestine Villi";
+      setSubtitle("Finally, in the small intestine, millions of finger-like villi absorb rich nutrients directly into the bloodstream.");
+    }, null, 20.5);
+
+    // Reveal Microscopic Villi cross-section layer
+    mainTl.to('#villiMicroLayer', {
+      opacity: 1,
+      duration: 0.6
+    }, 20.6);
+
+    // Camera zooms into the Microscopic Villi Layer
+    mainTl.to(camera, {
+      x: SHOTS.villiMicro.x,
+      y: SHOTS.villiMicro.y,
+      w: SHOTS.villiMicro.w,
+      h: SHOTS.villiMicro.h,
+      duration: 2.0,
+      ease: "power2.inOut",
+      onUpdate: updateCamera
+    }, 20.6);
+
+    // Red blood cells flow upward inside the capillary
+    mainTl.to('#rbcFlow circle', {
+      y: -120,
+      duration: 1.4,
+      repeat: 3,
+      ease: "none",
+      stagger: 0.2
+    }, 21.0);
+
+    // Glowing nutrient particles cross the villus wall into capillaries
+    mainTl.to('#nutr1', { x: 25, y: 70, duration: 1.8, ease: "power2.inOut" }, 21.2);
+    mainTl.to('#nutr2', { x: 0, y: 80, duration: 1.9, ease: "power2.inOut" }, 21.4);
+    mainTl.to('#nutr3', { x: -25, y: 75, duration: 1.7, ease: "power2.inOut" }, 21.6);
+    mainTl.to('#nutr4', { x: 35, y: 65, duration: 1.8, ease: "power2.inOut" }, 21.8);
+    mainTl.to('#nutr5', { x: -35, y: 65, duration: 1.8, ease: "power2.inOut" }, 22.0);
+
+    // ==============================================================
+    // ACT 5: PULL BACK & CIRCULATION ENERGIZED (25.5s – 27.4s)
+    // ==============================================================
+    mainTl.call(() => {
+      organTracker.textContent = "5. Assimilation • Full Body Vitality";
+      setSubtitle("Absorbed nutrients fuel every cell, powering life throughout the entire body.");
+    }, null, 25.0);
+
+    // Fade out micro villi layer
+    mainTl.to('#villiMicroLayer', {
+      opacity: 0,
+      duration: 0.8
+    }, 25.2);
+
+    // Smooth camera pull-back to wide full human body
+    mainTl.to(camera, {
+      x: SHOTS.wideBody.x,
+      y: SHOTS.wideBody.y,
+      w: SHOTS.wideBody.w,
+      h: SHOTS.wideBody.h,
+      duration: 2.0,
+      ease: "power2.inOut",
+      onUpdate: updateCamera
+    }, 25.2);
+
+    // Circulatory vessels illuminate, showing body powered by nutrients
+    mainTl.to('#circulatoryGlow', {
+      opacity: 1,
+      duration: 1.2,
+      ease: "power2.out"
+    }, 25.8);
+  }
+
+  window.addEventListener('load', () => setTimeout(playAnimation, 200));
+</script>
+</body>
+</html>

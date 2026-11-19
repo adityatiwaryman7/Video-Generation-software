@@ -1,0 +1,12 @@
+1
+00:00:00,000 --> 00:00:09,628
+The human heart is a muscular organ divided into four chambers: two upper atria to receive blood, and two lower ventricles to pump blood outwards.
+
+2
+00:00:09,628 --> 00:00:19,195
+Deoxygenated blood returns from the body through the vena cava into the right atrium, which contracts to fill the right ventricle before sending blood to the lungs.
+
+3
+00:00:19,195 --> 00:00:28,933
+Freshly oxygenated blood from the lungs enters the left atrium, fills the powerful left ventricle, and is pumped through the aorta to nourish the entire body.
+

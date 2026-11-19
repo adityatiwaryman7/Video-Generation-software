@@ -1,0 +1,166 @@
+{
+  "topicId": "cbse-7-math-pythagoras",
+  "board": "CBSE",
+  "class": 7,
+  "subject": "Mathematics",
+  "topic": "The Pythagorean Theorem",
+  "aliases": ["pythagoras theorem", "pythagorean property", "right angled triangle theorem", "hypotenuse theorem"],
+  "learningObjectives": [
+    "Understand the geometric definition of a right-angled triangle",
+    "Identify the legs and hypotenuse",
+    "Discover the relationship: the square of the hypotenuse equals the sum of the squares of the legs",
+    "Apply a² + b² = c² geometrically"
+  ],
+  "script": "Welcome to this mathematics lesson on the Pythagorean Theorem. In any right-angled triangle, the side opposite the ninety-degree right angle is the longest side, called the hypotenuse. The other two perpendicular sides are called legs, a and b. Over two thousand years ago, the Greek mathematician Pythagoras proved a remarkable geometric property: the area of a square constructed on the hypotenuse is exactly equal to the sum of the areas of the squares constructed on the other two legs. For example, if leg a has length three units, its square has an area of nine. If leg b has length four units, its square has an area of sixteen. When we add nine and sixteen, we get twenty-five, which is precisely the area of the square on hypotenuse c, giving a length of five units. Thus, for every right-angled triangle, a squared plus b squared equals c squared.",
+  "chapters": [
+    {
+      "id": "ch1_intro",
+      "title": "The Right-Angled Triangle & Hypotenuse",
+      "order": 1,
+      "learningOutcome": "Identify legs and hypotenuse"
+    },
+    {
+      "id": "ch2_squares",
+      "title": "Constructing Squares on the Sides",
+      "order": 2,
+      "learningOutcome": "Visualize squares on each side"
+    },
+    {
+      "id": "ch3_proof",
+      "title": "The Fundamental Equation a² + b² = c²",
+      "order": 3,
+      "learningOutcome": "Verify 3² + 4² = 5² equivalence"
+    }
+  ],
+  "narrationSegments": [
+    {
+      "id": "seg_1",
+      "chapterId": "ch1_intro",
+      "text": "In any right-angled triangle, the side opposite the ninety-degree right angle is the longest side, called the hypotenuse. The other two perpendicular sides are called legs, a and b.",
+      "voiceInstructions": {
+        "engine": "sapi",
+        "voice": "Microsoft David Desktop",
+        "rate": 0
+      },
+      "synchronizationCues": [
+        { "cueId": "cue_hypo_focus", "relativeTimePercent": 0.45, "triggerActionId": "act_highlight_triangle" }
+      ]
+    },
+    {
+      "id": "seg_2",
+      "chapterId": "ch2_squares",
+      "text": "Over two thousand years ago, Pythagoras discovered that the area of a square built on the hypotenuse equals the combined areas of the squares built on the other two legs.",
+      "voiceInstructions": {
+        "engine": "sapi",
+        "voice": "Microsoft David Desktop",
+        "rate": 0
+      },
+      "synchronizationCues": [
+        { "cueId": "cue_reveal_sqA", "relativeTimePercent": 0.3, "triggerActionId": "act_fade_in_squares" }
+      ]
+    },
+    {
+      "id": "seg_3",
+      "chapterId": "ch3_proof",
+      "text": "If leg a is three units and leg b is four units, nine plus sixteen equals twenty-five, giving a hypotenuse of five units. Thus, a squared plus b squared equals c squared.",
+      "voiceInstructions": {
+        "engine": "sapi",
+        "voice": "Microsoft David Desktop",
+        "rate": 0
+      },
+      "synchronizationCues": [
+        { "cueId": "cue_equation_pulse", "relativeTimePercent": 0.5, "triggerActionId": "act_pulse_equation" }
+      ]
+    }
+  ],
+  "assetReferences": [
+    {
+      "id": "pythagoras_svg",
+      "file": "aagron/assets/math/pythagoras.svg",
+      "type": "svg"
+    }
+  ],
+  "visualObjectParameters": [
+    {
+      "id": "pythagoras_rig",
+      "type": "vector-rig",
+      "assetRef": "pythagoras_svg",
+      "initialProps": {
+        "x": 460,
+        "y": 140,
+        "scale": 1.1,
+        "opacity": 1
+      }
+    },
+    {
+      "id": "theorem_formula",
+      "type": "text-label",
+      "initialProps": {
+        "x": 960,
+        "y": 950,
+        "fontSize": 44,
+        "fill": "#fbbf24",
+        "text": "a² + b² = c²  (3² + 4² = 5²)",
+        "anchor": "middle",
+        "opacity": 0
+      }
+    }
+  ],
+  "animationActions": [
+    {
+      "id": "act_highlight_triangle",
+      "chapterId": "ch1_intro",
+      "targetId": "pythagoras_rig",
+      "actionType": "transform",
+      "startOffsetRatio": 0.3,
+      "durationRatio": 0.5,
+      "params": { "scale": 1.15 }
+    },
+    {
+      "id": "act_fade_in_squares",
+      "chapterId": "ch2_squares",
+      "targetId": "pythagoras_rig",
+      "actionType": "pulse",
+      "startOffsetRatio": 0.2,
+      "durationRatio": 0.6,
+      "params": { "scale": 1.18, "repeat": 2 }
+    },
+    {
+      "id": "act_pulse_equation",
+      "chapterId": "ch3_proof",
+      "targetId": "theorem_formula",
+      "actionType": "fadeIn",
+      "startOffsetRatio": 0.2,
+      "durationRatio": 0.5,
+      "params": { "opacity": 1 }
+    }
+  ],
+  "cameraInstructions": [
+    {
+      "id": "cam_ch1",
+      "chapterId": "ch1_intro",
+      "targetBox": { "x": 100, "y": 60, "w": 1720, "h": 960 },
+      "durationRatio": 0.3,
+      "easing": "power2.out"
+    },
+    {
+      "id": "cam_ch2",
+      "chapterId": "ch2_squares",
+      "targetBox": { "x": 300, "y": 120, "w": 1320, "h": 840 },
+      "durationRatio": 0.4,
+      "easing": "power2.inOut"
+    },
+    {
+      "id": "cam_ch3",
+      "chapterId": "ch3_proof",
+      "targetBox": { "x": 0, "y": 0, "w": 1920, "h": 1080 },
+      "durationRatio": 0.3,
+      "easing": "power2.inOut"
+    }
+  ],
+  "expectedEducationalOutcomes": [
+    "Student can identify the hypotenuse in any right triangle",
+    "Student understands the geometric area proof of squares on legs vs hypotenuse",
+    "Student can apply a² + b² = c² to calculate missing side lengths"
+  ]
+}

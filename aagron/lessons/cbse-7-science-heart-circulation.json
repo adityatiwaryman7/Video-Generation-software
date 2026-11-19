@@ -1,0 +1,166 @@
+{
+  "topicId": "cbse-7-science-heart-circulation",
+  "board": "CBSE",
+  "class": 7,
+  "subject": "Biology",
+  "topic": "Human Heart and Blood Circulation",
+  "aliases": ["heart circulation", "circulatory system", "human heart chambers", "blood pumping"],
+  "learningObjectives": [
+    "Identify the four chambers of the human heart",
+    "Distinguish between oxygen-rich and carbon dioxide-rich blood",
+    "Trace the path of blood through the atria, ventricles, and aorta",
+    "Understand the role of the heart as a continuous muscular pump"
+  ],
+  "script": "The human heart is a muscular organ roughly the size of a fist, beating about seventy to eighty times per minute. To keep oxygen-rich blood from mixing with carbon dioxide-rich blood, the heart is divided into four distinct chambers: two upper atria and two lower ventricles. Deoxygenated blood returns from the body through the vena cava into the right atrium, which contracts to push blood into the right ventricle. The right ventricle pumps this blood to the lungs to receive fresh oxygen. Simultaneously, freshly oxygenated blood from the lungs enters the left atrium and passes into the left ventricle. With a powerful muscular squeeze, the thick-walled left ventricle pumps oxygen-packed blood through the aorta to nourish every cell throughout the human body.",
+  "chapters": [
+    {
+      "id": "ch1_anatomy",
+      "title": "Four Chambers of the Heart",
+      "order": 1,
+      "learningOutcome": "Distinguish atria and ventricles"
+    },
+    {
+      "id": "ch2_deoxygenated",
+      "title": "Right Side: Deoxygenated Blood Flow",
+      "order": 2,
+      "learningOutcome": "Trace flow from vena cava to lungs"
+    },
+    {
+      "id": "ch3_oxygenated",
+      "title": "Left Side: Oxygenated Systemic Pump",
+      "order": 3,
+      "learningOutcome": "Trace flow through left ventricle and aorta"
+    }
+  ],
+  "narrationSegments": [
+    {
+      "id": "seg_bio_1",
+      "chapterId": "ch1_anatomy",
+      "text": "The human heart is a muscular organ divided into four chambers: two upper atria to receive blood, and two lower ventricles to pump blood outwards.",
+      "voiceInstructions": {
+        "engine": "sapi",
+        "voice": "Microsoft David Desktop",
+        "rate": 0
+      },
+      "synchronizationCues": [
+        { "cueId": "cue_heart_pulse", "relativeTimePercent": 0.3, "triggerActionId": "act_heartbeat" }
+      ]
+    },
+    {
+      "id": "seg_bio_2",
+      "chapterId": "ch2_deoxygenated",
+      "text": "Deoxygenated blood returns from the body through the vena cava into the right atrium, which contracts to fill the right ventricle before sending blood to the lungs.",
+      "voiceInstructions": {
+        "engine": "sapi",
+        "voice": "Microsoft David Desktop",
+        "rate": 0
+      },
+      "synchronizationCues": [
+        { "cueId": "cue_right_chambers", "relativeTimePercent": 0.4, "triggerActionId": "act_right_pump" }
+      ]
+    },
+    {
+      "id": "seg_bio_3",
+      "chapterId": "ch3_oxygenated",
+      "text": "Freshly oxygenated blood from the lungs enters the left atrium, fills the powerful left ventricle, and is pumped through the aorta to nourish the entire body.",
+      "voiceInstructions": {
+        "engine": "sapi",
+        "voice": "Microsoft David Desktop",
+        "rate": 0
+      },
+      "synchronizationCues": [
+        { "cueId": "cue_aorta_flow", "relativeTimePercent": 0.5, "triggerActionId": "act_aorta_surge" }
+      ]
+    }
+  ],
+  "assetReferences": [
+    {
+      "id": "heart_svg",
+      "file": "aagron/assets/biology/heart-circulation.svg",
+      "type": "svg"
+    }
+  ],
+  "visualObjectParameters": [
+    {
+      "id": "heart_rig",
+      "type": "vector-rig",
+      "assetRef": "heart_svg",
+      "initialProps": {
+        "x": 460,
+        "y": 120,
+        "scale": 1.15,
+        "opacity": 1
+      }
+    },
+    {
+      "id": "circ_title",
+      "type": "text-label",
+      "initialProps": {
+        "x": 960,
+        "y": 950,
+        "fontSize": 40,
+        "fill": "#38bdf8",
+        "text": "Double Circulation: Pulmonary & Systemic",
+        "anchor": "middle",
+        "opacity": 0
+      }
+    }
+  ],
+  "animationActions": [
+    {
+      "id": "act_heartbeat",
+      "chapterId": "ch1_anatomy",
+      "targetId": "heart_rig",
+      "actionType": "pulse",
+      "startOffsetRatio": 0.1,
+      "durationRatio": 0.7,
+      "params": { "scale": 1.22, "repeat": 4 }
+    },
+    {
+      "id": "act_right_pump",
+      "chapterId": "ch2_deoxygenated",
+      "targetId": "heart_rig",
+      "actionType": "transform",
+      "startOffsetRatio": 0.2,
+      "durationRatio": 0.5,
+      "params": { "scale": 1.25 }
+    },
+    {
+      "id": "act_aorta_surge",
+      "chapterId": "ch3_oxygenated",
+      "targetId": "circ_title",
+      "actionType": "fadeIn",
+      "startOffsetRatio": 0.3,
+      "durationRatio": 0.5,
+      "params": { "opacity": 1 }
+    }
+  ],
+  "cameraInstructions": [
+    {
+      "id": "cam_h1",
+      "chapterId": "ch1_anatomy",
+      "targetBox": { "x": 0, "y": 0, "w": 1920, "h": 1080 },
+      "durationRatio": 0.3,
+      "easing": "power2.out"
+    },
+    {
+      "id": "cam_h2",
+      "chapterId": "ch2_deoxygenated",
+      "targetBox": { "x": 200, "y": 100, "w": 1400, "h": 850 },
+      "durationRatio": 0.35,
+      "easing": "power2.inOut"
+    },
+    {
+      "id": "cam_h3",
+      "chapterId": "ch3_oxygenated",
+      "targetBox": { "x": 0, "y": 0, "w": 1920, "h": 1080 },
+      "durationRatio": 0.3,
+      "easing": "power2.inOut"
+    }
+  ],
+  "expectedEducationalOutcomes": [
+    "Student understands the four chambers: Right Atrium, Right Ventricle, Left Atrium, Left Ventricle",
+    "Student explains why oxygenated and deoxygenated blood are kept separate",
+    "Student traces the systemic circulation path via the aorta"
+  ]
+}

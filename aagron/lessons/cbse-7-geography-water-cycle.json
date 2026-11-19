@@ -1,0 +1,153 @@
+{
+  "topicId": "cbse-7-geography-water-cycle",
+  "board": "CBSE",
+  "class": 7,
+  "subject": "Geography",
+  "topic": "The Global Water Cycle and Hydrology",
+  "aliases": ["water cycle", "hydrological cycle", "evaporation condensation precipitation", "water cycle geography"],
+  "learningObjectives": [
+    "Identify the primary stages of the hydrological cycle",
+    "Understand solar radiation as the driving force of evaporation",
+    "Describe cloud condensation and precipitation mechanisms",
+    "Explain surface runoff and groundwater infiltration"
+  ],
+  "script": "The water cycle is the continuous movement of water from the Earth's surface into the atmosphere and back again, powered by heat from the Sun. Solar radiation warms the surface of oceans, lakes, and rivers, causing liquid water to evaporate into invisible water vapor that ascends into the cool upper atmosphere. As water vapor cools, it condenses around microscopic dust particles to form clouds. When cloud droplets grow too heavy to remain suspended in the air, they fall back to Earth as precipitation in the form of rain, snow, or hail. Precipitation flows over land as surface runoff, replenishing rivers and streams, while soaking into soil as groundwater. Eventually, this water empties back into the ocean, completing an unbroken cycle that sustains all life on Earth.",
+  "chapters": [
+    {
+      "id": "ch1_evap",
+      "title": "Solar Energy and Evaporation",
+      "order": 1,
+      "learningOutcome": "Understand liquid turning into vapor"
+    },
+    {
+      "id": "ch2_condense",
+      "title": "Atmospheric Cooling and Condensation",
+      "order": 2,
+      "learningOutcome": "Describe cloud formation"
+    },
+    {
+      "id": "ch3_precip",
+      "title": "Precipitation, Runoff and Ocean Collection",
+      "order": 3,
+      "learningOutcome": "Trace water returning to oceans"
+    }
+  ],
+  "narrationSegments": [
+    {
+      "id": "seg_geo_1",
+      "chapterId": "ch1_evap",
+      "text": "Powered by solar radiation, liquid water in oceans and rivers warms and evaporates, rising into the atmosphere as water vapor.",
+      "voiceInstructions": {
+        "engine": "sapi",
+        "voice": "Microsoft David Desktop",
+        "rate": 0
+      },
+      "synchronizationCues": [
+        { "cueId": "cue_sun_evap", "relativeTimePercent": 0.35, "triggerActionId": "act_sun_pulse" }
+      ]
+    },
+    {
+      "id": "seg_geo_2",
+      "chapterId": "ch2_condense",
+      "text": "In the cool upper air, water vapor undergoes condensation, clustering into tiny droplets to form clouds.",
+      "voiceInstructions": {
+        "engine": "sapi",
+        "voice": "Microsoft David Desktop",
+        "rate": 0
+      },
+      "synchronizationCues": [
+        { "cueId": "cue_cloud_form", "relativeTimePercent": 0.4, "triggerActionId": "act_cloud_expand" }
+      ]
+    },
+    {
+      "id": "seg_geo_3",
+      "chapterId": "ch3_precip",
+      "text": "When droplets become heavy, precipitation falls as rain onto land and mountains, returning through rivers to the ocean in a perpetual cycle.",
+      "voiceInstructions": {
+        "engine": "sapi",
+        "voice": "Microsoft David Desktop",
+        "rate": 0
+      },
+      "synchronizationCues": [
+        { "cueId": "cue_rain_fall", "relativeTimePercent": 0.45, "triggerActionId": "act_rain_stream" }
+      ]
+    }
+  ],
+  "assetReferences": [
+    {
+      "id": "water_cycle_svg",
+      "file": "aagron/assets/geography/water-cycle.svg",
+      "type": "svg"
+    }
+  ],
+  "visualObjectParameters": [
+    {
+      "id": "water_cycle_rig",
+      "type": "vector-rig",
+      "assetRef": "water_cycle_svg",
+      "initialProps": {
+        "x": 460,
+        "y": 140,
+        "scale": 1.1,
+        "opacity": 1
+      }
+    }
+  ],
+  "animationActions": [
+    {
+      "id": "act_sun_pulse",
+      "chapterId": "ch1_evap",
+      "targetId": "water_cycle_rig",
+      "actionType": "pulse",
+      "startOffsetRatio": 0.2,
+      "durationRatio": 0.6,
+      "params": { "scale": 1.15, "repeat": 2 }
+    },
+    {
+      "id": "act_cloud_expand",
+      "chapterId": "ch2_condense",
+      "targetId": "water_cycle_rig",
+      "actionType": "transform",
+      "startOffsetRatio": 0.2,
+      "durationRatio": 0.6,
+      "params": { "scale": 1.18 }
+    },
+    {
+      "id": "act_rain_stream",
+      "chapterId": "ch3_precip",
+      "targetId": "water_cycle_rig",
+      "actionType": "transform",
+      "startOffsetRatio": 0.2,
+      "durationRatio": 0.6,
+      "params": { "scale": 1.1 }
+    }
+  ],
+  "cameraInstructions": [
+    {
+      "id": "cam_g1",
+      "chapterId": "ch1_evap",
+      "targetBox": { "x": 200, "y": 100, "w": 1200, "h": 800 },
+      "durationRatio": 0.35,
+      "easing": "power2.out"
+    },
+    {
+      "id": "cam_g2",
+      "chapterId": "ch2_condense",
+      "targetBox": { "x": 500, "y": 150, "w": 1100, "h": 700 },
+      "durationRatio": 0.35,
+      "easing": "power2.inOut"
+    },
+    {
+      "id": "cam_g3",
+      "chapterId": "ch3_precip",
+      "targetBox": { "x": 0, "y": 0, "w": 1920, "h": 1080 },
+      "durationRatio": 0.3,
+      "easing": "power2.inOut"
+    }
+  ],
+  "expectedEducationalOutcomes": [
+    "Student names and orders the four stages of the water cycle",
+    "Student understands solar energy role in driving global evaporation",
+    "Student identifies surface runoff returning water to ocean basins"
+  ]
+}

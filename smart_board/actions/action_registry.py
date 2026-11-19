@@ -152,9 +152,10 @@ class ActionRegistry:
         return mobjects
 
     @staticmethod
-    def draw_doodle_action(scene: Scene, doodle_name: str, center: np.ndarray, theme, height: float = 5.2, run_time: float = 3.0) -> List[Mobject]:
+    def draw_doodle_action(scene: Scene, doodle_name: str, center: np.ndarray, theme, height: float = 4.8, run_time: float = 3.0) -> List[Mobject]:
         """
         Progressively draws Google Doodle style stroke-by-stroke hand-sketched SVG illustration.
+        Ensures strict boundaries so it never overflows screen bounds or encroaches left-side text.
         """
         import os
         svg_file = os.path.abspath(os.path.join(os.path.dirname(os.path.dirname(__file__)), "doodles", f"{doodle_name}.svg"))
@@ -162,8 +163,15 @@ class ActionRegistry:
             return []
 
         svg_mobj = SVGMobject(svg_file)
-        svg_mobj.scale_to_fit_height(height)
-        svg_mobj.move_to(center)
+        # Safe bounding box for right-half of screen
+        if svg_mobj.height > 0:
+            svg_mobj.scale_to_fit_height(min(height, 4.8))
+        if svg_mobj.width > 5.2:
+            svg_mobj.scale_to_fit_width(5.2)
+
+        # Center in right zone safely
+        safe_center = np.array([3.5, center[1], 0.0])
+        svg_mobj.move_to(safe_center)
 
         if theme.name == "blackboard":
             for subm in svg_mobj.family_members_with_points():
@@ -171,3 +179,4 @@ class ActionRegistry:
 
         scene.play(Create(svg_mobj), run_time=max(1.0, run_time))
         return [svg_mobj]
+

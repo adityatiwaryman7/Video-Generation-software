@@ -49,6 +49,7 @@ class SmartBoardTeachingScene(Scene):
         steps = self.spec.get("teaching_steps", [])
         active_mobjects: List[Mobject] = []
         last_eq_mobject = None
+        last_text_or_eq_mobject = None
 
         for idx, step in enumerate(steps):
             # Fetch matching audio segment duration
@@ -70,6 +71,7 @@ class SmartBoardTeachingScene(Scene):
                     )
                     active_mobjects.append(eq_mobj)
                     last_eq_mobject = eq_mobj
+                    last_text_or_eq_mobject = eq_mobj
                     spent_anim_time += action_time_budget
 
                 elif atype == "TRANSFORM_EQUATION":
@@ -79,10 +81,11 @@ class SmartBoardTeachingScene(Scene):
                     )
                     active_mobjects.append(new_eq)
                     last_eq_mobject = new_eq
+                    last_text_or_eq_mobject = new_eq
                     spent_anim_time += action_time_budget
 
                 elif atype == "BOX_FINAL_ANSWER":
-                    target = last_eq_mobject or (active_mobjects[-1] if active_mobjects else None)
+                    target = last_text_or_eq_mobject or last_eq_mobject or (active_mobjects[-1] if active_mobjects else None)
                     if target:
                         box = ActionRegistry.box_final_answer_action(self, target, self.theme, run_time=action_time_budget)
                         active_mobjects.append(box)
@@ -94,6 +97,7 @@ class SmartBoardTeachingScene(Scene):
                         self, act, self.theme, pos, run_time=action_time_budget, is_hindi=self.is_hindi
                     )
                     active_mobjects.append(t_mobj)
+                    last_text_or_eq_mobject = t_mobj
                     spent_anim_time += action_time_budget
 
                 elif atype == "DRAW_DIAGRAM":
@@ -115,7 +119,7 @@ class SmartBoardTeachingScene(Scene):
                     doodle_name = act.get("doodle", "full_digestive_tract")
                     pos = act.get("position", "right")
                     center = self.layout.get_diagram_center() if pos == "right" else np.array([0.0, -0.2, 0.0])
-                    height = act.get("height", 5.2)
+                    height = act.get("height", 4.8)
                     mobjs = ActionRegistry.draw_doodle_action(
                         self, doodle_name, center, self.theme, height=height, run_time=action_time_budget
                     )
@@ -123,11 +127,12 @@ class SmartBoardTeachingScene(Scene):
                     spent_anim_time += action_time_budget
 
                 elif atype == "HIGHLIGHT":
-                    target = last_eq_mobject or (active_mobjects[-1] if active_mobjects else None)
+                    target = last_text_or_eq_mobject or last_eq_mobject or (active_mobjects[-1] if active_mobjects else None)
                     if target:
                         h_mobj = ActionRegistry.highlight_action(self, target, self.theme, run_time=action_time_budget)
                         active_mobjects.append(h_mobj)
                     spent_anim_time += action_time_budget
+
 
                 elif atype == "CLEAR_BOARD":
                     if active_mobjects:

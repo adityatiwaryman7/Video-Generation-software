@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- Kid Super Star Achievement Badge / Summary Trophy -->
+  <!-- Radiant Aura Rays -->
+  <line x1="200" y1="40" x2="200" y2="20" stroke="#ECC94B" stroke-width="5" stroke-linecap="round" />
+  <line x1="100" y1="90" x2="80" y2="75" stroke="#ECC94B" stroke-width="5" stroke-linecap="round" />
+  <line x1="300" y1="90" x2="320" y2="75" stroke="#ECC94B" stroke-width="5" stroke-linecap="round" />
+  <line x1="60" y1="180" x2="40" y2="180" stroke="#ECC94B" stroke-width="5" stroke-linecap="round" />
+  <line x1="340" y1="180" x2="360" y2="180" stroke="#ECC94B" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Ribbon tails (Award Ribbons) -->
+  <path d="M 160,250 L 130,350 L 175,325 L 195,350 L 180,260" fill="#E53E3E" stroke="#C53030" stroke-width="3" />
+  <path d="M 240,250 L 270,350 L 225,325 L 205,350 L 220,260" fill="#3182CE" stroke="#2B6CB0" stroke-width="3" />
+
+  <!-- Outer Golden Rosette Circle -->
+  <circle cx="200" cy="180" r="95" fill="#FEFCBF" stroke="#D69E2E" stroke-width="7" />
+  <circle cx="200" cy="180" r="82" fill="#FAF089" stroke="#ECC94B" stroke-width="3" stroke-dasharray="8 6" />
+
+  <!-- Big Central 5-Point Star -->
+  <polygon points="200,105 224,155 278,162 238,201 248,255 200,229 152,255 162,201 122,162 176,155"
+           fill="#ECC94B" stroke="#D69E2E" stroke-width="5" stroke-linejoin="round" />
+  
+  <!-- Star Eye Smiles (Kid friendly friendly star!) -->
+  <circle cx="190" cy="175" r="4" fill="#744210" />
+  <circle cx="210" cy="175" r="4" fill="#744210" />
+  <path d="M 193,190 Q 200,198 207,190" fill="none" stroke="#744210" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Sparkles -->
+  <circle cx="290" cy="115" r="5" fill="#DD6B20" />
+  <circle cx="110" cy="115" r="5" fill="#38A169" />
+</svg>

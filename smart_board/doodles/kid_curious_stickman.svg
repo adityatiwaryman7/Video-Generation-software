@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- Kid Cartoon Character / Stickman expressing wonder & curiosity -->
+  <!-- Head (Cute round cartoon head with cap or hair) -->
+  <circle cx="200" cy="110" r="45" fill="none" stroke="#2D3748" stroke-width="5" stroke-linecap="round" />
+  
+  <!-- Messy Kid Hair Tuft -->
+  <path d="M 175,70 C 185,50 200,55 205,65 C 215,50 230,55 225,72" fill="none" stroke="#DD6B20" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Big Curious Eyes -->
+  <circle cx="185" cy="105" r="7" fill="#2B6CB0" />
+  <circle cx="215" cy="105" r="7" fill="#2B6CB0" />
+  <circle cx="188" cy="103" r="2.5" fill="#FFFFFF" />
+  <circle cx="218" cy="103" r="2.5" fill="#FFFFFF" />
+
+  <!-- Eyebrows (one raised high in wonder, one quizzical) -->
+  <path d="M 175,90 C 182,85 192,87 195,92" fill="none" stroke="#2D3748" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M 210,88 C 215,80 228,80 232,86" fill="none" stroke="#2D3748" stroke-width="3.5" stroke-linecap="round" />
+
+  <!-- Cheerful / Pondering Smile -->
+  <path d="M 192,128 C 200,135 210,133 214,127" fill="none" stroke="#E53E3E" stroke-width="3.5" stroke-linecap="round" />
+  
+  <!-- Body (Kid torso) -->
+  <line x1="200" y1="155" x2="200" y2="260" stroke="#2D3748" stroke-width="6" stroke-linecap="round" />
+  
+  <!-- Right Arm: Scratching head in playful wonder -->
+  <path d="M 200,180 L 250,150 L 235,115" fill="none" stroke="#2D3748" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="235" cy="115" r="6" fill="#ECC94B" stroke="#2D3748" stroke-width="2" />
+
+  <!-- Left Arm: Hand on hip / welcoming gesture -->
+  <path d="M 200,180 L 155,210 L 170,240" fill="none" stroke="#2D3748" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Legs -->
+  <path d="M 200,260 L 165,350 L 150,350" fill="none" stroke="#2D3748" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 200,260 L 235,350 L 250,350" fill="none" stroke="#2D3748" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Sparkles and Question Marks of wonder -->
+  <path d="M 265,70 C 265,50 285,50 285,65 C 285,80 275,88 275,100" fill="none" stroke="#319795" stroke-width="4.5" stroke-linecap="round" />
+  <circle cx="275" cy="112" r="3" fill="#319795" />
+
+  <!-- Curiosity Sparkle Stars -->
+  <path d="M 130,120 L 135,105 L 140,120 L 155,125 L 140,130 L 135,145 L 130,130 L 115,125 Z" fill="#ECC94B" stroke="#D69E2E" stroke-width="1.5" />
+  <path d="M 285,160 L 288,150 L 291,160 L 301,163 L 291,166 L 288,176 L 285,166 L 275,163 Z" fill="#ED8936" stroke="#DD6B20" stroke-width="1.5" />
+</svg>

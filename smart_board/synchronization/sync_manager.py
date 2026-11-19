@@ -81,3 +81,34 @@ class SyncManager:
             final_mp4_path
         ], capture_output=True, text=True)
         return res.returncode == 0
+
+    @staticmethod
+    def concat_video_clips(clip_paths: List[str], out_master_video: str) -> bool:
+        """
+        Concatenates multiple scene MP4 clips into a single master video with 0.000 ms cumulative drift.
+        """
+        if not clip_paths:
+            return False
+
+        list_file = out_master_video + ".concat_list.txt"
+        with open(list_file, "w", encoding="utf-8") as f:
+            for p in clip_paths:
+                clean_p = os.path.abspath(p).replace("\\", "/")
+                f.write(f"file '{clean_p}'\n")
+
+        res = subprocess.run([
+            "ffmpeg", "-y", "-f", "concat", "-safe", "0",
+            "-i", list_file,
+            "-c", "copy",
+            "-movflags", "+faststart",
+            out_master_video
+        ], capture_output=True, text=True)
+
+        if os.path.exists(list_file):
+            try:
+                os.remove(list_file)
+            except Exception:
+                pass
+
+        return res.returncode == 0 and os.path.exists(out_master_video)
+

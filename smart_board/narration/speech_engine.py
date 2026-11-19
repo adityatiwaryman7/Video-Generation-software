@@ -28,7 +28,8 @@ class SpeechEngine:
         self._ensure_node_script()
 
     def _ensure_node_script(self):
-        code = """const path = require('path');
+        code = """process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
+const path = require('path');
 const { generateVoice } = require('../../lib/edge-tts');
 
 async function main() {
@@ -54,6 +55,7 @@ main();
 """
         with open(self.node_tts_script, "w", encoding="utf-8") as f:
             f.write(code)
+
 
     def normalize_academic_text(self, text: str, lang: str = "en") -> str:
         """
@@ -107,10 +109,11 @@ main();
         out_path = os.path.join(self.cache_dir, out_filename)
 
         if not os.path.exists(out_path):
+            node_env = {**os.environ, "NODE_TLS_REJECT_UNAUTHORIZED": "0"}
             res = subprocess.run([
                 "node", self.node_tts_script,
                 norm_text, voice, out_path
-            ], capture_output=True, text=True)
+            ], capture_output=True, text=True, env=node_env)
 
             if res.returncode != 0:
                 print(f"[SpeechEngine] Warning: Edge TTS failed ({res.stderr.strip()}), generating tone placeholder")

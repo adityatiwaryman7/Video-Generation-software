@@ -1,0 +1,77 @@
+{
+  "topicId": "smart_math_001",
+  "board": "CBSE",
+  "class": "7",
+  "subject": "Mathematics",
+  "topic": "Solving Linear Equations: One-Variable Balance",
+  "language": "en",
+  "explanation_depth": "standard",
+  "theme": "whiteboard",
+  "learning_objectives": [
+    "Understand the balance model of linear equations",
+    "Isolate variable using inverse operations",
+    "Verify solution through direct substitution"
+  ],
+  "teaching_steps": [
+    {
+      "step_id": "step_1",
+      "narration": "Welcome to class. Today, we will solve the linear equation two x plus five equals fifteen.",
+      "board_actions": [
+        {
+          "type": "WRITE_TEXT",
+          "text": "Problem: Solve for x"
+        },
+        {
+          "type": "WRITE_EQUATION",
+          "expression": "2x + 5 = 15"
+        }
+      ]
+    },
+    {
+      "step_id": "step_2",
+      "narration": "To isolate the variable term, we apply the inverse operation and subtract five from both sides of the equation.",
+      "board_actions": [
+        {
+          "type": "HIGHLIGHT"
+        },
+        {
+          "type": "WRITE_TEXT",
+          "text": "Step 1: Subtract 5 from both sides"
+        },
+        {
+          "type": "TRANSFORM_EQUATION",
+          "previous": "2x + 5 = 15",
+          "expression": "2x = 10"
+        }
+      ]
+    },
+    {
+      "step_id": "step_3",
+      "narration": "Next, since x is multiplied by two, we divide both sides by two to find the exact value of x.",
+      "board_actions": [
+        {
+          "type": "WRITE_TEXT",
+          "text": "Step 2: Divide both sides by 2"
+        },
+        {
+          "type": "TRANSFORM_EQUATION",
+          "previous": "2x = 10",
+          "expression": "x = 5"
+        },
+        {
+          "type": "BOX_FINAL_ANSWER"
+        }
+      ]
+    },
+    {
+      "step_id": "step_4",
+      "narration": "Finally, we verify our answer by substituting x equals five back into the original equation: two times five plus five equals fifteen. Our solution is confirmed correct.",
+      "board_actions": [
+        {
+          "type": "WRITE_TEXT",
+          "text": "Verification: 2(5) + 5 = 15 [TRUE]"
+        }
+      ]
+    }
+  ]
+}

@@ -26,7 +26,7 @@ async function prompt(question) {
 }
 
 function parseCliArgs() {
-  const args = { query: null, filters: {}, lang: 'en', depth: 'standard', studio: false };
+  const args = { query: null, filters: {}, lang: 'en', depth: 'standard', studio: false, theme: 'whiteboard' };
   for (let i = 2; i < process.argv.length; i++) {
     const a = process.argv[i];
     if (a === '--board' && process.argv[i + 1]) args.filters.board = process.argv[++i];
@@ -35,6 +35,8 @@ function parseCliArgs() {
     else if (a === '--topic' && process.argv[i + 1]) args.query = process.argv[++i];
     else if (a === '--lang' && process.argv[i + 1]) args.lang = process.argv[++i];
     else if (a === '--depth' && process.argv[i + 1]) args.depth = process.argv[++i];
+    else if (a === '--theme' && process.argv[i + 1]) args.theme = process.argv[++i];
+    else if (a === '--board-theme' && process.argv[i + 1]) args.theme = process.argv[++i];
     else if (a === '--studio') args.studio = true;
     else if (!a.startsWith('--') && !args.query) args.query = a;
   }
@@ -46,10 +48,10 @@ async function main() {
   console.log('🎓 AAGRON — UNIVERSAL OFFLINE 2D EDUCATIONAL GENERATOR');
   console.log('======================================================\n');
 
-  let { query, filters, studio } = parseCliArgs();
+  let { query, filters, studio, theme, lang } = parseCliArgs();
 
   if (!query) {
-    query = await prompt('Enter Curriculum Topic (e.g., "Pythagorean Theorem", "Heart Circulation"): ');
+    query = await prompt('Enter Curriculum Topic (e.g., "Linear Equations", "Ohm\'s Law", "Digestive System"): ');
   }
 
   if (!query) {
@@ -57,7 +59,27 @@ async function main() {
     return;
   }
 
-  console.log(`\n🔍 Searching verified curriculum database for: "${query}"...`);
+  console.log(`\n======================================================`);
+  console.log(`🎓 AAGRON SMART BOARD AI TEACHER`);
+  console.log(`   Topic: "${query}" | Theme: ${theme.toUpperCase()} | Lang: ${lang.toUpperCase()}`);
+  console.log(`======================================================\n`);
+
+  // 1. Check Smart Board Engine (Default Primary Backend)
+  const pyExe = path.resolve(__dirname, '../../.venv_smartboard/Scripts/python.exe');
+  const smartCli = path.resolve(__dirname, '../../smart_board/cli.py');
+  
+  if (fs.existsSync(pyExe) && fs.existsSync(smartCli)) {
+    const { spawnSync } = require('child_process');
+    console.log(`🚀 Dispatching to Smart Board Manim Engine...`);
+    const runRes = spawnSync(pyExe, [smartCli, '--topic', query, '--lang', lang, '--theme', theme], {
+      stdio: 'inherit'
+    });
+    if (runRes.status === 0) {
+      return;
+    }
+  }
+
+  console.log(`\n🔍 Searching legacy verified curriculum database for: "${query}"...`);
   const matches = catalog.search(query, filters);
 
   if (matches.length === 0) {

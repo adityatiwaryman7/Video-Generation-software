@@ -1,0 +1,82 @@
+{
+  "topicId": "smart_physics_001",
+  "board": "CBSE",
+  "class": "10",
+  "subject": "भौतिक विज्ञान (Physics)",
+  "topic": "विद्युत धारा और ओम का नियम (Ohm's Law)",
+  "language": "hi",
+  "explanation_depth": "standard",
+  "theme": "blackboard",
+  "learning_objectives": [
+    "विद्युत धारा की अवधारणा को समझना",
+    "परिपथ आरेख का विश्लेषण",
+    "ओम के नियम V = I * R द्वारा संख्यात्मक प्रश्न हल करना"
+  ],
+  "teaching_steps": [
+    {
+      "step_id": "step_1",
+      "narration": "आज हम विद्युत धारा और ओम के नियम का अध्ययन करेंगे। किसी चालक में आवेश के प्रवाह की दर को विद्युत धारा कहते हैं।",
+      "board_actions": [
+        {
+          "type": "WRITE_TEXT",
+          "text": "विद्युत परिपथ (Electric Circuit)"
+        },
+        {
+          "type": "DRAW_DIAGRAM",
+          "diagram_type": "circuit",
+          "params": {
+            "voltage": "12 V",
+            "resistance": "4 Ω",
+            "current": "3 A"
+          }
+        }
+      ]
+    },
+    {
+      "step_id": "step_2",
+      "narration": "ओम के नियम के अनुसार, नियत ताप पर चालक के सिरों का विभवांतर उसमें प्रवाहित विद्युत धारा के समानुपाती होता है। अर्थात, वी बराबर आई गुणा आर।",
+      "board_actions": [
+        {
+          "type": "WRITE_TEXT",
+          "text": "ओम का नियम: V = I × R"
+        },
+        {
+          "type": "WRITE_EQUATION",
+          "expression": "V = I * R"
+        }
+      ]
+    },
+    {
+      "step_id": "step_3",
+      "narration": "अब एक उदाहरण हल करते हैं। यदि परिपथ में वोल्टेज बारह वोल्ट और प्रतिरोध चार ओम है, तो धारा आई बराबर बारह बटे चार होगी।",
+      "board_actions": [
+        {
+          "type": "WRITE_TEXT",
+          "text": "उदाहरण: V = 12V, R = 4Ω"
+        },
+        {
+          "type": "WRITE_EQUATION",
+          "expression": "I = 12 / 4"
+        },
+        {
+          "type": "TRANSFORM_EQUATION",
+          "previous": "I = 12 / 4",
+          "expression": "I = 3 A"
+        },
+        {
+          "type": "BOX_FINAL_ANSWER"
+        }
+      ]
+    },
+    {
+      "step_id": "step_4",
+      "narration": "अतः परिपथ में प्रवाहित कुल धारा तीन एम्पीयर प्राप्त होती है। यह ओम के नियम का स्पष्ट प्रमाण है।",
+      "board_actions": [
+        {
+          "type": "WRITE_TEXT",
+          "text": "उत्तर: धारा I = 3 एम्पीयर [सत्यापित]"
+        }
+      ]
+    }
+  ]
+}

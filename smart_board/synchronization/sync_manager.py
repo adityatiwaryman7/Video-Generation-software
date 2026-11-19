@@ -1,0 +1,83 @@
+"""
+Audio-Driven Synchronization Manager
+Measures exact audio durations, budgets animation timeline, assembles master soundtrack, and generates standard SRT subtitles.
+"""
+
+import os
+import subprocess
+from typing import List, Dict, Any
+
+class SyncManager:
+    @staticmethod
+    def format_srt_time(seconds: float) -> str:
+        ms = int(round(seconds * 1000))
+        hrs = ms // 3600000
+        mins = (ms % 3600000) // 60000
+        secs = (ms % 60000) // 1000
+        rem_ms = ms % 1000
+        return f"{hrs:02d}:{mins:02d}:{secs:02d},{rem_ms:03d}"
+
+    @classmethod
+    def generate_subtitles(cls, segments: List[Dict[str, Any]], out_srt_path: str):
+        lines = []
+        cum_time = 0.0
+        for i, seg in enumerate(segments, start=1):
+            start_str = cls.format_srt_time(cum_time)
+            dur = seg.get("duration", 4.0)
+            end_str = cls.format_srt_time(cum_time + dur)
+            lines.append(f"{i}\n{start_str} --> {end_str}\n{seg.get('text', '')}\n")
+            cum_time += dur
+
+        with open(out_srt_path, "w", encoding="utf-8") as f:
+            f.write("\n".join(lines))
+
+    @staticmethod
+    def concat_audio_tracks(audio_paths: List[str], out_master_audio: str) -> float:
+        """
+        Concatenates all audio segment files into a single master audio track using FFmpeg concat filter.
+        """
+        if not audio_paths:
+            return 0.0
+
+        list_file = out_master_audio + ".txt"
+        with open(list_file, "w", encoding="utf-8") as f:
+            for p in audio_paths:
+                clean_p = os.path.abspath(p).replace("\\", "/")
+                f.write(f"file '{clean_p}'\n")
+
+        res = subprocess.run([
+            "ffmpeg", "-y", "-f", "concat", "-safe", "0",
+            "-i", list_file,
+            "-c:a", "libmp3lame", "-b:a", "256k",
+            out_master_audio
+        ], capture_output=True, text=True)
+
+        if os.path.exists(list_file):
+            os.remove(list_file)
+
+        # Measure master duration
+        p_res = subprocess.run([
+            "ffprobe", "-v", "error", "-show_entries", "format=duration",
+            "-of", "default=nw=1:nk=1", out_master_audio
+        ], capture_output=True, text=True)
+        try:
+            return float(p_res.stdout.strip())
+        except Exception:
+            return 0.0
+
+    @staticmethod
+    def mux_video_audio(video_path: str, audio_path: str, final_mp4_path: str) -> bool:
+        """
+        Muxes video and audio stream with high-bitrate broadcast H.264 settings.
+        """
+        res = subprocess.run([
+            "ffmpeg", "-y",
+            "-i", video_path,
+            "-i", audio_path,
+            "-c:v", "copy",
+            "-c:a", "aac", "-b:a", "256k",
+            "-shortest",
+            "-movflags", "+faststart",
+            final_mp4_path
+        ], capture_output=True, text=True)
+        return res.returncode == 0

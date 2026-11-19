@@ -1,0 +1,64 @@
+{
+  "topicId": "smart_biology_001",
+  "board": "CBSE",
+  "class": "7",
+  "subject": "Biology (Science)",
+  "topic": "Human Digestive System: Path of Food & Absorption",
+  "language": "en",
+  "explanation_depth": "standard",
+  "theme": "whiteboard",
+  "learning_objectives": [
+    "Identify key organs of the alimentary canal",
+    "Understand the mechanical and chemical roles of saliva, acid, and villi",
+    "Trace the progressive journey from ingestion to cellular absorption"
+  ],
+  "teaching_steps": [
+    {
+      "step_id": "step_1",
+      "narration": "Welcome to Biology. Digestion is the vital process of breaking complex food into simple, absorbable nutrients.",
+      "board_actions": [
+        {
+          "type": "WRITE_TEXT",
+          "text": "Alimentary Canal: Path of Digestion"
+        },
+        {
+          "type": "DRAW_DIAGRAM",
+          "diagram_type": "digestive"
+        }
+      ]
+    },
+    {
+      "step_id": "step_2",
+      "narration": "Digestion begins in the mouth where teeth mechanically grind food and salivary amylase breaks complex starches into simpler sugars.",
+      "board_actions": [
+        {
+          "type": "WRITE_TEXT",
+          "text": "1. Oral Cavity: Teeth & Salivary Amylase"
+        }
+      ]
+    },
+    {
+      "step_id": "step_3",
+      "narration": "Swallowed food is propelled down the oesophagus through peristalsis into the stomach, where hydrochloric acid and pepsin break proteins down into chyme.",
+      "board_actions": [
+        {
+          "type": "WRITE_TEXT",
+          "text": "2. Stomach: Hydrochloric Acid & Pepsin"
+        }
+      ]
+    },
+    {
+      "step_id": "step_4",
+      "narration": "Finally, inside the small intestine, millions of microscopic villi absorb glucose and amino acids directly into circulating blood capillaries.",
+      "board_actions": [
+        {
+          "type": "WRITE_TEXT",
+          "text": "3. Small Intestine: Villi Cellular Absorption"
+        },
+        {
+          "type": "BOX_FINAL_ANSWER"
+        }
+      ]
+    }
+  ]
+}

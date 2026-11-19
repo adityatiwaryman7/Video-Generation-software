@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <!-- Esophagus entry & Cardiac Sphincter -->
+  <path d="M 210,50 L 210,120 M 260,50 L 260,110" 
+        fill="none" stroke="#2B6CB0" stroke-width="5" stroke-linecap="round" />
+  <ellipse cx="235" cy="115" rx="28" ry="12" fill="none" stroke="#C53030" stroke-width="4" stroke-dasharray="4,3" />
+
+  <!-- Muscular J-shaped Stomach Wall (Chalk / Marker Style) -->
+  <path d="M 210,120 C 180,140 120,180 110,260 C 100,360 180,440 280,440 C 380,440 430,370 410,290 C 395,230 330,220 280,210 C 265,205 260,160 260,110" 
+        fill="none" stroke="#2B6CB0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Internal Rugae Folds (Muscular Churning Ribs) -->
+  <path d="M 140,240 C 170,260 160,300 180,340 C 190,360 220,380 260,390" 
+        fill="none" stroke="#4A5568" stroke-width="3" stroke-linecap="round" />
+  <path d="M 170,200 C 200,220 210,260 230,310 C 240,340 280,360 330,360" 
+        fill="none" stroke="#4A5568" stroke-width="3" stroke-linecap="round" />
+  <path d="M 370,280 C 350,300 320,310 300,340" 
+        fill="none" stroke="#4A5568" stroke-width="2.5" stroke-linecap="round" />
+
+  <!-- Gastric Acid Liquid Pool Level (HCl pH 1.5) -->
+  <path d="M 125,320 C 180,305 250,335 320,315 C 360,305 385,310 395,325 L 380,400 C 340,430 240,435 155,390 Z" 
+        fill="none" stroke="#38A169" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Fizzing Acid Bubbles -->
+  <circle cx="180" cy="350" r="10" fill="none" stroke="#48BB78" stroke-width="3" />
+  <circle cx="230" cy="370" r="14" fill="none" stroke="#48BB78" stroke-width="3.5" />
+  <circle cx="290" cy="345" r="8" fill="none" stroke="#48BB78" stroke-width="2.5" />
+  <circle cx="340" cy="360" r="11" fill="none" stroke="#48BB78" stroke-width="3" />
+
+  <!-- Pyloric Sphincter Exit to Duodenum -->
+  <path d="M 410,290 C 430,290 460,310 470,330 M 380,240 C 420,240 450,260 465,280" 
+        fill="none" stroke="#DD6B20" stroke-width="5" stroke-linecap="round" />
+</svg>

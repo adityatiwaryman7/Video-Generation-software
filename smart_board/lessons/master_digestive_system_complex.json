@@ -1,0 +1,155 @@
+{
+  "topicId": "smart_bio_master_complex",
+  "board": "CBSE",
+  "class": "10",
+  "subject": "Biology (Life Processes)",
+  "topic": "Human Digestive System: Anatomy, Enzymes & Cellular Absorption",
+  "language": "en",
+  "explanation_depth": "detailed",
+  "theme": "whiteboard",
+  "learning_objectives": [
+    "Trace food through the 9-meter alimentary canal",
+    "Identify chemical actions of salivary amylase, pepsin, and bile",
+    "Understand stomach rugae churning and acid pH 1.5 barrier",
+    "Analyze microscopic villi structure and capillary diffusion"
+  ],
+  "teaching_steps": [
+    {
+      "step_id": "step_1",
+      "narration": "Welcome to class. Today, we will explore the human digestive system, a continuous nine-meter muscular tract that transforms the food we eat into cellular energy.",
+      "board_actions": [
+        {
+          "type": "WRITE_TEXT",
+          "text": "Human Alimentary Canal (Overview)"
+        },
+        {
+          "type": "DRAW_DOODLE",
+          "doodle": "full_digestive_tract",
+          "position": "right",
+          "height": 5.4
+        },
+        {
+          "type": "WRITE_TEXT",
+          "text": "• Total Length: ~9 Meters"
+        },
+        {
+          "type": "WRITE_TEXT",
+          "text": "• Dual Digestion: Mechanical + Chemical"
+        }
+      ]
+    },
+    {
+      "step_id": "step_2",
+      "narration": "Digestion begins in the oral cavity. Teeth mechanically crush the food, while salivary glands secrete amylase enzyme at pH 6.8 to break complex starches down into simple maltose sugars.",
+      "board_actions": [
+        {
+          "type": "WRITE_TEXT",
+          "text": "1. Oral Cavity: Salivary Amylase"
+        },
+        {
+          "type": "WRITE_EQUATION",
+          "expression": "Starch + Amylase (pH 6.8) -> Maltose"
+        },
+        {
+          "type": "HIGHLIGHT"
+        },
+        {
+          "type": "WRITE_TEXT",
+          "text": "• Lubricated food forms a smooth BOLUS"
+        }
+      ]
+    },
+    {
+      "step_id": "step_3",
+      "narration": "During swallowing, the epiglottis flap reflexively folds down to seal the trachea windpipe. The food bolus is then propelled down the oesophagus by rhythmic wave contractions known as peristalsis.",
+      "board_actions": [
+        {
+          "type": "WRITE_TEXT",
+          "text": "2. Oesophagus: Peristaltic Waves"
+        },
+        {
+          "type": "WRITE_EQUATION",
+          "expression": "Circular Muscles Constrict -> Bolus Moves Down"
+        }
+      ]
+    },
+    {
+      "step_id": "step_4",
+      "narration": "In the stomach, powerful muscular rugae walls vigorously churn the food in a bath of hydrochloric acid and pepsin enzymes, dissolving the meal into a rich liquid called chyme.",
+      "board_actions": [
+        {
+          "type": "CLEAR_BOARD"
+        },
+        {
+          "type": "WRITE_TEXT",
+          "text": "3. Stomach: Gastric Rugae & Acid Bath"
+        },
+        {
+          "type": "DRAW_DOODLE",
+          "doodle": "stomach_detail",
+          "position": "right",
+          "height": 5.2
+        },
+        {
+          "type": "WRITE_EQUATION",
+          "expression": "Pepsinogen + HCl (pH 1.5) -> Active Pepsin"
+        },
+        {
+          "type": "WRITE_TEXT",
+          "text": "• Proteins cleaved into soluble peptides"
+        },
+        {
+          "type": "WRITE_TEXT",
+          "text": "• Mucus protects epithelial stomach lining"
+        }
+      ]
+    },
+    {
+      "step_id": "step_5",
+      "narration": "Next, in the small intestine, millions of microscopic finger-like villi increase the surface area thirty-fold. Vital glucose and amino acid molecules diffuse across the cell membrane directly into blood capillaries.",
+      "board_actions": [
+        {
+          "type": "CLEAR_BOARD"
+        },
+        {
+          "type": "WRITE_TEXT",
+          "text": "4. Small Intestine: Microscopic Villi"
+        },
+        {
+          "type": "DRAW_DOODLE",
+          "doodle": "villus_microscopic",
+          "position": "right",
+          "height": 5.2
+        },
+        {
+          "type": "WRITE_EQUATION",
+          "expression": "Glucose + Amino Acids -> Capillary Net"
+        },
+        {
+          "type": "WRITE_TEXT",
+          "text": "• 30-Fold Surface Area Expansion"
+        },
+        {
+          "type": "BOX_FINAL_ANSWER"
+        }
+      ]
+    },
+    {
+      "step_id": "step_6",
+      "narration": "In summary, the five essential stages of human nutrition are ingestion, digestion, absorption, assimilation, and egestion, working in flawless biological harmony to keep our bodies alive.",
+      "board_actions": [
+        {
+          "type": "WRITE_TEXT",
+          "text": "Five Stages of Nutrition:"
+        },
+        {
+          "type": "WRITE_TEXT",
+          "text": "Ingestion -> Digestion -> Absorption -> Assimilation -> Egestion"
+        },
+        {
+          "type": "BOX_FINAL_ANSWER"
+        }
+      ]
+    }
+  ]
+}

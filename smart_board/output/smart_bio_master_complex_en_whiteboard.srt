@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:10,632
+Welcome to class. Today, we will explore the human digestive system, a continuous nine-meter muscular tract that transforms the food we eat into cellular energy.
+
+2
+00:00:10,632 --> 00:00:24,384
+Digestion begins in the oral cavity. Teeth mechanically crush the food, while salivary glands secrete amylase enzyme at pH 6.8 to break complex starches down into simple maltose sugars.
+
+3
+00:00:24,384 --> 00:00:37,176
+During swallowing, the epiglottis flap reflexively folds down to seal the trachea windpipe. The food bolus is then propelled down the oesophagus by rhythmic wave contractions known as peristalsis.
+
+4
+00:00:37,176 --> 00:00:48,720
+In the stomach, powerful muscular rugae walls vigorously churn the food in a bath of hydrochloric acid and pepsin enzymes, dissolving the meal into a rich liquid called chyme.
+
+5
+00:00:48,720 --> 00:01:03,000
+Next, in the small intestine, millions of microscopic finger-like villi increase the surface area thirty-fold. Vital glucose and amino acid molecules diffuse across the cell membrane directly into blood capillaries.
+
+6
+00:01:03,000 --> 00:01:15,936
+In summary, the five essential stages of human nutrition are ingestion, digestion, absorption, assimilation, and egestion, working in flawless biological harmony to keep our bodies alive.

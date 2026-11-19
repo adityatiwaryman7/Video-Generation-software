@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <!-- Finger-like Villus Outline -->
+  <path d="M 120,460 C 130,340 160,140 250,80 C 340,140 370,340 380,460" 
+        fill="none" stroke="#2B6CB0" stroke-width="6" stroke-linecap="round" />
+
+  <!-- Microvilli Brush Border Hairs along the outer edge -->
+  <path d="M 115,440 L 100,440 M 120,380 L 105,380 M 130,300 L 115,295 M 150,220 L 135,210 M 180,150 L 170,135 M 220,100 L 215,85 M 250,80 L 250,65 M 280,100 L 285,85 M 320,150 L 330,135 M 350,220 L 365,210 M 370,300 L 385,295 M 380,380 L 395,380 M 385,440 L 400,440" 
+        fill="none" stroke="#63B3ED" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Central Lacteal (Lymphatic Vessel) -->
+  <path d="M 235,460 L 235,220 C 235,170 265,170 265,220 L 265,460" 
+        fill="none" stroke="#38A169" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Capillary Loop (Blood Vessel Net) -->
+  <path d="M 180,460 C 190,360 210,220 250,150 C 290,220 310,360 320,460" 
+        fill="none" stroke="#E53E3E" stroke-width="4.5" stroke-linecap="round" />
+  <path d="M 200,380 L 300,380 M 215,310 L 285,310 M 230,240 L 270,240" 
+        fill="none" stroke="#E53E3E" stroke-width="3.5" stroke-linecap="round" />
+
+  <!-- Red Blood Cells flowing inside capillary -->
+  <circle cx="205" cy="410" r="7" fill="#E53E3E" />
+  <circle cx="220" cy="330" r="7" fill="#E53E3E" />
+  <circle cx="250" cy="165" r="7" fill="#E53E3E" />
+  <circle cx="280" cy="330" r="7" fill="#E53E3E" />
+  <circle cx="295" cy="410" r="7" fill="#E53E3E" />
+
+  <!-- Golden Glucose Hexagons & Amino Acid Spheres diffusing -->
+  <polygon points="75,250 85,245 95,250 95,260 85,265 75,260" fill="#D69E2E" stroke="#B7791F" stroke-width="1.5" />
+  <polygon points="65,340 75,335 85,340 85,350 75,355 65,350" fill="#D69E2E" stroke="#B7791F" stroke-width="1.5" />
+  <circle cx="420" cy="270" r="6" fill="#319795" />
+  <circle cx="430" cy="360" r="6" fill="#319795" />
+
+  <!-- Diffusion arrows -->
+  <path d="M 95,255 L 140,265 M 415,270 L 370,280" fill="none" stroke="#DD6B20" stroke-width="3" stroke-linecap="round" />
+  <polygon points="140,265 130,260 133,270" fill="#DD6B20" />
+  <polygon points="370,280 380,275 377,285" fill="#DD6B20" />
+</svg>

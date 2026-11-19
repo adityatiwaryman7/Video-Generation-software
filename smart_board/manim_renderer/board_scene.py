@@ -35,8 +35,10 @@ class SmartBoardTeachingScene(Scene):
         hdr_txt = f"{subject} Class {class_lvl} — {topic_title}".strip(" —")
 
         header = ActionRegistry.create_text(
-            hdr_txt, self.theme, font_size=30, color=self.theme.text_color, is_hindi=self.is_hindi
+            hdr_txt, self.theme, font_size=26, color=self.theme.text_color, is_hindi=self.is_hindi
         )
+        if header.width > 12.8:
+            header.scale_to_fit_width(12.8)
         header.move_to(self.layout.get_header_position())
         divider = Line(LEFT * 6.5, RIGHT * 6.5, color=self.theme.accent_color, stroke_width=2)
         divider.next_to(header, DOWN, buff=0.15)
@@ -107,6 +109,17 @@ class SmartBoardTeachingScene(Scene):
                             self, diag_center, self.theme, run_time=action_time_budget
                         )
                         active_mobjects.extend(mobjs)
+                    spent_anim_time += action_time_budget
+
+                elif atype == "DRAW_DOODLE":
+                    doodle_name = act.get("doodle", "full_digestive_tract")
+                    pos = act.get("position", "right")
+                    center = self.layout.get_diagram_center() if pos == "right" else np.array([0.0, -0.2, 0.0])
+                    height = act.get("height", 5.2)
+                    mobjs = ActionRegistry.draw_doodle_action(
+                        self, doodle_name, center, self.theme, height=height, run_time=action_time_budget
+                    )
+                    active_mobjects.extend(mobjs)
                     spent_anim_time += action_time_budget
 
                 elif atype == "HIGHLIGHT":

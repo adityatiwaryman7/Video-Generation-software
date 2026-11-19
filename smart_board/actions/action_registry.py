@@ -26,30 +26,39 @@ class ActionRegistry:
     @staticmethod
     def write_text_action(scene: Scene, action: Dict[str, Any], theme, pos: np.ndarray, run_time: float, is_hindi: bool = False) -> Mobject:
         txt = action.get("text", "")
-        font_size = action.get("font_size", 32)
+        font_size = action.get("font_size", 28)
         color = action.get("color")
         mobj = ActionRegistry.create_text(txt, theme, font_size=font_size, color=color, is_hindi=is_hindi)
         mobj.move_to(pos)
+        mobj.align_to(np.array([-6.1, 0, 0]), LEFT)
+        if mobj.width > 5.4:
+            mobj.scale_to_fit_width(5.4)
         scene.play(Write(mobj), run_time=max(0.4, run_time))
         return mobj
 
     @staticmethod
     def write_equation_action(scene: Scene, action: Dict[str, Any], theme, pos: np.ndarray, run_time: float) -> Mobject:
         expr = action.get("expression", "")
-        font_size = action.get("font_size", 40)
+        font_size = action.get("font_size", 34)
         color = action.get("color")
         mobj = ActionRegistry.create_equation(expr, theme, font_size=font_size, color=color)
         mobj.move_to(pos)
+        mobj.align_to(np.array([-6.1, 0, 0]), LEFT)
+        if mobj.width > 5.4:
+            mobj.scale_to_fit_width(5.4)
         scene.play(Write(mobj), run_time=max(0.5, run_time))
         return mobj
 
     @staticmethod
     def transform_equation_action(scene: Scene, prev_mobj: Mobject, action: Dict[str, Any], theme, pos: np.ndarray, run_time: float) -> Mobject:
         expr = action.get("expression", "")
-        font_size = action.get("font_size", 40)
+        font_size = action.get("font_size", 34)
         color = action.get("color") or theme.accent_color
         new_mobj = ActionRegistry.create_equation(expr, theme, font_size=font_size, color=color)
         new_mobj.move_to(pos)
+        new_mobj.align_to(np.array([-6.1, 0, 0]), LEFT)
+        if new_mobj.width > 5.4:
+            new_mobj.scale_to_fit_width(5.4)
         if prev_mobj:
             scene.play(TransformFromCopy(prev_mobj, new_mobj), run_time=max(0.5, run_time))
         else:
@@ -141,3 +150,24 @@ class ActionRegistry:
             prev_box = box
 
         return mobjects
+
+    @staticmethod
+    def draw_doodle_action(scene: Scene, doodle_name: str, center: np.ndarray, theme, height: float = 5.2, run_time: float = 3.0) -> List[Mobject]:
+        """
+        Progressively draws Google Doodle style stroke-by-stroke hand-sketched SVG illustration.
+        """
+        import os
+        svg_file = os.path.abspath(os.path.join(os.path.dirname(os.path.dirname(__file__)), "doodles", f"{doodle_name}.svg"))
+        if not os.path.exists(svg_file):
+            return []
+
+        svg_mobj = SVGMobject(svg_file)
+        svg_mobj.scale_to_fit_height(height)
+        svg_mobj.move_to(center)
+
+        if theme.name == "blackboard":
+            for subm in svg_mobj.family_members_with_points():
+                subm.set_stroke(theme.text_color, width=3.5)
+
+        scene.play(Create(svg_mobj), run_time=max(1.0, run_time))
+        return [svg_mobj]

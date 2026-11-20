@@ -155,12 +155,13 @@ class ActionRegistry:
     def draw_doodle_action(scene: Scene, doodle_name: str, center: np.ndarray, theme, height: float = 4.8, run_time: float = 3.0) -> List[Mobject]:
         """
         Progressively draws Google Doodle style stroke-by-stroke hand-sketched SVG illustration.
-        Ensures strict boundaries so it never overflows screen bounds or encroaches left-side text.
+        If a specific SVG is not on disk, automatically falls back to an animated procedural Concept Mind-Map Hub!
         """
         import os
         svg_file = os.path.abspath(os.path.join(os.path.dirname(os.path.dirname(__file__)), "doodles", f"{doodle_name}.svg"))
         if not os.path.exists(svg_file):
-            return []
+            # Universal Procedural Fallback: Draws dynamic Concept Hub with 3 satellite nodes & arrows
+            return ActionRegistry.draw_dynamic_concept_hub(scene, center, theme, run_time=run_time)
 
         svg_mobj = SVGMobject(svg_file)
         # Safe bounding box for right-half of screen
@@ -179,4 +180,40 @@ class ActionRegistry:
 
         scene.play(Create(svg_mobj), run_time=max(1.0, run_time))
         return [svg_mobj]
+
+    @staticmethod
+    def draw_dynamic_concept_hub(scene: Scene, center: np.ndarray, theme, run_time: float = 3.0) -> List[Mobject]:
+        """
+        Universal Procedural Concept Hub:
+        Generates an animated interactive Mind-Map with a central nucleus and 3 radiating satellite nodes.
+        Guarantees that ANY topic in the world always has a rich, animated visual diagram.
+        """
+        safe_center = np.array([3.5, 0.0, 0.0])
+        
+        # Central Hub
+        hub_circle = Circle(radius=0.95, color=theme.accent_color, stroke_width=4, fill_color=theme.bg_color, fill_opacity=0.9).move_to(safe_center)
+        hub_inner = Circle(radius=0.75, color=theme.box_color, stroke_width=2, stroke_dasharray=[4, 4]).move_to(safe_center)
+        hub_txt = Text("CORE", font=theme.text_font, font_size=18, color=theme.box_color, weight=BOLD).move_to(safe_center)
+
+        # 3 Satellite Positions
+        offsets = [
+            np.array([0.0, 1.85, 0.0]),   # Top
+            np.array([-1.75, -1.2, 0.0]), # Bottom Left
+            np.array([1.75, -1.2, 0.0])   # Bottom Right
+        ]
+        node_labels = ["Phase 1", "Phase 2", "Phase 3"]
+
+        mobjs = [hub_circle, hub_inner, hub_txt]
+        scene.play(Create(hub_circle), Create(hub_inner), Write(hub_txt), run_time=run_time * 0.4)
+
+        for off, lbl in zip(offsets, node_labels):
+            pos = safe_center + off
+            node = Circle(radius=0.6, color=theme.highlight_color, stroke_width=3, fill_color=theme.bg_color, fill_opacity=0.9).move_to(pos)
+            txt = Text(lbl, font=theme.text_font, font_size=15, color=theme.text_color).move_to(pos)
+            arr = Arrow(safe_center, pos, color=theme.accent_color, buff=1.0, stroke_width=3)
+            scene.play(GrowArrow(arr), Create(node), Write(txt), run_time=run_time * 0.2)
+            mobjs.extend([arr, node, txt])
+
+        return mobjs
+
 

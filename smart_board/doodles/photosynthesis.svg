@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 350" width="500" height="350">
+  <!-- Photosynthesis Scientific Vector Diagram -->
+  <!-- 1. Warm Sun in Top-Left -->
+  <circle cx="70" cy="65" r="28" fill="#F6E05E" stroke="#D69E2E" stroke-width="4" />
+  <line x1="70" y1="25" x2="70" y2="12" stroke="#DD6B20" stroke-width="3" stroke-linecap="round" />
+  <line x1="105" y1="65" x2="118" y2="65" stroke="#DD6B20" stroke-width="3" stroke-linecap="round" />
+  <line x1="95" y1="40" x2="105" y2="30" stroke="#DD6B20" stroke-width="3" stroke-linecap="round" />
+  <line x1="95" y1="90" x2="105" y2="100" stroke="#DD6B20" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Sunlight Energy Rays Shining Down toward Leaf -->
+  <path d="M 110,80 L 190,130" stroke="#ECC94B" stroke-width="4" stroke-dasharray="8 5" stroke-linecap="round" />
+  <polygon points="198,135 185,128 189,138" fill="#D69E2E" />
+
+  <!-- 2. Giant Green Leaf (Central Laboratory) -->
+  <path d="M 160,200 C 180,110 320,100 380,160 C 400,240 260,270 160,200 Z" 
+        fill="#C6F6D5" stroke="#2F855A" stroke-width="5" stroke-linejoin="round" />
+  <!-- Central Leaf Vein -->
+  <path d="M 160,200 C 230,190 310,175 380,160" fill="none" stroke="#276749" stroke-width="4" stroke-linecap="round" />
+  <!-- Side Veins -->
+  <path d="M 220,193 Q 240,160 265,145" fill="none" stroke="#276749" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M 270,185 Q 295,155 325,145" fill="none" stroke="#276749" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M 230,198 Q 245,225 270,235" fill="none" stroke="#276749" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M 285,188 Q 305,215 335,220" fill="none" stroke="#276749" stroke-width="2.5" stroke-linecap="round" />
+
+  <!-- 3. Carbon Dioxide (CO2) Entering Leaf -->
+  <path d="M 80,180 Q 120,185 155,195" fill="none" stroke="#4A5568" stroke-width="4" stroke-dasharray="6 4" stroke-linecap="round" />
+  <polygon points="163,198 150,190 152,202" fill="#4A5568" />
+
+  <!-- 4. Oxygen (O2) Released Out of Leaf -->
+  <path d="M 360,140 Q 400,110 440,95" fill="none" stroke="#3182CE" stroke-width="4" stroke-dasharray="6 4" stroke-linecap="round" />
+  <polygon points="448,90 435,98 443,103" fill="#3182CE" />
+
+  <!-- 5. Stem & Roots Drinking Water (H2O) -->
+  <path d="M 160,200 Q 120,240 100,320" fill="none" stroke="#744210" stroke-width="6" stroke-linecap="round" />
+  <!-- Water Flow Arrows Upward -->
+  <path d="M 90,300 Q 110,250 145,215" fill="none" stroke="#3182CE" stroke-width="3.5" stroke-linecap="round" />
+  <polygon points="150,210 140,215 147,225" fill="#3182CE" />
+
+  <!-- Mini Sugar / Glucose Molecule Hexagons Created -->
+  <polygon points="340,220 355,210 370,220 370,238 355,248 340,238" fill="#FAF089" stroke="#D69E2E" stroke-width="2.5" />
+</svg>

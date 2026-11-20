@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 350" width="500" height="350">
+  <!-- Solar System & Planets Vector Doodle -->
+  <!-- 1. Glowing Sun at Center Left -->
+  <circle cx="90" cy="175" r="45" fill="#F6E05E" stroke="#DD6B20" stroke-width="5" />
+  <!-- Radiant Beams -->
+  <line x1="90" y1="115" x2="90" y2="100" stroke="#DD6B20" stroke-width="4" stroke-linecap="round" />
+  <line x1="90" y1="235" x2="90" y2="250" stroke="#DD6B20" stroke-width="4" stroke-linecap="round" />
+  <line x1="35" y1="175" x2="20" y2="175" stroke="#DD6B20" stroke-width="4" stroke-linecap="round" />
+
+  <!-- 2. Orbit Arcs (Dashed Celestial Paths) -->
+  <path d="M 90,80 A 95 95 0 0 1 185,175 A 95 95 0 0 1 90,270" fill="none" stroke="#CBD5E0" stroke-width="2.5" stroke-dasharray="6 5" />
+  <path d="M 90,40 A 155 155 0 0 1 245,175 A 155 155 0 0 1 90,310" fill="none" stroke="#CBD5E0" stroke-width="2.5" stroke-dasharray="8 6" />
+  <path d="M 90,10 A 235 235 0 0 1 325,175 A 235 235 0 0 1 90,340" fill="none" stroke="#CBD5E0" stroke-width="2.5" stroke-dasharray="10 7" />
+  <path d="M 90,-20 A 320 320 0 0 1 410,175 A 320 320 0 0 1 90,370" fill="none" stroke="#CBD5E0" stroke-width="2.5" stroke-dasharray="12 8" />
+
+  <!-- 3. Planets along Orbits -->
+  <!-- Inner Rocky Planet (Mercury / Venus) -->
+  <circle cx="180" cy="135" r="11" fill="#ED8936" stroke="#C05621" stroke-width="3" />
+  
+  <!-- Earth (Blue Planet with Green Continents) -->
+  <circle cx="235" cy="225" r="16" fill="#63B3ED" stroke="#2B6CB0" stroke-width="3.5" />
+  <path d="M 226,220 Q 232,215 240,222 Q 238,230 230,228 Z" fill="#68D391" />
+
+  <!-- Giant Gas Planet with Ring (Saturn) -->
+  <circle cx="320" cy="140" r="24" fill="#FBD38D" stroke="#D69E2E" stroke-width="4" />
+  <!-- Saturn Ring Ellipse -->
+  <ellipse cx="320" cy="140" rx="42" ry="12" fill="none" stroke="#D69E2E" stroke-width="4" transform="rotate(-20 320 140)" />
+
+  <!-- Outer Ice Planet (Neptune) -->
+  <circle cx="405" cy="205" r="14" fill="#4FD1C5" stroke="#285E61" stroke-width="3.5" />
+
+  <!-- Twinkling Background Stars -->
+  <polygon points="170,40 173,32 176,40 184,43 176,46 173,54 170,46 162,43" fill="#ECC94B" />
+  <polygon points="360,60 362,54 364,60 370,62 364,64 362,70 360,64 354,62" fill="#ECC94B" />
+  <polygon points="460,110 462,104 464,110 470,112 464,114 462,120 460,114 454,112" fill="#ECC94B" />
+</svg>

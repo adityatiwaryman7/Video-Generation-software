@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 350" width="500" height="350">
+  <!-- Bar Magnet & Magnetic Field Lines Vector Doodle -->
+  <!-- 1. Central Bar Magnet -->
+  <!-- North Pole (Red) -->
+  <rect x="170" y="145" width="80" height="60" fill="#E53E3E" stroke="#C53030" stroke-width="4" rx="4" />
+  <line x1="200" y1="160" x2="200" y2="190" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+  <line x1="200" y1="160" x2="220" y2="190" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+  <line x1="220" y1="160" x2="220" y2="190" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+
+  <!-- South Pole (Blue) -->
+  <rect x="250" y="145" width="80" height="60" fill="#3182CE" stroke="#2B6CB0" stroke-width="4" rx="4" />
+  <path d="M 300,163 C 285,160 285,172 295,175 C 305,178 305,190 290,187" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Center divider seam -->
+  <line x1="250" y1="145" x2="250" y2="205" stroke="#2D3748" stroke-width="3" />
+
+  <!-- 2. Magnetic Field Curved Arcs (Top Half: North to South) -->
+  <path d="M 190,145 C 190,80 310,80 310,145" fill="none" stroke="#805AD5" stroke-width="3.5" stroke-dasharray="8 6" />
+  <!-- Field arrow on top arc -->
+  <polygon points="255,80 245,86 245,74" fill="#805AD5" />
+
+  <path d="M 175,145 C 160,30 340,30 325,145" fill="none" stroke="#805AD5" stroke-width="3.5" stroke-dasharray="10 7" />
+  <polygon points="255,42 245,48 245,36" fill="#805AD5" />
+
+  <!-- 3. Magnetic Field Curved Arcs (Bottom Half: North to South) -->
+  <path d="M 190,205 C 190,270 310,270 310,205" fill="none" stroke="#805AD5" stroke-width="3.5" stroke-dasharray="8 6" />
+  <polygon points="255,270 245,276 245,264" fill="#805AD5" />
+
+  <path d="M 175,205 C 160,320 340,320 325,205" fill="none" stroke="#805AD5" stroke-width="3.5" stroke-dasharray="10 7" />
+  <polygon points="255,308 245,314 245,302" fill="#805AD5" />
+
+  <!-- Outer looping poles -->
+  <path d="M 170,175 C 90,160 90,190 170,175" fill="none" stroke="#805AD5" stroke-width="3" stroke-dasharray="6 5" />
+  <path d="M 330,175 C 410,160 410,190 330,175" fill="none" stroke="#805AD5" stroke-width="3" stroke-dasharray="6 5" />
+</svg>

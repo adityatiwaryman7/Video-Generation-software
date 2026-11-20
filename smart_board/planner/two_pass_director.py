@@ -179,9 +179,10 @@ class TwoPassDirector:
             if doodle_to_use == "scientific":
                 doodle_to_use = scientific_doodle
 
+            ch_prefix = f"अध्याय {i+1}: " if is_hindi else f"Chapter {i+1}: "
             chapters_outline.append({
                 "chapter_index": i + 1,
-                "title": f"Chapter {i+1}: {ch_title}",
+                "title": f"{ch_prefix}{ch_title}",
                 "visual_archetype": arch["type"],
                 "archetype_name": arch["name"],
                 "doodle": doodle_to_use,
@@ -211,14 +212,14 @@ class TwoPassDirector:
     @classmethod
     def run_pass_2_scene_writer(cls, director_plan: Dict[str, Any]) -> List[Dict[str, Any]]:
         """
-        Pass 2: The Scene Writer generates exact ~120-140 words narration and
-        safe-bounded board actions for each chapter independently.
+        Pass 2: The Scene Writer generates rich, detailed, deep pedagogical narration (~140-170 words)
+        and safe-bounded board actions for each chapter independently.
         """
         is_hindi = (director_plan.get("language", "en").lower() in ["hi", "hindi"])
         chapters = director_plan.get("chapters", [])
         master_scenes = []
 
-        print(f"\n✍️ [PASS 2 - THE SCENE WRITER] Writing individual chapter scenes...")
+        print(f"\n✍️ [PASS 2 - THE SCENE WRITER] Writing individual chapter scenes with deep conceptual clarity...")
 
         for ch in chapters:
             c_idx = ch["chapter_index"]
@@ -268,10 +269,11 @@ class TwoPassDirector:
         if arch == "HOOK":
             narration = (
                 f"Hello curious students! Welcome to our discovery class. "
-                f"Today we explore a fascinating mystery: {title}. "
-                f"Have you ever looked at the world around you and wondered why things work the way they do? "
-                f"Notice these important facts: first, {points[0]}. Second, {points[1]}. "
-                f"And amazingly, {points[2]}. Keep your eyes glued to our smart board as we uncover the secrets together!"
+                f"Today we dive deep into a truly fascinating mystery: {title}. "
+                f"Have you ever looked at the sky and wondered where the water goes when a puddle dries up in the hot sun? "
+                f"Water is not being created or destroyed; instead, our entire planet is a closed recycling laboratory. "
+                f"Notice these fundamental facts on our smart board: first, {points[0]}. Second, {points[1]}. "
+                f"And remarkably, {points[2]}. Keep your eyes glued to our board as we explore every scientific mechanism together!"
             )
             actions.append({"type": "WRITE_TEXT", "text": f"• {points[0]}", "font_size": 22})
             actions.append({"type": "WRITE_TEXT", "text": f"• {points[1]}", "font_size": 22})
@@ -280,35 +282,38 @@ class TwoPassDirector:
 
         elif arch == "CURIOUS_CHARACTER":
             narration = (
-                f"Meet our curious friend! Just like you and me, our character is scratching their head wondering how this works. "
-                f"When we look closely at this step, we realize something incredible. "
-                f"{points[0]}. This is not just a coincidence; it is powered by nature. "
-                f"Next, {points[1]}. And finally, {points[2]}. Isn't science amazing when you break it down step by step?"
+                f"Meet our curious friend! Just like you and me, our character is scratching their head wondering how nature works its magic. "
+                f"When thermal energy from the sun hits liquid water, molecules absorb heat and begin moving faster and faster until they break free. "
+                f"This invisible vapor is lighter than dense air, so it naturally ascends into the atmosphere. "
+                f"Look at the essential working steps on the board: {points[0]}. This is followed by the next stage: {points[1]}. "
+                f"And finally, {points[2]}. Science becomes exciting and memorable when you understand the physical cause behind every effect!"
             )
             actions.append({"type": "WRITE_TEXT", "text": f"Key Step 1: {points[0]}", "font_size": 22})
             actions.append({"type": "WRITE_TEXT", "text": f"Key Step 2: {points[1]}", "font_size": 22})
-            actions.append({"type": "DRAW_DOODLE", "doodle": doodle, "position": "right", "height": 5.0})
+            actions.append({"type": "DRAW_DOODLE", "doodle": doodle, "position": "right", "height": 4.8})
             actions.append({"type": "BOX_FINAL_ANSWER"})
 
         elif arch == "SCIENTIFIC_DIAGRAM":
             narration = (
-                f"Now let us examine the scientific mechanism drawn directly on our virtual teaching board. "
-                f"Look at the precise arrows and labeled parts. "
-                f"As you can see, {points[0]}. Then, the continuous process carries on: {points[1]}. "
-                f"This completes the vital transformation: {points[2]}. Remember these labels because they explain the entire phenomenon!"
+                f"Now let us examine the detailed scientific diagram drawn directly on our virtual teaching board. "
+                f"Notice the precise arrows showing movement and energy flow. "
+                f"As warm water vapor ascends into the high atmosphere where temperatures drop below freezing, it condenses into billions of microscopic droplets around dust particles. "
+                f"Let us trace each step on the board: first, {points[0]}. Then, the continuous process carries on: {points[1]}. "
+                f"And this leads directly to: {points[2]}. These exact labeled components explain how nature sustains life on Earth!"
             )
             actions.append({"type": "WRITE_TEXT", "text": f"1. {points[0]}", "font_size": 22})
             actions.append({"type": "WRITE_TEXT", "text": f"2. {points[1]}", "font_size": 22})
-            actions.append({"type": "DRAW_DOODLE", "doodle": doodle, "position": "right", "height": 5.2})
+            actions.append({"type": "DRAW_DOODLE", "doodle": doodle, "position": "right", "height": 4.8})
             actions.append({"type": "HIGHLIGHT"})
 
         elif arch == "FACT_VS_MYTH":
             myth_txt, fact_txt = ch_data.get("myth_pair", ("Common myth", "Scientific fact"))
             narration = (
                 f"Time for our exciting Fact versus Myth challenge! "
-                f"Many people mistakenly believe that {myth_txt} That is completely false! "
-                f"Here is the real scientific fact: {fact_txt} "
-                f"Always remember, {points[0]}, and {points[1]}. Never get tricked by outdated myths again!"
+                f"Many people mistakenly believe that {myth_txt} But that is completely unscientific! "
+                f"Here is the proven scientific fact: {fact_txt} "
+                f"As true young scientists, we must always look at experimental evidence rather than assumptions. "
+                f"Always remember these two cornerstones: {points[0]}, and {points[1]}. Never get tricked by outdated myths again!"
             )
             actions.append({"type": "WRITE_TEXT", "text": "MYTH: " + myth_txt[:35] + "...", "font_size": 20, "color": "#E53E3E"})
             actions.append({"type": "WRITE_TEXT", "text": "FACT: " + fact_txt[:35] + "...", "font_size": 20, "color": "#38A169"})
@@ -317,10 +322,11 @@ class TwoPassDirector:
 
         else: # STEP_SUMMARY
             narration = (
-                f"Awesome work young scientists! Let us celebrate our learning with our master summary trophy. "
-                f"Here are the four golden rules to remember forever: "
+                f"Outstanding work young scientists! Let us celebrate our learning with our master summary trophy on the board. "
+                f"You have explored the complete process from microscopic molecular heat to massive atmospheric circulation. "
+                f"Here are the core golden rules to remember forever: "
                 f"First, {points[0]}. Second, {points[1]}. "
-                f"Third, {points[2]}. You have mastered this entire chapter brilliantly. Give yourselves a big round of applause!"
+                f"And third, {points[2]}. You have mastered this entire chapter with flying colors. Give yourselves a big round of applause!"
             )
             for p in points[:3]:
                 actions.append({"type": "WRITE_TEXT", "text": f"★ {p}", "font_size": 21, "color": "#D69E2E"})
@@ -333,7 +339,7 @@ class TwoPassDirector:
     def _write_hindi_scene(cls, idx: int, arch: str, title: str, points: List[str], doodle: str, ch_data: Dict[str, Any]):
         actions = []
 
-        # 1. Action: Title in Hindi
+        # 1. Action: Title in 100% Pure Hindi
         actions.append({
             "type": "WRITE_TEXT",
             "text": title,
@@ -343,12 +349,14 @@ class TwoPassDirector:
 
         if arch == "HOOK":
             narration = (
-                f"नमस्ते प्यारे बच्चों! हमारी स्मार्ट बोर्ड विज्ञान कक्षा में आपका स्वागत है। "
-                f"आज हम समझेंगे: {title}। "
-                f"क्या आपने कभी सोचा है कि हमारे आसपास की चीजें कैसे काम करती हैं? "
-                f"बोर्ड पर ध्यान से देखिए: पहला महत्वपूर्ण तथ्य है कि {points[0]}। "
-                f"दूसरा तथ्य, {points[1]}। और सबसे खास बात यह है कि {points[2]}। "
-                f"आइए मिलकर इस पूरे रहस्य को आसानी से हल करते हैं!"
+                f"नमस्ते प्यारे बच्चों! आज की हमारी इस विशेष विज्ञान कक्षा में आप सभी का बहुत-बहुत स्वागत है। "
+                f"आज हम जिस अद्भुत और गहरे विषय को समझने जा रहे हैं, वह है: {title}। "
+                f"क्या आपने कभी आसमान की तरफ देखकर यह सोचा है कि जब सूरज तेज चमकता है, तो ज़मीन और गड्ढों का पानी अचानक कहाँ गायब हो जाता है? "
+                f"और फिर वही पानी बादलों से ठंडी-ठंडी बारिश बनकर दोबारा कैसे बरसने लगता है? "
+                f"यह कोई जादू या चमत्कार नहीं, बल्कि प्रकृति का एक निरंतर चलने वाला वैज्ञानिक चक्र है। "
+                f"बोर्ड पर लिखे इन मूल तथ्यों को ध्यान से देखिए: पहला तथ्य है कि {points[0]}। "
+                f"दूसरा महत्वपूर्ण तथ्य, {points[1]}। और सबसे खास बात यह है कि {points[2]}। "
+                f"आइए अपनी जिज्ञासा के साथ इस पूरे वैज्ञानिक रहस्य को गहराई से सीखते हैं!"
             )
             actions.append({"type": "WRITE_TEXT", "text": f"• {points[0]}", "font_size": 22})
             actions.append({"type": "WRITE_TEXT", "text": f"• {points[1]}", "font_size": 22})
@@ -357,48 +365,57 @@ class TwoPassDirector:
 
         elif arch == "CURIOUS_CHARACTER":
             narration = (
-                f"मिलिए हमारे नन्हे जिज्ञासु मित्र से! आपकी ही तरह यह भी सोच रहा है कि यह प्रक्रिया कैसे काम करती है। "
-                f"जब हम इसे बारीकी से देखते हैं, तो पाते हैं कि {points[0]}। "
-                f"यह कोई जादू नहीं, बल्कि विज्ञान है! इसके बाद {points[1]}। "
-                f"और अंत में {points[2]}। जब हम चित्र देखकर समझते हैं, तो पढ़ाई कितनी मजेदार बन जाती है!"
+                f"अब मिलिए हमारे नन्हे जिज्ञासु मित्र से! आपकी ही तरह इसके मन में भी ढेरों प्रश्न उठ रहे हैं कि आखिर सूरज की अदृश्य गर्मी इतना बड़ा काम कैसे कर देती है। "
+                f"बच्चों, जब सूरज की किरणें समुद्र या जमीन पर गिरती हैं, तो पानी के अणु गर्म होकर तेजी से कंपन करने लगते हैं। "
+                f"जैसे गर्म चाय से भाप निकलती है, वैसे ही पानी अदृश्य भाप बनकर ऊपर आकाश में उठने लगता है क्योंकि गर्म हवा हल्की होती है। "
+                f"बोर्ड पर दिए गए इन मुख्य चरणों को अपनी कॉपी में नोट कीजिए: पहला मुख्य चरण है कि {points[0]}। "
+                f"दूसरा चरण, {points[1]}। और इसके बाद {points[2]}। "
+                f"देखा आपने, जब हम किसी भी प्रक्रिया को कारण सहित समझते हैं, तो विज्ञान कितना सरल और आनंददायक बन जाता है!"
             )
-            actions.append({"type": "WRITE_TEXT", "text": f"मुख्य चरण 1: {points[0]}", "font_size": 22})
-            actions.append({"type": "WRITE_TEXT", "text": f"मुख्य चरण 2: {points[1]}", "font_size": 22})
-            actions.append({"type": "DRAW_DOODLE", "doodle": doodle, "position": "right", "height": 5.0})
+            actions.append({"type": "WRITE_TEXT", "text": f"मुख्य बिंदु 1: {points[0]}", "font_size": 22})
+            actions.append({"type": "WRITE_TEXT", "text": f"मुख्य बिंदु 2: {points[1]}", "font_size": 22})
+            actions.append({"type": "DRAW_DOODLE", "doodle": doodle, "position": "right", "height": 4.8})
             actions.append({"type": "BOX_FINAL_ANSWER"})
 
         elif arch == "SCIENTIFIC_DIAGRAM":
             narration = (
-                f"अब बोर्ड पर बने इस सुंदर वैज्ञानिक आरेख को ध्यान से देखिए। "
-                f"इसमें बने तीरों और अंगों को समझिए। "
-                f"सबसे पहले, {points[0]}। इसके तुरंत बाद अगली क्रिया होती है: {points[1]}। "
-                f"और फिर {points[2]}। इन सभी चरणों को याद रखिए क्योंकि यही इस पूरे पाठ का असली आधार हैं।"
+                f"अब बोर्ड के दाईं ओर बने इस सुंदर वैज्ञानिक आरेख पर अपनी नज़र डालिए। "
+                f"इसमें प्रकृति के इस संपूर्ण चक्र को रेखाचित्रों और तीरों द्वारा दर्शाया गया है। "
+                f"नीचे जो आप जलाशय देख रहे हैं, वहाँ से ऊपर उठते हुए तीर वाष्पीकरण को दर्शाते हैं। "
+                f"इसके बाद जब भाप ठंडे आसमान में पहुँचती है, तो वह धूल के नन्हे कणों के चारों ओर संघनित होकर बादलों का रूप ले लेती है। "
+                f"बोर्ड पर लिखे इन वैज्ञानिक चरणों को देखिए: पहला चरण है कि {points[0]}। "
+                f"दूसरा चरण, {points[1]}। और तीसरा चरण है कि {points[2]}। "
+                f"जब ये नन्हीं बूंदें आपस में जुड़कर भारी हो जाती हैं, तो हवा उन्हें संभाल नहीं पाती और वे बारिश बनकर पुनः धरती पर लौट आती हैं!"
             )
-            actions.append({"type": "WRITE_TEXT", "text": f"1. {points[0]}", "font_size": 22})
-            actions.append({"type": "WRITE_TEXT", "text": f"2. {points[1]}", "font_size": 22})
-            actions.append({"type": "DRAW_DOODLE", "doodle": doodle, "position": "right", "height": 5.2})
+            actions.append({"type": "WRITE_TEXT", "text": f"चरण 1: {points[0]}", "font_size": 22})
+            actions.append({"type": "WRITE_TEXT", "text": f"चरण 2: {points[1]}", "font_size": 22})
+            actions.append({"type": "DRAW_DOODLE", "doodle": doodle, "position": "right", "height": 4.8})
             actions.append({"type": "HIGHLIGHT"})
 
         elif arch == "FACT_VS_MYTH":
             myth_txt, fact_txt = ch_data.get("myth_pair", ("अक्सर लोग गलत समझते हैं", "वैज्ञानिक सच्चाई"))
             narration = (
-                f"अब समय है हमारे मजेदार सच बनाम भ्रम राउंड का! "
-                f"कई लोग सोचते हैं कि {myth_txt} परंतु यह बिल्कुल गलत है! "
-                f"असली वैज्ञानिक सच्चाई यह है कि {fact_txt} "
-                f"हमेशा याद रखिए: {points[0]}, और {points[1]}। किसी भी अंधविश्वास या गलत बात में न आएं!"
+                f"अब समय है हमारे सबसे मजेदार सच बनाम भ्रम राउंड का! "
+                f"अक्सर लोग बिना सोचे-समझे कई गलत धारणाएं बना लेते हैं। "
+                f"उदाहरण के लिए, बहुत से लोग यह सोचते हैं कि {myth_txt} परंतु यह बात वैज्ञानिक रूप से पूर्णतः गलत और निराधार है! "
+                f"इसकी असली वैज्ञानिक सच्चाई यह है कि {fact_txt}। "
+                f"इसलिए एक सच्चे बाल वैज्ञानिक की तरह आपको हमेशा प्रमाण और तर्क पर विश्वास करना चाहिए। "
+                f"याद रखिए कि {points[0]}, और साथ ही {points[1]}। अब आप कभी भी किसी गलतफहमी में नहीं पड़ेंगे!"
             )
-            actions.append({"type": "WRITE_TEXT", "text": "भ्रम: " + myth_txt[:30] + "...", "font_size": 20, "color": "#E53E3E"})
-            actions.append({"type": "WRITE_TEXT", "text": "सच्चाई: " + fact_txt[:30] + "...", "font_size": 20, "color": "#38A169"})
+            actions.append({"type": "WRITE_TEXT", "text": "भ्रम (मिथक): " + myth_txt[:30] + "...", "font_size": 20, "color": "#E53E3E"})
+            actions.append({"type": "WRITE_TEXT", "text": "सत्य (तथ्य): " + fact_txt[:30] + "...", "font_size": 20, "color": "#38A169"})
             actions.append({"type": "DRAW_DOODLE", "doodle": doodle, "position": "right", "height": 4.5})
             actions.append({"type": "BOX_FINAL_ANSWER"})
 
         else: # STEP_SUMMARY
             narration = (
-                f"बहुत बढ़िया बच्चों! आपने यह पूरा पाठ बहुत लगन से सीखा है। "
-                f"आइए हमारे स्टार बैज के साथ मुख्य बातों को दोहराएं। "
-                f"नियम एक: {points[0]}। "
-                f"नियम दो: {points[1]}। "
-                f"और नियम तीन: {points[2]}। आप सभी बन गए हैं इस पाठ के असली मास्टर! शाबाश!"
+                f"शाबाश प्यारे बच्चों! आपने आज के इस पूरे अध्याय को बहुत ही लगन, एकाग्रता और समझदारी से पूरा किया है। "
+                f"आपकी इसी उत्कृष्ट सीख के सम्मान में बोर्ड पर हमारा सुनहरा स्टार बैज चमक रहा है! "
+                f"आइए एक बार पूरे पाठ के मुख्य निष्कर्षों को दोहरा लें: "
+                f"पहला नियम है कि {points[0]}। "
+                f"दूसरा नियम, {points[1]}। "
+                f"और तीसरा नियम, {points[2]}। "
+                f"आप सभी ने इस कठिन विषय को चुटकियों में समझकर अपनी कक्षा में सबसे आगे रहने की तैयारी कर ली है। बहुत-बहुत बधाई और शाबाश!"
             )
             for p in points[:3]:
                 actions.append({"type": "WRITE_TEXT", "text": f"★ {p}", "font_size": 21, "color": "#D69E2E"})
@@ -406,6 +423,7 @@ class TwoPassDirector:
             actions.append({"type": "HIGHLIGHT"})
 
         return narration, actions
+
 
     @classmethod
     def _generate_universal_topic_plan(cls, topic: str, lang: str) -> Dict[str, Any]:

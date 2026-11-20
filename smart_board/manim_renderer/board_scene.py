@@ -32,7 +32,25 @@ class SmartBoardTeachingScene(Scene):
         topic_title = self.spec.get("topic", "Educational Lesson")
         subject = self.spec.get("subject", "")
         class_lvl = self.spec.get("class", "")
-        hdr_txt = f"{subject} Class {class_lvl} — {topic_title}".strip(" —")
+
+        if self.is_hindi:
+            subj_map = {
+                "geography & science": "भूगोल एवं विज्ञान",
+                "science": "विज्ञान",
+                "mathematics": "गणित",
+                "math": "गणित",
+                "biology": "जीव विज्ञान",
+                "physics": "भौतिक विज्ञान",
+                "chemistry": "रसायन विज्ञान",
+                "general science": "सामान्य विज्ञान",
+                "general science & discovery": "सामान्य विज्ञान एवं अनुसंधान"
+            }
+            raw_subj = subject.lower().strip()
+            subj_hi = self.spec.get("subject_hi") or subj_map.get(raw_subj, "विज्ञान")
+            class_hi = f"कक्षा {class_lvl}" if class_lvl else ""
+            hdr_txt = f"{subj_hi} {class_hi} — {topic_title}".strip(" —")
+        else:
+            hdr_txt = f"{subject} Class {class_lvl} — {topic_title}".strip(" —")
 
         header = ActionRegistry.create_text(
             hdr_txt, self.theme, font_size=26, color=self.theme.text_color, is_hindi=self.is_hindi
@@ -44,6 +62,7 @@ class SmartBoardTeachingScene(Scene):
         divider.next_to(header, DOWN, buff=0.15)
 
         self.play(Write(header), Create(divider), run_time=1.0)
+
 
         # 3. Progressive Teaching Steps
         steps = self.spec.get("teaching_steps", [])

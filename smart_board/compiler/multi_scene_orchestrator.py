@@ -9,6 +9,12 @@ Implements:
 import os
 import sys
 
+# Prevent OpenBLAS/NumPy thread contention in multiprocessing
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["NUMEXPR_NUM_THREADS"] = "1"
+os.environ["OMP_NUM_THREADS"] = "1"
+
 # Ensure UTF-8 output on Windows console
 if sys.platform == "win32":
     try:
@@ -32,6 +38,71 @@ from smart_board.synchronization.sync_manager import SyncManager
 from smart_board.manim_renderer.board_scene import SmartBoardTeachingScene
 from smart_board.planner.two_pass_director import TwoPassDirector
 
+def _render_single_chapter_worker(job: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Top-level standalone worker function executed across parallel CPU worker processes.
+    Renders an isolated scene in Manim and muxes with its scene-locked audio.
+    """
+    os.environ["OPENBLAS_NUM_THREADS"] = "1"
+    os.environ["MKL_NUM_THREADS"] = "1"
+    os.environ["OMP_NUM_THREADS"] = "1"
+
+    idx = job["idx"]
+    spec = job["spec"]
+    audio_info = job["audio_info"]
+    theme_name = job["theme_name"]
+    raw_video_dir = job["raw_video_dir"]
+    synced_scene_mp4 = job["synced_scene_mp4"]
+    quality = job.get("quality", "fast")
+
+    try:
+        os.makedirs(raw_video_dir, exist_ok=True)
+        config.media_dir = raw_video_dir
+        if quality == "fast":
+            config.pixel_width = 1280
+            config.pixel_height = 720
+            config.frame_rate = 24
+        else:
+            config.pixel_width = 1920
+            config.pixel_height = 1080
+            config.frame_rate = 30
+        config.verbosity = "WARNING"
+
+        scene = SmartBoardTeachingScene(spec=spec, segments=[audio_info], theme_name=theme_name)
+        scene.render()
+        del scene
+        import gc
+        gc.collect()
+
+        # Find generated MP4
+        raw_mp4 = None
+        for root, dirs, files in os.walk(raw_video_dir):
+            for f in files:
+                if f.endswith(".mp4") and "SmartBoard" in f:
+                    raw_mp4 = os.path.join(root, f)
+                    break
+        if not raw_mp4 or not os.path.exists(raw_mp4):
+            raise RuntimeError(f"Manim failed to render scene {idx} at {raw_video_dir}")
+
+        ch_audio_path = audio_info["audio_path"]
+        mux_ok = SyncManager.mux_video_audio(raw_mp4, ch_audio_path, synced_scene_mp4)
+        if not mux_ok or not os.path.exists(synced_scene_mp4):
+            raise RuntimeError(f"Failed to mux scene {idx} synced video")
+
+        return {
+            "idx": idx,
+            "synced_scene_mp4": synced_scene_mp4,
+            "duration": audio_info["duration"],
+            "success": True
+        }
+    except Exception as e:
+        print(f"[Worker Error] Chapter {idx} failed: {e}")
+        return {
+            "idx": idx,
+            "error": str(e),
+            "success": False
+        }
+
 class MultiSceneOrchestrator:
     def __init__(self, output_dir: str = "smart_board/output"):
         self.output_dir = os.path.abspath(output_dir)
@@ -46,99 +117,126 @@ class MultiSceneOrchestrator:
         duration_minutes: int = 5,
         lang: str = "en",
         theme_name: str = "whiteboard",
-        lesson_id: Optional[str] = None
+        lesson_id: Optional[str] = None,
+        quality: str = "fast",
+        llm_provider: Optional[str] = None,
+        api_key: Optional[str] = None,
+        llm_model: Optional[str] = None,
+        base_url: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
-        Executes the full 4-Rule Architecture to generate a multi-minute kid-friendly teaching video.
+        Executes the full 4-Rule Architecture to generate a multi-minute teaching video.
         """
-        clean_topic_id = lesson_id or topic.lower().replace(" ", "_")[:20]
+        import re
+        safe_slug = re.sub(r"[^a-z0-9_]+", "_", topic.lower().strip()).strip("_")[:24] or "lesson"
+        clean_topic_id = lesson_id or safe_slug
         is_hindi = (lang.lower() in ["hi", "hindi"])
 
         print(f"\n================================================================================")
         print(f"🎬 AAGRON SMART BOARD AI TEACHER — MULTI-MINUTE STUDIO PIPELINE")
         print(f"   Topic: {topic}")
         print(f"   Target Duration: {duration_minutes} Minutes | Chapters: {max(1, duration_minutes)}")
-        print(f"   Language: {lang.upper()} | Theme: {theme_name.upper()}")
+        print(f"   Language: {lang.upper()} | Theme: {theme_name.upper()} | Profile: {quality.upper()}")
         print(f"================================================================================\n")
 
         # -------------------------------------------------------------
         # RULE 1: TWO-PASS SYSTEM
         # -------------------------------------------------------------
-        # Pass 1: The Director creates outline of N chapters
+        # Pass 1: The Director creates outline of N chapters (via LLM API if configured)
         director_plan = TwoPassDirector.run_pass_1_director(
             topic=topic,
             duration_minutes=duration_minutes,
-            lang=lang
+            lang=lang,
+            llm_provider=llm_provider,
+            api_key=api_key,
+            llm_model=llm_model,
+            base_url=base_url,
         )
 
         # Pass 2: The Scene Writer writes each chapter independently
         chapter_specs = TwoPassDirector.run_pass_2_scene_writer(director_plan)
 
         # -------------------------------------------------------------
-        # RULE 2 & RULE 3: RENDER CHAPTER-BY-CHAPTER (SCENE-LOCKED AUDIO)
+        # STEP 1: PARALLEL SPEECH SYNTHESIS (BATCH PRE-FETCH)
         # -------------------------------------------------------------
-        print(f"\n🎞️ [RULE 2 & 3] Rendering each chapter as an independent scene-locked canvas...")
-        scene_mp4_clips = []
-        all_srt_segments = []
-        cumulative_time = 0.0
+        print(f"\n⚡ [STEP 1] Pre-fetching all {len(chapter_specs)} chapter audio tracks in parallel...")
+        import time
+        from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor, as_completed
+        t_tts_start = time.time()
+
+        audio_jobs = []
+        for idx, spec in enumerate(chapter_specs, start=1):
+            ch_id = f"ch_{idx:02d}"
+            seg_id = f"{clean_topic_id}_{lang}_{ch_id}"
+            steps = spec.get("teaching_steps", [])
+            narr = steps[0].get("narration", "") if steps else ""
+            audio_jobs.append((idx, narr, seg_id))
+
+        def _fetch_audio_task(item):
+            idx, narr, seg_id = item
+            audio_info = self.speech_engine.synthesize(narr, lang=lang, segment_id=seg_id)
+            return idx, audio_info, narr
+
+        audio_map = {}
+        with ThreadPoolExecutor(max_workers=min(5, len(audio_jobs))) as tpe:
+            for idx, a_info, narr in tpe.map(_fetch_audio_task, audio_jobs):
+                audio_map[idx] = (a_info, narr)
+
+        print(f"   ✅ All {len(chapter_specs)} audio tracks synthesized in {time.time() - t_tts_start:.2f}s!")
+
+        # -------------------------------------------------------------
+        # STEP 2: PARALLEL MULTI-CORE SCENE RENDERING
+        # -------------------------------------------------------------
+        num_cores = os.cpu_count() or 4
+        # In fast profile (720p), 3 workers run smoothly in 1GB RAM. In hd profile (1080p), 2 workers.
+        workers = min(3 if quality == "fast" else 2, max(1, num_cores // 2))
+        print(f"\n🚀 [STEP 2] Launching {workers} Parallel Rendering Workers across {num_cores} CPU cores ({quality.upper()} profile)...")
+        t_render_start = time.time()
 
         scenes_temp_dir = os.path.join(self.output_dir, f"scenes_{clean_topic_id}_{lang}")
         os.makedirs(scenes_temp_dir, exist_ok=True)
 
+        render_jobs = []
+        all_srt_segments = []
         for idx, spec in enumerate(chapter_specs, start=1):
             ch_id = f"ch_{idx:02d}"
-            ch_title = spec.get("chapter_title", f"Chapter {idx}")
-            steps = spec.get("teaching_steps", [])
-            narration_text = steps[0].get("narration", "")
-
-            print(f"\n-------------------------------------------------------------")
-            print(f"▶️ Scene {idx}/{len(chapter_specs)}: '{ch_title}'")
-            print(f"   Synthesizing chapter speech ({lang.upper()})...")
-
-            # 1. Synthesize Scene Audio
-            seg_id = f"{clean_topic_id}_{lang}_{ch_id}"
-            audio_info = self.speech_engine.synthesize(narration_text, lang=lang, segment_id=seg_id)
-            ch_audio_path = audio_info["audio_path"]
+            audio_info, narration_text = audio_map[idx]
             ch_duration = audio_info["duration"]
-            print(f"   Audio Duration: {ch_duration:.2f}s (Clock locked: 0:00 -> {ch_duration:.2f}s)")
-
-            # Record subtitle segment
             all_srt_segments.append({
                 "text": narration_text,
                 "duration": ch_duration
             })
-
-            # 2. Render Scene in Manim
             raw_video_dir = os.path.join(scenes_temp_dir, f"manim_{ch_id}")
-            os.makedirs(raw_video_dir, exist_ok=True)
-            config.media_dir = raw_video_dir
-            config.pixel_width = 1920
-            config.pixel_height = 1080
-            config.frame_rate = 30
-            config.verbosity = "WARNING"
-
-            scene = SmartBoardTeachingScene(spec=spec, segments=[audio_info], theme_name=theme_name)
-            scene.render()
-
-            # Find generated MP4
-            raw_mp4 = None
-            for root, dirs, files in os.walk(raw_video_dir):
-                for f in files:
-                    if f.endswith(".mp4") and "SmartBoard" in f:
-                        raw_mp4 = os.path.join(root, f)
-                        break
-            if not raw_mp4 or not os.path.exists(raw_mp4):
-                raise RuntimeError(f"Manim failed to render scene {idx} at {raw_video_dir}")
-
-            # 3. Mux Raw Video + Audio for this Scene (Zero Drift Locked!)
             synced_scene_mp4 = os.path.join(scenes_temp_dir, f"{clean_topic_id}_{ch_id}_synced.mp4")
-            mux_ok = SyncManager.mux_video_audio(raw_mp4, ch_audio_path, synced_scene_mp4)
-            if not mux_ok or not os.path.exists(synced_scene_mp4):
-                raise RuntimeError(f"Failed to mux scene {idx} synced video")
 
-            scene_mp4_clips.append(synced_scene_mp4)
-            cumulative_time += ch_duration
-            print(f"   ✅ Chapter {idx} Scene-Locked MP4 ready: {os.path.basename(synced_scene_mp4)} ({ch_duration:.2f}s)")
+            render_jobs.append({
+                "idx": idx,
+                "spec": spec,
+                "audio_info": audio_info,
+                "theme_name": theme_name,
+                "raw_video_dir": raw_video_dir,
+                "synced_scene_mp4": synced_scene_mp4,
+                "clean_topic_id": clean_topic_id,
+                "quality": quality
+            })
+
+        completed_clips = {}
+        with ProcessPoolExecutor(max_workers=workers) as executor:
+            future_to_idx = {executor.submit(_render_single_chapter_worker, job): job["idx"] for job in render_jobs}
+            for future in as_completed(future_to_idx):
+                idx = future_to_idx[future]
+                res = future.result()
+                if not res.get("success", False):
+                    raise RuntimeError(f"Scene {idx} rendering failed: {res.get('error')}")
+                completed_clips[idx] = res["synced_scene_mp4"]
+                print(f"   ⚡ [Worker Finished] Chapter {idx:02d} rendered & synced ({res['duration']:.2f}s)")
+
+        render_elapsed = time.time() - t_render_start
+        print(f"\n🎉 All {len(chapter_specs)} scenes rendered concurrently in {render_elapsed:.2f}s (~{render_elapsed/60:.2f} mins)!")
+
+        # Order clips sequentially
+        scene_mp4_clips = [completed_clips[i] for i in range(1, len(chapter_specs) + 1)]
+        cumulative_time = sum(audio_map[i][0]["duration"] for i in range(1, len(chapter_specs) + 1))
 
         # -------------------------------------------------------------
         # FINAL LOSSLESS CONCATENATION (0.000 ms CUMULATIVE DRIFT)

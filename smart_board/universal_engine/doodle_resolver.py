@@ -46,27 +46,7 @@ class UniversalDoodleResolver:
         clean_key = concept.lower().strip()
 
         # -------------------------------------------------------------
-        # TIER 1: GOOGLE QUICK, DRAW! (Human-Drawn Stroke Data)
-        # -------------------------------------------------------------
-        # Check direct or partial match in 345 categories
-        matched_cat = self._match_quickdraw_category(clean_key)
-        if matched_cat:
-            try:
-                drawing = self.qd.get_drawing(matched_cat)
-                raw_strokes = drawing.strokes
-                scaled_strokes = self._normalize_and_scale_strokes(raw_strokes, target_box)
-                return {
-                    "tier": "TIER_1_QUICKDRAW",
-                    "category": matched_cat,
-                    "strokes": scaled_strokes,
-                    "total_strokes": len(scaled_strokes),
-                    "total_points": sum(len(s) for s in scaled_strokes)
-                }
-            except Exception as e:
-                print(f"[Tier 1] QuickDraw fetch warning for '{matched_cat}': {e}")
-
-        # -------------------------------------------------------------
-        # TIER 2: CURATED STROKE-BASED SVG REPOSITORY (svgpathtools)
+        # TIER 2 PRIORITY: EXACT CURATED SVG (Archetypes & Diagrams)
         # -------------------------------------------------------------
         matched_svg = self._match_svg_file(clean_key)
         if matched_svg and os.path.exists(matched_svg):
@@ -82,6 +62,25 @@ class UniversalDoodleResolver:
                     }
             except Exception as e:
                 print(f"[Tier 2] SVG sampling warning for '{matched_svg}': {e}")
+
+        # -------------------------------------------------------------
+        # TIER 1: GOOGLE QUICK, DRAW! (Human-Drawn Stroke Data)
+        # -------------------------------------------------------------
+        matched_cat = self._match_quickdraw_category(clean_key)
+        if matched_cat:
+            try:
+                drawing = self.qd.get_drawing(matched_cat)
+                raw_strokes = drawing.strokes
+                scaled_strokes = self._normalize_and_scale_strokes(raw_strokes, target_box)
+                return {
+                    "tier": "TIER_1_QUICKDRAW",
+                    "category": matched_cat,
+                    "strokes": scaled_strokes,
+                    "total_strokes": len(scaled_strokes),
+                    "total_points": sum(len(s) for s in scaled_strokes)
+                }
+            except Exception as e:
+                print(f"[Tier 1] QuickDraw fetch warning for '{matched_cat}': {e}")
 
         # -------------------------------------------------------------
         # TIER 3: ON-THE-FLY LINE-ART VECTORIZER (vtracer)
@@ -247,3 +246,64 @@ class UniversalDoodleResolver:
             strokes.append(sat_pts)
 
         return strokes
+
+    def ensure_svg_doodle(self, concept: str) -> Optional[str]:
+        """
+        Ensures a valid, professional SVG icon exists in doodles/ for this concept.
+        Prioritizes the 2,400+ professional Lucide vector line-art library for clean, recognizable visuals.
+        """
+        import shutil
+        clean_key = concept.lower().strip().replace(" ", "_").replace("-", "_")
+        target_path = os.path.join(self.doodles_dir, f"{clean_key}.svg")
+        if os.path.exists(target_path):
+            return target_path
+
+        # 1. Check Lucide static icon repository
+        lucide_dir = os.path.abspath(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "lib", "node_modules", "lucide-static", "icons"))
+        if os.path.exists(lucide_dir):
+            # Direct match
+            exact_lucide = os.path.join(lucide_dir, f"{concept.lower().strip().replace('_', '-')}.svg")
+            if os.path.exists(exact_lucide):
+                shutil.copyfile(exact_lucide, target_path)
+                return target_path
+
+            # Substring / keyword match in Lucide
+            term = concept.lower().strip().replace('_', '-')
+            for f in os.listdir(lucide_dir):
+                if f.endswith(".svg"):
+                    base = f[:-4]
+                    if term == base or term in base or base in term:
+                        shutil.copyfile(os.path.join(lucide_dir, f), target_path)
+                        return target_path
+
+        # 2. Check QuickDraw dataset fallback (only if no clean icon found)
+        matched_cat = self._match_quickdraw_category(concept)
+        if matched_cat:
+            try:
+                drawing = self.qd.get_drawing(matched_cat)
+                strokes = drawing.strokes
+                all_x = [pt[0] for s in strokes for pt in s]
+                all_y = [pt[1] for s in strokes for pt in s]
+                if all_x and all_y:
+                    min_x, max_x = min(all_x), max(all_x)
+                    min_y, max_y = min(all_y), max(all_y)
+                    span = max(1.0, max(max_x - min_x, max_y - min_y))
+                    scale = 400.0 / span
+                    off_x = (500.0 - (max_x - min_x) * scale) / 2.0 - min_x * scale
+                    off_y = (500.0 - (max_y - min_y) * scale) / 2.0 - min_y * scale
+
+                    path_elements = []
+                    for s in strokes:
+                        if not s:
+                            continue
+                        pts_str = " ".join([f"{p[0]*scale + off_x:.1f},{p[1]*scale + off_y:.1f}" for p in s])
+                        path_elements.append(f'<polyline points="{pts_str}" fill="none" stroke="#2D3748" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>')
+
+                    svg_str = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">\n' + "\n".join(path_elements) + '\n</svg>'
+                    with open(target_path, "w", encoding="utf-8") as f:
+                        f.write(svg_str)
+                    return target_path
+            except Exception as e:
+                print(f"[DoodleResolver] Warning exporting QuickDraw SVG for '{concept}': {e}")
+
+        return None

@@ -177,6 +177,17 @@ class WhiteboardRenderer:
         # Board Border
         base_draw.rounded_rectangle([30, 30, width - 30, height - 30], radius=16, outline=(220, 225, 230, 255), width=3)
 
+        # Permanent Brand Watermark in Upper Right Corner (Small, sleek)
+        watermark_path = os.path.abspath(os.path.join(os.path.dirname(os.path.dirname(__file__)), "assets", "watermark_badge.png"))
+        if os.path.exists(watermark_path):
+            try:
+                wm_img = Image.open(watermark_path).convert("RGBA")
+                wm_x = width - wm_img.width - 60
+                wm_y = 42
+                base_canvas.paste(wm_img, (wm_x, wm_y), wm_img)
+            except Exception as e:
+                print(f"[Watermark Warning] Could not paste watermark: {e}")
+
         # Header Title
         font_header_path = self.font_hindi if is_hindi else self.font_english
         try:

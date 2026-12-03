@@ -69,17 +69,44 @@ class SyncManager:
     def mux_video_audio(video_path: str, audio_path: str, final_mp4_path: str) -> bool:
         """
         Muxes video and audio stream with high-bitrate broadcast H.264 settings.
+        If video duration is shorter than audio, hardware-pads using tpad freeze-frame in ~0.5s.
         """
-        res = subprocess.run([
-            "ffmpeg", "-y",
-            "-i", video_path,
-            "-i", audio_path,
-            "-c:v", "copy",
-            "-c:a", "aac", "-b:a", "256k",
-            "-shortest",
-            "-movflags", "+faststart",
-            final_mp4_path
-        ], capture_output=True, text=True)
+        import json
+        p_v = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", video_path], capture_output=True, text=True)
+        p_a = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", audio_path], capture_output=True, text=True)
+        try:
+            v_dur = float(json.loads(p_v.stdout)["format"]["duration"])
+            a_dur = float(json.loads(p_a.stdout)["format"]["duration"])
+        except Exception:
+            v_dur, a_dur = 0.0, 0.0
+
+        if a_dur > v_dur + 0.1:
+            pad_dur = a_dur - v_dur
+            cmd = [
+                "ffmpeg", "-y",
+                "-i", video_path,
+                "-i", audio_path,
+                "-filter_complex", f"[0:v]tpad=stop_mode=clone:stop_duration={pad_dur:.3f}[v]",
+                "-map", "[v]",
+                "-map", "1:a",
+                "-c:v", "libx264", "-preset", "ultrafast", "-crf", "18",
+                "-c:a", "aac", "-b:a", "256k",
+                "-shortest",
+                "-movflags", "+faststart",
+                final_mp4_path
+            ]
+        else:
+            cmd = [
+                "ffmpeg", "-y",
+                "-i", video_path,
+                "-i", audio_path,
+                "-c:v", "copy",
+                "-c:a", "aac", "-b:a", "256k",
+                "-shortest",
+                "-movflags", "+faststart",
+                final_mp4_path
+            ]
+        res = subprocess.run(cmd, capture_output=True, text=True)
         return res.returncode == 0
 
     @staticmethod

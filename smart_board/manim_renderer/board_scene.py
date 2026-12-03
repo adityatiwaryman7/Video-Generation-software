@@ -3,6 +3,7 @@ Dynamic Smart Board Manim Scene
 Renders progressive teaching steps, equations, diagrams, and highlighted working solutions.
 """
 
+import os
 from manim import *
 import numpy as np
 from typing import Dict, Any, List
@@ -28,6 +29,19 @@ class SmartBoardTeachingScene(Scene):
         frame = Rectangle(width=14.0, height=7.8, color=self.theme.grid_color, stroke_width=2.5)
         self.add(frame)
 
+        # Permanent Brand Watermark in Upper Right Corner (Small, sleek, unobtrusive)
+        watermark_path = os.path.abspath(os.path.join(os.path.dirname(os.path.dirname(__file__)), "assets", "watermark_badge.png"))
+        wm_left_bound = 5.2
+        if os.path.exists(watermark_path):
+            try:
+                wm = ImageMobject(watermark_path)
+                wm.scale_to_fit_height(0.42)
+                wm.to_corner(UR, buff=0.35)
+                self.add(wm)
+                wm_left_bound = wm.get_left()[0] - 0.35
+            except Exception as e:
+                print(f"[Watermark Warning] Could not load watermark: {e}")
+
         # 2. Header: Title, Subject & Class
         topic_title = self.spec.get("topic", "Educational Lesson")
         subject = self.spec.get("subject", "")
@@ -40,6 +54,7 @@ class SmartBoardTeachingScene(Scene):
                 "mathematics": "गणित",
                 "math": "गणित",
                 "biology": "जीव विज्ञान",
+                "biology & health": "जीव विज्ञान एवं स्वास्थ्य",
                 "physics": "भौतिक विज्ञान",
                 "chemistry": "रसायन विज्ञान",
                 "general science": "सामान्य विज्ञान",
@@ -55,9 +70,13 @@ class SmartBoardTeachingScene(Scene):
         header = ActionRegistry.create_text(
             hdr_txt, self.theme, font_size=26, color=self.theme.text_color, is_hindi=self.is_hindi
         )
-        if header.width > 12.8:
-            header.scale_to_fit_width(12.8)
+        if header.width > 10.5:
+            header.scale_to_fit_width(10.5)
         header.move_to(self.layout.get_header_position())
+        # Ensure header never overlaps with watermark badge
+        if header.get_right()[0] > wm_left_bound:
+            header.shift(LEFT * (header.get_right()[0] - wm_left_bound))
+
         divider = Line(LEFT * 6.5, RIGHT * 6.5, color=self.theme.accent_color, stroke_width=2)
         divider.next_to(header, DOWN, buff=0.15)
 
@@ -76,7 +95,7 @@ class SmartBoardTeachingScene(Scene):
             step_dur = seg_info.get("duration", 4.0)
             actions = step.get("board_actions", [])
             action_count = max(1, len(actions))
-            action_time_budget = (step_dur * 0.85) / action_count
+            action_time_budget = min(2.0, max(0.9, (step_dur * 0.4) / action_count))
 
             spent_anim_time = 0.0
 
@@ -137,8 +156,18 @@ class SmartBoardTeachingScene(Scene):
                 elif atype == "DRAW_DOODLE":
                     doodle_name = act.get("doodle", "full_digestive_tract")
                     pos = act.get("position", "right")
-                    center = self.layout.get_diagram_center() if pos == "right" else np.array([0.0, -0.2, 0.0])
-                    height = act.get("height", 4.8)
+                    if pos == "top_right":
+                        center = np.array([3.4, 1.35, 0.0])
+                        height = act.get("height", 2.5)
+                    elif pos == "bottom_right":
+                        center = np.array([3.4, -1.5, 0.0])
+                        height = act.get("height", 2.5)
+                    elif pos == "center":
+                        center = np.array([0.0, -0.2, 0.0])
+                        height = act.get("height", 4.8)
+                    else:  # right
+                        center = self.layout.get_diagram_center()
+                        height = act.get("height", 4.4)
                     mobjs = ActionRegistry.draw_doodle_action(
                         self, doodle_name, center, self.theme, height=height, run_time=action_time_budget
                     )
@@ -161,8 +190,8 @@ class SmartBoardTeachingScene(Scene):
                         self.layout.reset_working_area()
                         spent_anim_time += 0.6
 
-            # Wait remaining segment duration so visuals perfectly pace the narration
-            remaining_pause = max(0.1, step_dur - spent_anim_time)
+            # Fast settling pause for visual completeness (held statically by FFmpeg freeze-frame)
+            remaining_pause = max(0.2, min(1.0, step_dur - spent_anim_time))
             self.wait(remaining_pause)
         
-        self.wait(0.8)
+        self.wait(0.5)

@@ -35,6 +35,11 @@ def parse_args():
     parser.add_argument("--duration", type=int, default=5, help="Target video duration in minutes (e.g. 2, 5, 10)")
     parser.add_argument("--lang", type=str, default="en", choices=["en", "hi"], help="Narration language (en/hi)")
     parser.add_argument("--theme", type=str, default="whiteboard", choices=["whiteboard", "blackboard"], help="Board appearance")
+    parser.add_argument("--quality", type=str, default="fast", choices=["fast", "hd"], help="Render profile: fast (720p/24fps, high speed) or hd (1080p/30fps)")
+    parser.add_argument("--provider", type=str, default="auto", choices=["auto", "gemini", "openai", "custom", "none"], help="LLM API provider for dynamic topic generation")
+    parser.add_argument("--api-key", type=str, default=None, help="LLM API key (optional if set in .env / environment)")
+    parser.add_argument("--model", type=str, default=None, help="LLM model name (e.g. gemini-2.5-flash, gpt-4o-mini)")
+    parser.add_argument("--base-url", type=str, default=None, help="Custom OpenAI-compatible base URL (e.g. Groq, Ollama)")
     return parser.parse_args()
 
 def main():
@@ -48,7 +53,12 @@ def main():
             topic=args.topic,
             duration_minutes=args.duration,
             lang=args.lang,
-            theme_name=args.theme
+            theme_name=args.theme,
+            quality=args.quality,
+            llm_provider=args.provider,
+            api_key=args.api_key,
+            llm_model=args.model,
+            base_url=args.base_url,
         )
         print(f"\n✅ Finished Video: {res['mp4_path']}")
         return
@@ -82,7 +92,8 @@ def main():
             topic=topic_name,
             duration_minutes=args.duration,
             lang=args.lang,
-            theme_name=args.theme
+            theme_name=args.theme,
+            quality=args.quality
         )
         print(f"\n✅ Finished Video: {res['mp4_path']}")
         return

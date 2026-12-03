@@ -44,8 +44,8 @@ class SceneDirector:
             # Extract Primary Visual Keyword
             keyword = self._extract_visual_keyword(narration, ch_title, actions, is_hindi)
 
-            # Synthesize Audio first to get exact millisecond clock
-            seg_id = f"univ_{idx:02d}_{lang}"
+            clean_topic = re.sub(r'[^a-zA-Z0-9_]', '', topic.lower().replace(" ", "_"))[:15]
+            seg_id = f"univ_{clean_topic}_{idx:02d}_{lang}"
             audio_info = self.speech_engine.synthesize(narration, lang=lang, segment_id=seg_id)
             duration = audio_info["duration"]
 

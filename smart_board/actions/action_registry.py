@@ -155,31 +155,59 @@ class ActionRegistry:
     def draw_doodle_action(scene: Scene, doodle_name: str, center: np.ndarray, theme, height: float = 4.8, run_time: float = 3.0) -> List[Mobject]:
         """
         Progressively draws Google Doodle style stroke-by-stroke hand-sketched SVG illustration.
-        If a specific SVG is not on disk, automatically falls back to an animated procedural Concept Mind-Map Hub!
+        If a specific SVG is not on disk, automatically resolves via UniversalDoodleResolver or fallback.
         """
         import os
         svg_file = os.path.abspath(os.path.join(os.path.dirname(os.path.dirname(__file__)), "doodles", f"{doodle_name}.svg"))
         if not os.path.exists(svg_file):
+            try:
+                from smart_board.universal_engine.doodle_resolver import UniversalDoodleResolver
+                resolver = UniversalDoodleResolver()
+                resolved_path = resolver.ensure_svg_doodle(doodle_name)
+                if resolved_path and os.path.exists(resolved_path):
+                    svg_file = resolved_path
+            except Exception as e:
+                print(f"[DoodleAction] Warning resolving '{doodle_name}': {e}")
+
+        if not os.path.exists(svg_file):
             # Universal Procedural Fallback: Draws dynamic Concept Hub with 3 satellite nodes & arrows
             return ActionRegistry.draw_dynamic_concept_hub(scene, center, theme, run_time=run_time)
 
-        svg_mobj = SVGMobject(svg_file)
-        # Safe bounding box for right-half of screen
-        if svg_mobj.height > 0:
-            svg_mobj.scale_to_fit_height(min(height, 4.8))
-        if svg_mobj.width > 5.2:
-            svg_mobj.scale_to_fit_width(5.2)
+        try:
+            svg_mobj = SVGMobject(svg_file)
+            # Safe bounding box for right-half of screen
+            if svg_mobj.height > 0:
+                svg_mobj.scale_to_fit_height(min(height, 4.8))
+            if svg_mobj.width > 5.2:
+                svg_mobj.scale_to_fit_width(5.2)
 
-        # Center in right zone safely
-        safe_center = np.array([3.5, center[1], 0.0])
-        svg_mobj.move_to(safe_center)
+            # Move to specified center
+            svg_mobj.move_to(center)
 
-        if theme.name == "blackboard":
+            is_blackboard = (theme.name == "blackboard")
+            stroke_color = theme.text_color if is_blackboard else "#1A365D"
+
+            # Check if SVG already has vibrant multi-color accents (like question_hook, star_badge, etc.)
+            has_rich_colors = False
             for subm in svg_mobj.family_members_with_points():
-                subm.set_stroke(theme.text_color, width=3.5)
+                col = subm.get_color()
+                if col and str(col).lower() not in ["#2d3748", "#000000", "#ffffff", "none", "currentcolor", "color"]:
+                    has_rich_colors = True
+                    break
 
-        scene.play(Create(svg_mobj), run_time=max(1.0, run_time))
-        return [svg_mobj]
+            for subm in svg_mobj.family_members_with_points():
+                if not has_rich_colors:
+                    subm.set_stroke(color=stroke_color, width=5.0)
+                    subm.set_fill(opacity=0)
+                else:
+                    if is_blackboard and str(subm.get_stroke_color()).lower() in ["#000000", "#2d3748"]:
+                        subm.set_stroke(color=theme.text_color, width=4.0)
+
+            scene.play(Create(svg_mobj), run_time=max(0.8, run_time))
+            return [svg_mobj]
+        except Exception as e:
+            print(f"[DoodleAction] Failed to render SVG '{svg_file}': {e}")
+            return ActionRegistry.draw_dynamic_concept_hub(scene, center, theme, run_time=run_time)
 
     @staticmethod
     def draw_dynamic_concept_hub(scene: Scene, center: np.ndarray, theme, run_time: float = 3.0) -> List[Mobject]:
@@ -192,7 +220,7 @@ class ActionRegistry:
         
         # Central Hub
         hub_circle = Circle(radius=0.95, color=theme.accent_color, stroke_width=4, fill_color=theme.bg_color, fill_opacity=0.9).move_to(safe_center)
-        hub_inner = Circle(radius=0.75, color=theme.box_color, stroke_width=2, stroke_dasharray=[4, 4]).move_to(safe_center)
+        hub_inner = Circle(radius=0.75, color=theme.box_color, stroke_width=2).move_to(safe_center)
         hub_txt = Text("CORE", font=theme.text_font, font_size=18, color=theme.box_color, weight=BOLD).move_to(safe_center)
 
         # 3 Satellite Positions

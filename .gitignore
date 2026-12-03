@@ -1,5 +1,30 @@
+# Dependencies & Virtual Environments
 node_modules/
-.DS_Store
-*.log
+.venv_smartboard/
+venv/
+.venv/
+
+# Python Bytecode & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment Secrets (NEVER commit .env)
+.env
+.env.local
+
+# Generated Media, Temp Renders & Caches
+.quickdrawcache/
+media/
+smart_board/output/
+smart_board/jobs/
+aagron/output/
+output/
 .work-*/
+
+# OS / Editor Files
+.DS_Store
+Thumbs.db
+*.log
 *.swp

@@ -40,6 +40,7 @@ def parse_args():
     parser.add_argument("--api-key", type=str, default=None, help="LLM API key (optional if set in .env / environment)")
     parser.add_argument("--model", type=str, default=None, help="LLM model name (e.g. gemini-2.5-flash, gpt-4o-mini)")
     parser.add_argument("--base-url", type=str, default=None, help="Custom OpenAI-compatible base URL (e.g. Groq, Ollama)")
+    parser.add_argument("--subtitles", type=str, default="on", choices=["on", "off"], help="Embed toggleable soft subtitles (CC) in MP4 and output .srt (on/off)")
     return parser.parse_args()
 
 def main():
@@ -59,6 +60,7 @@ def main():
             api_key=args.api_key,
             llm_model=args.model,
             base_url=args.base_url,
+            subtitles=(args.subtitles == "on"),
         )
         print(f"\n✅ Finished Video: {res['mp4_path']}")
         return

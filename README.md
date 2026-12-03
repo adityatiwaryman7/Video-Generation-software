@@ -372,6 +372,7 @@ curl http://127.0.0.1:8000/api/videos
 | `--api-key` | String | `.env` | Optional API key override |
 | `--model` | String | Provider default | e.g., `gemini-2.5-flash`, `gpt-4o-mini` |
 | `--base-url` | URL | — | Custom OpenAI-compatible base URL (Groq / Ollama) |
+| `--subtitles` | `on`, `off` | `on` | Embed toggleable soft subtitles (`mov_text` CC) inside MP4 + `.srt` |
 
 </details>
 

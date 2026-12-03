@@ -123,6 +123,7 @@ class MultiSceneOrchestrator:
         api_key: Optional[str] = None,
         llm_model: Optional[str] = None,
         base_url: Optional[str] = None,
+        subtitles: bool = True,
     ) -> Dict[str, Any]:
         """
         Executes the full 4-Rule Architecture to generate a multi-minute teaching video.
@@ -249,9 +250,15 @@ class MultiSceneOrchestrator:
         if not concat_ok or not os.path.exists(master_mp4_path):
             raise RuntimeError(f"Failed to concatenate master video: {master_mp4_path}")
 
-        # Generate Master Subtitle Track
+        # Generate Master Subtitle Track & Embed as Toggleable Soft Subtitles (CC ON/OFF)
         master_srt_path = os.path.join(self.output_dir, f"{clean_topic_id}_{duration_minutes}m_{lang}_{theme_name}_master.srt")
-        SyncManager.generate_subtitles(all_srt_segments, master_srt_path)
+        if subtitles:
+            SyncManager.generate_subtitles(all_srt_segments, master_srt_path)
+            embedded = SyncManager.embed_soft_subtitles(master_mp4_path, master_srt_path, master_mp4_path, lang=lang)
+            if embedded:
+                print(f"   💬 Toggleable Soft Subtitles (CC ON/OFF) embedded into MP4!")
+        else:
+            master_srt_path = ""
 
         # Measure exact final duration with ffprobe
         p_res = subprocess.run([

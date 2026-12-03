@@ -18,18 +18,85 @@ class SyncManager:
         return f"{hrs:02d}:{mins:02d}:{secs:02d},{rem_ms:03d}"
 
     @classmethod
-    def generate_subtitles(cls, segments: List[Dict[str, Any]], out_srt_path: str):
+    def generate_subtitles(cls, segments: List[Dict[str, Any]], out_srt_path: str, max_words_per_cue: int = 12):
+        """
+        Generates clean, readable SRT subtitles split into short 1-2 line cues (~12 words each)
+        proportionally timed across each chapter's exact audio duration.
+        """
         lines = []
+        cue_idx = 1
         cum_time = 0.0
-        for i, seg in enumerate(segments, start=1):
-            start_str = cls.format_srt_time(cum_time)
-            dur = seg.get("duration", 4.0)
-            end_str = cls.format_srt_time(cum_time + dur)
-            lines.append(f"{i}\n{start_str} --> {end_str}\n{seg.get('text', '')}\n")
+        for seg in segments:
+            text = (seg.get("text") or "").strip()
+            dur = float(seg.get("duration", 4.0))
+            if not text:
+                cum_time += dur
+                continue
+
+            words = text.split()
+            if len(words) <= max_words_per_cue:
+                chunks = [text]
+            else:
+                chunks = [
+                    " ".join(words[i:i + max_words_per_cue])
+                    for i in range(0, len(words), max_words_per_cue)
+                ]
+
+            total_chars = max(1, sum(len(c) for c in chunks))
+            t_cursor = cum_time
+            for c_i, chunk in enumerate(chunks):
+                if c_i == len(chunks) - 1:
+                    t_end = cum_time + dur
+                else:
+                    chunk_dur = dur * (len(chunk) / total_chars)
+                    t_end = t_cursor + chunk_dur
+                lines.append(f"{cue_idx}\n{cls.format_srt_time(t_cursor)} --> {cls.format_srt_time(t_end)}\n{chunk}\n")
+                cue_idx += 1
+                t_cursor = t_end
+
             cum_time += dur
 
         with open(out_srt_path, "w", encoding="utf-8") as f:
             f.write("\n".join(lines))
+
+    @staticmethod
+    def embed_soft_subtitles(video_path: str, srt_path: str, out_video_path: str, lang: str = "en") -> bool:
+        """
+        Embeds an SRT file as a soft, toggleable (ON/OFF) mov_text subtitle track inside an MP4 container.
+        Uses stream copy (-c:v copy -c:a copy) so it completes in < 0.3 seconds with zero quality loss.
+        """
+        if not os.path.exists(video_path) or not os.path.exists(srt_path):
+            return False
+
+        lang_iso = "hin" if lang.lower() in ("hi", "hindi") else "eng"
+        lang_title = "Hindi" if lang_iso == "hin" else "English"
+        temp_out = out_video_path + ".subtmp.mp4"
+
+        cmd = [
+            "ffmpeg", "-y",
+            "-i", video_path,
+            "-i", srt_path,
+            "-map", "0:v",
+            "-map", "0:a",
+            "-map", "1:0",
+            "-c:v", "copy",
+            "-c:a", "copy",
+            "-c:s", "mov_text",
+            f"-metadata:s:s:0", f"language={lang_iso}",
+            f"-metadata:s:s:0", f"title={lang_title}",
+            "-movflags", "+faststart",
+            temp_out,
+        ]
+        res = subprocess.run(cmd, capture_output=True, text=True)
+        if res.returncode == 0 and os.path.exists(temp_out):
+            os.replace(temp_out, out_video_path)
+            return True
+        if os.path.exists(temp_out):
+            try:
+                os.remove(temp_out)
+            except Exception:
+                pass
+        return False
 
     @staticmethod
     def concat_audio_tracks(audio_paths: List[str], out_master_audio: str) -> float:

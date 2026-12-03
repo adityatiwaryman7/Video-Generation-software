@@ -18,7 +18,7 @@ if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse, FileResponse
+from fastapi.responses import HTMLResponse, FileResponse, PlainTextResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -59,6 +59,7 @@ class GenerateTopicRequest(BaseModel):
     api_key: Optional[str] = Field(None, description="Optional API key (overrides .env)")
     model: Optional[str] = Field(None, description="Optional LLM model name")
     base_url: Optional[str] = Field(None, description="Optional custom OpenAI-compatible base URL")
+    subtitles: bool = Field(True, description="Embed toggleable soft subtitles (CC ON/OFF) in MP4 & generate .srt")
 
 
 class GenerateLessonRequest(BaseModel):
@@ -112,6 +113,7 @@ def _run_subprocess_job(job_id: str, cmd: List[str], extra_env: Optional[Dict[st
             if srt_path and os.path.exists(srt_path):
                 job["srt_filename"] = os.path.basename(srt_path)
                 job["srt_url"] = f"/api/videos/{os.path.basename(srt_path)}"
+                job["vtt_url"] = f"/api/subtitles/{os.path.basename(srt_path)}"
         else:
             job["status"] = "failed"
             job["error"] = f"Process exited with code {proc.returncode}"
@@ -179,6 +181,7 @@ def generate_topic_video(req: GenerateTopicRequest):
         "--theme", req.theme,
         "--quality", req.quality,
         "--provider", req.provider,
+        "--subtitles", "on" if req.subtitles else "off",
     ]
     if req.model:
         cmd.extend(["--model", req.model])
@@ -253,11 +256,28 @@ def list_videos():
                     "filename": fname,
                     "url": f"/api/videos/{fname}",
                     "srt_url": f"/api/videos/{srt_name}" if has_srt else None,
+                    "vtt_url": f"/api/subtitles/{srt_name}" if has_srt else None,
                     "size_mb": round(stat.st_size / (1024 * 1024), 2),
                     "modified_at": stat.st_mtime,
                 })
     videos.sort(key=lambda x: x["modified_at"], reverse=True)
     return {"videos": videos}
+
+
+@app.get("/api/subtitles/{filename}")
+def get_webvtt_subtitles(filename: str):
+    """Converts a .srt file to WebVTT on-the-fly for HTML5 <video><track> CC toggle."""
+    import re
+    safe_name = os.path.basename(filename)
+    fpath = os.path.join(OUTPUT_DIR, safe_name)
+    if not os.path.exists(fpath):
+        raise HTTPException(status_code=404, detail="Subtitle file not found")
+    with open(fpath, "r", encoding="utf-8", errors="replace") as f:
+        srt_text = f.read()
+    # Convert SRT timestamps (00:00:01,500) to WebVTT (00:00:01.500)
+    vtt_body = re.sub(r"(\d{2}:\d{2}:\d{2}),(\d{3})", r"\1.\2", srt_text)
+    vtt = "WEBVTT\n\n" + vtt_body
+    return PlainTextResponse(content=vtt, media_type="text/vtt; charset=utf-8")
 
 
 @app.get("/api/videos/{filename}")

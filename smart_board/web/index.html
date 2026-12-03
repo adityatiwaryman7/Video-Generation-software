@@ -175,6 +175,14 @@
             </div>
           </div>
 
+          <div class="form-group">
+            <label for="subtitles">Subtitles / Closed Captions (CC)</label>
+            <select id="subtitles">
+              <option value="on" selected>ON — Embed Toggleable Subtitles (Can Turn ON/OFF in Any Player)</option>
+              <option value="off">OFF — No Subtitles</option>
+            </select>
+          </div>
+
           <div class="api-box">
             <div class="api-box-title">🔌 LLM API Connection (Generate ANY Custom Topic)</div>
             <div class="form-row">
@@ -260,10 +268,13 @@
           <div class="log-console" id="logConsole">Ready. Configure your tutorial on the left and click Generate.</div>
 
           <div id="playerSection" class="hidden">
-            <video id="videoPlayer" controls></video>
+            <video id="videoPlayer" controls crossorigin="anonymous">
+              <track id="videoSubTrack" kind="subtitles" label="Subtitles" srclang="en" default />
+            </video>
             <div class="dl-row">
+              <button id="btnToggleSub" class="btn-secondary hidden" onclick="toggleSubtitles()" style="cursor:pointer;">💬 Subtitles: ON</button>
               <a id="dlMp4" class="btn-secondary" download>⬇ Download MP4</a>
-              <a id="dlSrt" class="btn-secondary hidden" download>⬇ Download Subtitles (.SRT)</a>
+              <a id="dlSrt" class="btn-secondary hidden" download>⬇ Download .SRT</a>
             </div>
           </div>
         </div>
@@ -314,6 +325,7 @@
         lang: document.getElementById('lang').value,
         theme: document.getElementById('theme').value,
         quality: document.getElementById('quality').value,
+        subtitles: document.getElementById('subtitles').value === 'on',
         provider: document.getElementById('provider').value,
         api_key: document.getElementById('apiKey').value.trim() || null,
         model: document.getElementById('model').value.trim() || null,
@@ -380,7 +392,7 @@
             clearInterval(pollTimer);
             document.getElementById(btnId).disabled = false;
             if (job.status === 'completed' && job.mp4_url) {
-              playVideo(job.mp4_url, job.srt_url);
+              playVideo(job.mp4_url, job.srt_url, job.vtt_url);
               loadLibrary();
             }
           }
@@ -388,9 +400,25 @@
       }, 2000);
     }
 
-    function playVideo(mp4Url, srtUrl) {
+    let subtitlesEnabled = true;
+
+    function toggleSubtitles() {
+      const player = document.getElementById('videoPlayer');
+      const btn = document.getElementById('btnToggleSub');
+      subtitlesEnabled = !subtitlesEnabled;
+      if (player.textTracks && player.textTracks.length > 0) {
+        player.textTracks[0].mode = subtitlesEnabled ? 'showing' : 'hidden';
+      }
+      btn.textContent = subtitlesEnabled ? '💬 Subtitles: ON' : '💬 Subtitles: OFF';
+      btn.style.borderColor = subtitlesEnabled ? 'var(--green)' : 'var(--card-border)';
+      btn.style.color = subtitlesEnabled ? 'var(--green)' : 'var(--muted)';
+    }
+
+    function playVideo(mp4Url, srtUrl, vttUrl) {
       const section = document.getElementById('playerSection');
       const player = document.getElementById('videoPlayer');
+      const track = document.getElementById('videoSubTrack');
+      const btnSub = document.getElementById('btnToggleSub');
       const dlMp4 = document.getElementById('dlMp4');
       const dlSrt = document.getElementById('dlSrt');
       section.classList.remove('hidden');
@@ -401,6 +429,22 @@
         dlSrt.classList.remove('hidden');
       } else {
         dlSrt.classList.add('hidden');
+      }
+      if (vttUrl) {
+        track.src = vttUrl;
+        btnSub.classList.remove('hidden');
+        subtitlesEnabled = true;
+        btnSub.textContent = '💬 Subtitles: ON';
+        btnSub.style.borderColor = 'var(--green)';
+        btnSub.style.color = 'var(--green)';
+        player.addEventListener('loadedmetadata', () => {
+          if (player.textTracks && player.textTracks.length > 0) {
+            player.textTracks[0].mode = subtitlesEnabled ? 'showing' : 'hidden';
+          }
+        }, { once: true });
+      } else {
+        track.removeAttribute('src');
+        btnSub.classList.add('hidden');
       }
     }
 
@@ -419,7 +463,7 @@
               <strong>${v.filename}</strong>
               <span style="color:var(--muted); margin-left:6px;">(${v.size_mb} MB)</span>
             </div>
-            <button onclick="playVideo('${v.url}', ${v.srt_url ? `'${v.srt_url}'` : 'null'})">▶ Play</button>
+            <button onclick="playVideo('${v.url}', ${v.srt_url ? `'${v.srt_url}'` : 'null'}, ${v.vtt_url ? `'${v.vtt_url}'` : 'null'})">▶ Play</button>
           </div>
         `).join('');
       } catch (e) {}
